@@ -1,6 +1,6 @@
 ### Welcome to the 180D Winter/Spring 2024 Knowledge Base Wiki!
 
-- Please edit only your own entry for Winter Quarter 2023. You can add images to the [Images](https://github.com/ECE-180D-WS-2024/Knowledge-Base-Wiki/tree/main/Images) folder in the repo to easily embed them in your entries
+- Please edit only your own entry for Winter Quarter 2024. You can add images to the [Images](https://github.com/ECE-180D-WS-2024/Knowledge-Base-Wiki/tree/main/Images) folder in the repo to easily embed them in your entries
 
   - **Please do not commit changes to the repo itself**
 
