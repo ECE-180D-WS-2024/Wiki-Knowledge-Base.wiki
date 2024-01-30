@@ -23,4 +23,4 @@ def foo(x):
 
 Image:
 
-<img src="https://github.com/ECE-180D-WS-2024/Knowledge-Base-Wiki/blob/main/Images/ucla.png" width="200">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/ucla.png" width="200">
