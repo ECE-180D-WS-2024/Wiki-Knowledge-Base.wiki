@@ -1,0 +1,95 @@
+# Introduction
+
+In the modern world, all the process gets automated and it’s the main part of the modern industry. To achieve an automated process control all the industries should carry on in a precise, predictable and repeatable manner. So the main important device is a controller that monitors a process and compares the output with the set value and this process repeats. Driven by the enthusiasm to the creation of a controller, it prompts humans to make the discovery of a set of controllability theories which nowadays has been becoming the backbone of all sorts of technological inventions as control systems are at the heart of many technologies that we rely on every day - from your smartphone to the power grid. But before humans get divulged to the knowledge base of a control system, the opening question comes to, what is a system and how does it get controlled by humans? In the big picture, a control system is a network of electrical and electro-mechanical devices that’s used to regulate the behavior of a dynamic system with control loops.  In this tutorial we will start from the beginning of controllability theories and concentrate on the key aspects of a control system which are stability, tracking, regulation and controllability.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%201.jpg" width="600">
+
+# From Time domain to Frequency domain
+In a signal processing task, engineers usually study a control signal from the two pivotal domains: time domain and frequency domain. 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%202.jpg" width="600">
+
+For an input signal that’s perceived by a system, it would first convolute with the impulse signal of the system, and the output signal would be the convolutional product of those two signals. In signal processing, convolution is a mathematical way of combining two signals to form a third signal, which in this case would be the output signal of the system itself. 
+
+<span class="tab"></span><img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%203.png" width="600">
+
+However, since convolution was an inefficient mathematical operation due to the complex calculation in time domain, this headache inspires the application of Laplace transformation which through Laplace’s transform we can transform a signal from time domain to frequency domain. From time domain to frequency domain, there is a duality between those two domains as convolution in time domain becomes multiplication in frequency domain.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%204.png" width="600">
+
+By applying Laplace’s Transform, we simplify the procedure of signal processing and also engineers are benefited from filtering out the random noise in the time domain and get a more intuitive sense by analyzing a signal in the frequency domain.
+
+
+# Stability 
+Now the control signal has been successfully processed by the system, and the struggle comes down to the stability of a system. Due to all the irreducible errors brought by the external factors (Noise; Temperature; etc…) , when our system interacts with our input controlling signal, there might be an issue of instability in the stage of signal processing. To tackle this problem, we would introduce the first controllability theory which is known as the Routh-Hurwitz stability criterion.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%205.jpg" width="600" title = "123">
+
+This matrix is constructed based on the coefficient of the transfer function. And Routh-Hurwitz stability criterion tells us that for the transfer function of a system (Product of System response and Control Gain), if the determinant of this matrix is negative, the output of this system is going to be bounded, meaning that the system will be able to stabilize its final output. This technique is specifically used in a LTI (Linear Time Invariant) control system. 
+
+# Tracking
+The issue of instability is solved, but we still want to ensure the intactness of our input system where there shouldn’t be a loss or defection during the processing. In order to achieve this goal, we will input a reference signal to a system after it is stable. The motivation behind this is to examine the discrepancies between our input reference signal and the output of the system for which this error would need to be approximately close to 0.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%206.png" width="600" title = "123">
+
+The above equation has a name called Final Value Theorem. It tells us that when the time approaches infinity, the time response of our output should be equal to the frequency response of our output when frequency approaches 0. This equation is usually used to determine the final value in the time domain by applying just the zero frequency component to the frequency domain representation of a system. Based on this equation we will be able to retrieve an estimation of the accuracy of our system. 
+
+# Regulation
+After we finish the tracking of a system, if we find that there is an unavoidable error caused by disturbance present in the system between our reference input and output, we would need to perform some regulation to compensate for this error. For example, we can adjust our input by adding in a regulation factor (such as a small signal which we can easily control or manage upon desire). 
+
+# Controllability
+Finally, in order to design an input (controller) such that it’s going to stabilize the system. We will first check if the system is still controllable by finding the determinant of the controllability matrix. The controlling parameter, K, is the knot that engineers can design in the input stage to ensure the controllability of the system. 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%207.jpg" width="600">
+
+The controllability matrix is constructed by the concatenation of eigenvectors which are the product of the knot B and the characteristics function A derived based on the state of the system. The determinant of the controllability matrix tells us that if it is not equal to 0, the system is going to be controllable.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%208.jpg" width="600">
+
+# Application of the controllability theories to a system
+Below is an application of the controllability theories to a closed loop feedback sound controlled system. In this project I use a PID controller as my gain to my input signal and based on the Routh-Hurwitz stability criterion I conclude on the legitimate combination of my PID factors. After that, I perform a series of analyzes to the system to track and regulate its behavior to guarantee the output that I am expected to get. Below is the Bode plot analysis of the system. And later, I used a controllability matrix to regulate the knot of my input.
+
+```matlab
+%Define variables
+s = tf('s');
+t = 0:0.001:1500;
+sigma = 5;
+tau1 = 0.1;
+tau2 = 0.1;
+Ro = 1;
+Wo = 1;
+
+%Controller
+%Note1: kp < 400(1+kd)
+%Note2: Ki < 5kp(1+kd) - 0.0125kp^2
+%Note3: Ki > 0   
+diffp = 6300;
+diffi = 7874;
+Kd = 15;
+Kp = 400*(1+Kd) - diffp;
+Ki = 5*Kp*(1+Kd) - 0.0125*Kp^2 - diffi;
+
+%Plotting
+A = s^2*(tau1*s+1)*(tau2*s+1);
+B = (Kp*s+Kd*s^2+Ki)*tau1*tau2*sigma;
+C = (tau1*s+1)*s;
+sysE = Ro-(Ro*B+Wo*C)/(A+B);
+err = step(sysE,t);
+figure(1);
+plot(t,err,'LineWidth',2)
+grid on
+xlabel('t [s]');
+ylabel('e(t), closed-loop');
+```
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%209.png" width="600">
+
+
+
+				
+
+
+# Sources:
+1. https://www.tutorialspoint.com/control_systems/control_systems_stability_analysis.htm#:~:text=Routh%2DHurwitz%20stability%20criterion%20is,the%20control%20system%20is%20unstable.
+1. https://byjus.com/maths/laplace-transform/
+1. https://pressbooks.library.torontomu.ca/controlsystems/chapter/1-4-laplace-transforms/
+1. https://en.wikipedia.org/wiki/Control_theory
+1. https://www.sciencedirect.com/topics/engineering/controllability-matrix
