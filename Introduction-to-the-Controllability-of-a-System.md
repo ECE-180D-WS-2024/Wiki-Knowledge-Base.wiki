@@ -6,11 +6,12 @@ In the modern world, all the process gets automated and it’s the main part of 
 
 # From Time domain to Frequency domain
 In a signal processing task, engineers usually study a control signal from the two pivotal domains: time domain and frequency domain. 
+
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%202.jpg" width="600">
 
 For an input signal that’s perceived by a system, it would first convolute with the impulse signal of the system, and the output signal would be the convolutional product of those two signals. In signal processing, convolution is a mathematical way of combining two signals to form a third signal, which in this case would be the output signal of the system itself. 
 
-<span class="tab"></span><img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%203.png" width="600">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%203.png" width="600">
 
 However, since convolution was an inefficient mathematical operation due to the complex calculation in time domain, this headache inspires the application of Laplace transformation which through Laplace’s transform we can transform a signal from time domain to frequency domain. From time domain to frequency domain, there is a duality between those two domains as convolution in time domain becomes multiplication in frequency domain.
 
