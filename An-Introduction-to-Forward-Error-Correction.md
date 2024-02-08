@@ -15,6 +15,7 @@ The binary symmetric channel
 ## Channel Capacity
 ## Forward Error Correction
 We begin with a simple example of a three-bit repetition code.
+## Conclusion
 ## References
 [1] https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html
 [2] Cover, Thomas M.; Thomas, Joy A. (1991). Elements of Information Theory. Hoboken, New Jersey: Wiley. [ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier)) [978-0-471-24195-9](https://en.wikipedia.org/wiki/Special:BookSources/978-0-471-24195-9).
