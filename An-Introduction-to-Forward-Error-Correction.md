@@ -11,12 +11,17 @@ The bits that are sent most often as electromagnetic waves or lasers will experi
 
 In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel to simplify our discussion.
 
-The binary symmetric channel 
+Channel Capacity
+
+### The binary symmetric channel 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
-## Channel Capacity
+
+### The additive white Gaussian (AWGN) channel
+
 ## Forward Error Correction
 We begin with a simple example of a three-bit repetition code.
 ## Conclusion
 ## References
 [1] https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html
 [2] Cover, Thomas M.; Thomas, Joy A. (1991). Elements of Information Theory. Hoboken, New Jersey: Wiley. [ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier)) [978-0-471-24195-9](https://en.wikipedia.org/wiki/Special:BookSources/978-0-471-24195-9).
+[3] [Shannon, C. E.](https://en.wikipedia.org/wiki/Claude_E._Shannon) (1948). "A Mathematical Theory of Communication". Bell System Technical Journal. 27 (3): 379–423. [doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002%2Fj.1538-7305.1948.tb01338.x).
