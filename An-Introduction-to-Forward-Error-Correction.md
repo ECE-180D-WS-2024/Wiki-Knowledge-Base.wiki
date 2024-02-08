@@ -6,7 +6,9 @@ The communication of information is key in our modern lives. This idea is even e
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure1" width="500">
 
 ## Noise
+The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips. In the binary case, this means we will interpret a one as a zero or a zero as a one. 
+## Channel Capacity
 ## Forward Error Correction
-
+We begin with a simple example of a three-bit repetition code.
 ## References
 [1] https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html
