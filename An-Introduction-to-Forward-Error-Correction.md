@@ -3,4 +3,4 @@
 The communication of information is key in our modern lives. This idea is even evident with this Wiki article, which is made to communicate important ideas. One way to communicate with each other is by turning information into bits and sending them out, which we call a communication system. With any communication system, however, we are bound to encounter errors known as noise, and miscommunication can have dire consequences. Therefore, we must have mechanisms in our communication to correct errors and we will be focusing on the mechanism of forward error correction. This article will explain the formation of forward error correction codes and its importance by introducing you to the basic architecture of a communication system, the effect of noise on our system, and a couple forward error correction codes.
 
 ## Communication System Overview
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/Images/Eugene-Min/Figure1.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure1" width="500">
