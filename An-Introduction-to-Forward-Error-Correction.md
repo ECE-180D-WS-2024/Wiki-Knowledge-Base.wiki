@@ -6,14 +6,15 @@ The communication of information is key in our modern lives. This idea is even e
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure1" width="500">
 
 ## Noise
-The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips. In the binary case, this means we will interpret a one as a zero or a zero as a one. 
+The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips. In the binary case, this means we will interpret a one as a zero or a zero as a one.
+ 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure2.PNG" width="500">
 
 In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel to simplify our discussion.
 
 Channel Capacity
 
-### The binary symmetric channel 
+### The binary symmetric channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
 
 ### The additive white Gaussian (AWGN) channel
