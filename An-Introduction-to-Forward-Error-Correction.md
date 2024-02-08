@@ -10,9 +10,13 @@ The bits that are sent most often as electromagnetic waves or lasers will experi
  
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure2.PNG" width="500">
 
-In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel to simplify our discussion.
+In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel to simplify our discussion.
 
-Channel Capacity
+## A crash course in Information Theory
+To understand the channels, we require an understanding of what channel capacity implies. To do so, understanding a couple of fundamental information theory concepts is crucial. 
+### Entropy
+### Mutual Information
+### Channel Capacity
 
 ### The binary symmetric channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
