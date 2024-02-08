@@ -4,3 +4,9 @@ The communication of information is key in our modern lives. This idea is even e
 
 ## Communication System Overview
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure1" width="500">
+
+## Noise
+## Forward Error Correction
+
+## References
+[1] https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html
