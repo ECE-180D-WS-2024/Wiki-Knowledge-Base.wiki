@@ -12,6 +12,7 @@ The bits that are sent most often as electromagnetic waves or lasers will experi
 In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel to simplify our discussion.
 
 The binary symmetric channel 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
 ## Channel Capacity
 ## Forward Error Correction
 We begin with a simple example of a three-bit repetition code.
