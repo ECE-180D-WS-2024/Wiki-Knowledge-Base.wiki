@@ -7,7 +7,7 @@ The communication of information is key in our modern lives. This idea is even e
 
 Figure 1: A high level depiction of a communication system. 
 
-The figure above depicts a simple model of a communication system. We begin with a user, for example, the computer that needs to send information in the form of bits. The transmitter then transmits these bits using a physical medium, which will eventually be processed by a receiver. 
+Figure 1 depicts a simple model of a communication system. We begin with a user, for example, the computer that needs to send information in the form of bits. The transmitter then transmits these bits using a physical medium, which will eventually be processed by a receiver. 
 
 The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips. In the binary case, this means we will interpret a one as a zero or a zero as a one.
  
@@ -15,10 +15,10 @@ The bits that are sent most often as electromagnetic waves or lasers will experi
 
 Figure 2: Noise causing bit flips in our message
 
-In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel to simplify our discussion.
+In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels to model noise. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel, which are two very commonly used channels. 
 
 ## A crash course in Information Theory
-To understand the channels, we require an understanding of what channel capacity implies. To do so, understanding a couple of fundamental information theory concepts is crucial. 
+To understand the properties of a channels, we require an understanding of what channel capacity implies. To do so, the knowledge of a couple fundamental information theory concepts is crucial.
 ### Entropy
 ### Mutual Information
 ### Channel Capacity
