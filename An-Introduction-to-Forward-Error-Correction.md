@@ -62,17 +62,44 @@ Figure 4: Venn diagram showing the relationship between entropies and mutual inf
 The mutual information is a measure that describes how much information two random variables share. Another way to think about mutual information is that it is a measure of how much information we gain about one random variable from knowing the other variable. This is reflected in the calculation because $H(X|Y)$ is the uncertainty of $X$ based on $Y$ and if we take that away from the total uncertainty of $X$, $H(X)$, we end up with the "certainty" of $X$ from knowing $Y$. This relationship is summarized in Figure 4 which demonstrates how the information we gain and lose is related to each other and reflected in the mutual information equation. 
 
 ### Channel Capacity
+Assume we have our channel input $X$ and channel output $Y$, which has experienced noise, then our channel can be characterized by the channel capacity
+
+```math
+C = \max_{p_X(x)} I(X;Y)
+```
+
+By taking the maximum amount of information that is shared, the channel capacity defines the maximum rate (discernable message bits/length of message) at which we can send reliable information over the channel because the maximum rate is equivalent to the maximum amount of shareable information. This is important because the channel capacity sets a ceiling on the rate at which certain channels can operate at and provides us with a lower bound on our performance that we strive to reach. 
 
 ## Basic Models of Noise: Channels
+Now, let's take a look at two widely used channels that are used to simulate the performance of a system, the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel. Knowing their structure and capacity provides context to the performance of codes we will discuss in the next section and materializes our abstract discussion of channels.
+
 ### The binary symmetric channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
 
 Figure 5: Diagram of a BSC channel
 
+The binary symmetric channel is symmetric and has a probability error, $p$, which defines the probability of a bit flip. So, if we send a zero, it will become a one with probability p and a one will become a zero with probability p. 
+
+Let's calculate the capacity to characterize this channel. To find the capacity, we need to maximize $H(Y)$ and minimize $H(Y|X)$ to find the max of $I(X|Y)$. From our discussion of entropy, we know that with a binary system, our entropy maxes out at 1, so we set $H(Y)$=1. 
+
+Ultimately,
+
+$$\begin{eqnarray} 
+I(X;Y) &=& H(X) - H(X|Y)      \nonumber \\
+&=& H(Y) - H(Y|X)  \nonumber
+\end{eqnarray}$$
+ 
+$$\begin{eqnarray} 
+I(X;Y) &=& H(Y)-H(Y|X)       \nonumber \\
+&\leq& 1+(1-p)log2(1-p)+plog2(p)   \nonumber
+\end{eqnarray}$$
+
+This capacity equation can be graphed with MATLAB using this code. 
+
 ```MATLAB
 figure
 p = linspace(0,1,1001);
-C = 1+(1-p).*log2(1-p)+p.*log2(p);
+C = 1+(1-p).*\log_2 (1-p)+p*\log_2 (p);
 plot(p, C);
 title("Capacity of BSC vs Probability of error, p");
 xlabel('Probability of error, p')
@@ -82,12 +109,14 @@ ylabel('Capacity, C')
 
 Figure 6: Channel capacity of a BSC channel
 
+It makes sense that our capacity is at zero when $p$=.5 because when there is an equally likely probability of a bit flip, we have no idea what the bit could be. Moreover, when there is no probability of error, our capacity is one because we can send the straight message bits, which is rate 1. It may be perplexing as to why the capacity goes up when the error goes up past $p$=.5, but this occurs because if our $p$=1, all we have to do is flip the bits to get back to our original message, which is again rate 1 and reflected in Figure 6.  
+
 ### The additive white Gaussian noise (AWGN) channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGN%20channel.png" width ="500">
 
 Figure 7: Diagram of an AWGN channel
 
-```
+```MATLAB
 figure 
 SNR = linspace(1, 10.^(2.5), 1000);
 C = .5*(log2(1+SNR));
