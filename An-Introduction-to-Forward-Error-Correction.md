@@ -79,6 +79,7 @@ xlabel('Probability of error, p')
 ylabel('Capacity, C')
 ```
 <img src ="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSCCapacity.png" width = "500">
+
 Figure 6: Channel capacity of a BSC channel
 
 ### The additive white Gaussian noise (AWGN) channel
@@ -95,6 +96,8 @@ title("Capacity of AWGN channel vs SNR");
 xlabel('SNR (dB)')
 ylabel('Capacity, C')
 ```
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGNCapacity.png" width="500">
 Figure 8: Channel capacity of an AWGN channel
 
 ## Forward Error Correction (FEC)
