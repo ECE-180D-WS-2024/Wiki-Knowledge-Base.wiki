@@ -69,6 +69,7 @@ The mutual information is a measure that describes how much information two rand
 
 Figure 5: Diagram of a BSC channel
 
+<img src ="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSCCapacity.png" width = "500">
 Figure 6: Channel capacity of a BSC channel
 
 ### The additive white Gaussian noise (AWGN) channel
