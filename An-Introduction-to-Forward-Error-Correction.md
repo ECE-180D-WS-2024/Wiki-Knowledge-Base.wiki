@@ -9,11 +9,12 @@ Figure 1: A high level depiction of a communication system.
 
 Figure 1 depicts a simple model of a communication system. We begin with a user, for example, the computer that needs to send information in the form of bits. The transmitter then transmits these bits using a physical medium, which will eventually be processed by a receiver. 
 
-The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips. In the binary case, this means we will interpret a one as a zero or a zero as a one.
- 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure2.PNG" width="500">
 
 Figure 2: Noise causing bit flips in our message
+
+The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips depicted in Figure 2. In the binary case, this means we will interpret a one as a zero or a zero as a one.
+ 
 
 In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels to model noise. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel, which are two very commonly used channels. 
 
@@ -47,6 +48,16 @@ Figure 3: Entropy vs p for a binary random variable
 
 The most illustrative case is when $p=.5$ and the entropy equals 1. This conveys that if the coin is equally likely to be heads or tails, we are uncertain about 1 coin flip. In other words, there is no way to predict what the next coin toss will be, because both outcomes are equally likely. Extending this to the idea of bits, if a zero or one is equally likely for our one-bit message, we are uncertain about one bit in the message. The entropy or "uncertainty" goes down when we move away from $p=.5$ because that provides us with more information making the outcome more "certain".
 ### Mutual Information
+Assume we have two discrete random variables $X$ and $Y$ which represent possible binary messages in our system that are distributed according to $p_X$ and $p_Y$ respectively. Then, the mutual information $I(X;Y)$ can be defined as 
+
+$$\begin{eqnarray} 
+I(X;Y) &=& H(X) - H(X|Y)      \nonumber \\
+&=& H(Y) - H(Y|X)  \nonumber
+\end{eqnarray}$$
+
+The mutual information is a measure that describes how much information two random variables share. Another way to think about mutual information is that it is a measure of how much information we gain about one random variable from knowing the other variable. This is reflected in the calculation because H(X|Y) is the uncertainty of X based on Y and if we take that away from the total uncertainty of X, H(X), we end up with the "certainty" of X from knowing Y. This relationship is summarized in Figure 4 that demonstrates how the information we gain and lose is related to each other and reflected in the mutual information equation. 
+
+
 ### Channel Capacity
 
 ## Basic Models of Noise: Channels
