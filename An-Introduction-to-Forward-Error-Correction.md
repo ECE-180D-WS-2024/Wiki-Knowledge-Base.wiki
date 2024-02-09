@@ -36,11 +36,16 @@ We begin with a simple example of a three-bit repetition code.
 
 This code performance
 
-### A note on more codes
-Repetition codes are the most basic example and very clearly poor performing. I encourage you to explore more codes and delve further into the   world of channel coding. A list of codes to explore include (polar, LDPC, turbo, Vitterbi). 
+### The vast ecosystem of codes
+Repetition codes are the most basic example and very clearly poor performing. This example is just the tip of the iceberg of a vast ecosystem of codes that have been discovered and are waiting to be discovered. Thus, equipped with the structural framework of forward error correction this article has laid, I encourage you to explore more codes and delve further into the world of channel coding. A list of codes to explore along with their application space include 
 
-Although I will not present the technical aspect of more complicated codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with very low error rate close to zero. The best performing ones are LDPC codes and their performance can be seen in Figure _, which shows. 
+- Reed Solomon Codes (used in CDs, DVDs)
+- Polar Codes (used in the 5G standard)
+- LDPC Codes (satellites and WiFi)
+- Turbo Codes (3G/4G standard and deep space)
+- Convolutional Codes and Viterbi Decoding (satellites and mobile devices)
 
+Although I will not present the technical aspect of more codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with very low error rate close to zero. The best performing ones are LDPC codes and their performance can be seen in Figure _, which shows. It is important to note that not codes are not one size fits all and there are always tradeoffs in complexity, rate and bit error for all codes that create the need for designers. 
 
 
 ## Conclusion
