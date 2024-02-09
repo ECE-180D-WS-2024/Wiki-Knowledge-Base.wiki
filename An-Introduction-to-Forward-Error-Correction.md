@@ -67,8 +67,12 @@ The mutual information is a measure that describes how much information two rand
 ### The binary symmetric channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
 
+Figure 5: Diagram of a BSC channel
+
 ### The additive white Gaussian (AWGN) channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGN%20channel.png" width ="500">
+
+Figure 6: Diagram of a AWGN noise channel
 
 ## Forward Error Correction (FEC)
 
@@ -76,7 +80,7 @@ Under these noise channels, the channel capacity informs us that there is a theo
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/figure1.jpeg" width="500">
 
-Figure : Overall communication system with the addition of forward error correction
+Figure 7: Overall communication system with the addition of forward error correction
 
 Communication systems inevitably face noise, therefore, we need forward error correction codes and that addition to our system is reflected in Figure. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementation FEC codes, because we encode and decode our messages, which creates codes that our computers communicate with. 
 
