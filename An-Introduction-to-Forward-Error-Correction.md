@@ -28,6 +28,7 @@ To understand the properties of a channels, we require an understanding of what 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
 
 ### The additive white Gaussian (AWGN) channel
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGN%20channel.png" width ="500">
 
 ## Forward Error Correction (FEC)
 
