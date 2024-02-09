@@ -1,2 +1,1 @@
-# What is Fourier Transform
-#### something
+# Introduction
