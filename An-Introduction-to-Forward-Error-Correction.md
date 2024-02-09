@@ -87,13 +87,13 @@ Ultimately,
 $$\begin{eqnarray} 
 H(Y|X) &=& \sum_{x\in X} p(x)H(Y|X=x)       \nonumber \\
 &=& p(0)H(Y|X=0) + p(1)H(Y|X=1) \nonumber \\
-&=& .5(-p(Y=1|X=0)\log2 p(Y=1|X=0) - p(Y=0|X=0)\log2 p(Y=0|X=0)) + .5(-p(Y=0|X=1)\log2 p(Y=0|X=1) - p(Y=1|X=1)\log2 p(Y=1|X=1)) \nonumber \\
-&=& .5(-p\log2 p - (1-p)\log2 (1-p)) + .5(-p\log2 p - (1-p)\log2 (1-p))
+&=& .5(-p(Y=1|X=0)\log_2 p(Y=1|X=0) - p(Y=0|X=0)\log_2 p(Y=0|X=0)) + .5(-p(Y=0|X=1)\log_2 p(Y=0|X=1) - p(Y=1|X=1)\log_2 p(Y=1|X=1)) \nonumber \\
+&=& .5(-p\log_2 p - (1-p)\log_2 (1-p)) + .5(-p\log_2 p - (1-p)\log_2 (1-p))
 \end{eqnarray}$$
  
 $$\begin{eqnarray} 
 I(X;Y) &=& H(Y)-H(Y|X)       \nonumber \\
-&\leq& 1+(1-p)log2(1-p)+plog2(p)   \nonumber
+&\leq& 1+(1-p)log_2(1-p)+plog_2(p)   \nonumber
 \end{eqnarray}$$
 
 This capacity equation can be graphed with MATLAB using this code. 
