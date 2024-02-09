@@ -18,9 +18,34 @@ Figure 2: Noise causing bit flips in our message
 In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels to model noise. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel, which are two very commonly used channels. 
 
 ## A crash course in Information Theory
-To understand the properties of a channel, we require an understanding of what channel capacity implies. To do so, the knowledge of a couple of fundamental information theory concepts is crucial.
+To understand the properties of a channel, we require an understanding of what channel capacity implies. To do so, the knowledge of a couple of fundamental information theory concepts is crucial. I present the discrete case, however, it is easy to extend it to the continuous domain by replacing sums with integrals. 
+
 ### Entropy
-Assume we have a random variable \mathcal{X}
+Assume we have a discrete random variable $X$ which represents possible binary messages in our system that are distributed according to $p$. Then, the entropy $H(X)$ can be defined as 
+
+```math
+H(X) = -\sum_{x \in X} p(x)\log_2 p(x)
+```
+Entropy akin to the term in thermodynamics is a measure of the uncertainty of a random variable. To illustrate, imagine a coin that can be biased to have heads with probability p and tails with probability 1-p. This is equivalent to sending a one-bit message with a probability p of sending a one and 1-p of sending a zero. The entropy for this example would be
+```math
+H(X) = -\sum_{x \in X} p(x)\log_2 p(x)\\
+= -plog(p) - (1-p) log(1-p)
+```
+This expression can then be graphed as a function of $p$ using Matlab for analysis. 
+```MATLAB
+%Plot the entropy of a coin flip with probability heads p and tails 1-p
+figure 
+p = linspace(0,1,1001);
+H = -p.*log2(p) - (1-p).*log2(1-p);
+plot(p, H);
+title("Entropy, H vs probability of heads, p");
+xlabel('probability of heads, p')
+ylabel('Entropy, H')
+```
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Entropy.PNG" width = "500">
+
+
+The most illustrative case is when $p=.5$ and the entropy equals 1. This conveys that if the coin is equally likely to be heads or tails, we are uncertain about 1 coin flip. In other words, there is no way to predict what the next coin toss will be, because both outcomes are equally likely. Extending this to the idea of bits, if a zero or one is equally likely for our one-bit message, we are uncertain about one bit in the message. The entropy or "uncertainty" goes down when we move away from $p=.5$ because that provides us with more information making the outcome more "certain".
 ### Mutual Information
 ### Channel Capacity
 
