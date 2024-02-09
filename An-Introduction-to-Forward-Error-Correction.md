@@ -98,11 +98,12 @@ ylabel('Capacity, C')
 ```
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGNCapacity.png" width="500">
+
 Figure 8: Channel capacity of an AWGN channel
 
 ## Forward Error Correction (FEC)
 
-Under these noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error. However, this clearly can not be done by simply sending the bits due to the noise, therefore we have forward error correction or channel coding. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message and lower the chance of losing our message to noise. 
+Under these noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error. However, this clearly can not be done by simply sending the bits due to the noise, motivating the need for forward error correction or channel coding. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message and lower the chance of losing our message to noise. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/image.png" width="500">
 
