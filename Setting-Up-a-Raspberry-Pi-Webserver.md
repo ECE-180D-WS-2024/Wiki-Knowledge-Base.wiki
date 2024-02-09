@@ -3,15 +3,17 @@ In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a
 
 # Setup
 For context, the Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can also use any Raspberry Pi model, but the computing power and memory size for different models will vary. This SSH server will enable other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
-Setup the Raspberry Pi OS
-We first image the Raspian OS onto a microSD card. The microSD card should be at least 32 GB so that there is adequate space for both the OS and your application files. The OS can be loaded onto the microSD card using the Raspberry Pi Imager software downloaded here: https://www.raspberrypi.com/software/ 
-There are more detailed instructions here on which version of the OS to choose based on your RasPi model https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager 
-Insert the microSD card into the microSD slot on the RasPi and turn it on for your first boot! You should be prompted with a window to set up WiFi and other settings. Make sure to check “Enable SSH”  in the “Services” tab for our web server
-Update Your RasPi and Set up SSH Connection
-Verify your RasPi’s internet connection and open up a command terminal. Run these commands in the terminal:
+## Setup the Raspberry Pi OS
+- We first image the Raspian OS onto a microSD card. The microSD card should be at least 32 GB so that there is adequate space for both the OS and your application files. The OS can be loaded onto the microSD card using the Raspberry Pi Imager software downloaded here: https://www.raspberrypi.com/software/ 
+- There are more detailed instructions here on which version of the OS to choose based on your RasPi model https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager 
+- Insert the microSD card into the microSD slot on the RasPi and turn it on for your first boot! You should be prompted with a window to set up WiFi and other settings. Make sure to check “Enable SSH”  in the “Services” tab for our web server
+## Update Your RasPi and Set up SSH Connection
+- Verify your RasPi’s internet connection and open up a command terminal. Run these commands in the terminal:
+```
 sudo apt update
 sudo apt upgrade
 sudo apt install openssh-server
+```
 These commands will update your RasPi system and install the OpenSSH server package which we will use to set up our web server. The SSH server should already be running and we can verify this by the command
 sudo service ssh status
 If the server is not running, start it up with
