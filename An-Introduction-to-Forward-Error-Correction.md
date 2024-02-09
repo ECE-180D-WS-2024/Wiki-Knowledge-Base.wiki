@@ -33,6 +33,7 @@ To understand the properties of a channels, we require an understanding of what 
 
 Under these noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error. However, this clearly can not be done by simply sending the bits due to the noise, therefore we have forward error correction or channel coding. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message. 
 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/figure1.jpeg" width="500">
 Figure : Overall communication system with the addition of forward error correction
 
 Communication systems inevitably face noise, therefore, we need forward error correction codes and that addition to our system is reflected in Figure. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementation FEC codes, because we encode and decode our messages, which creates codes that our computers communicate with. 
