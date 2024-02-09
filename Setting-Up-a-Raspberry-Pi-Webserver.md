@@ -1,0 +1,49 @@
+Intro:
+In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a versatile powerhouse. One of its most major popular applications is as a server, where it can be used to host websites, control other IOT devices, and much more! If you have an application that needs to run 24/7 and/or interface with other IOT devices, odds are you can run it on a Raspberry Pi. This takes away the headache of keeping your computer running all the time or having your web application down for periods of time when you don’t have a device available to run it. Let’s take a look at how to set up our Raspberry Pi server and some example uses!
+
+Set up:
+For context, the Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can also use any Raspberry Pi model, but the computing power and memory size for different models will vary. This SSH server will enable other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
+Setup the Raspberry Pi OS
+We first image the Raspian OS onto a microSD card. The microSD card should be at least 32 GB so that there is adequate space for both the OS and your application files. The OS can be loaded onto the microSD card using the Raspberry Pi Imager software downloaded here: https://www.raspberrypi.com/software/ 
+There are more detailed instructions here on which version of the OS to choose based on your RasPi model https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager 
+Insert the microSD card into the microSD slot on the RasPi and turn it on for your first boot! You should be prompted with a window to set up WiFi and other settings. Make sure to check “Enable SSH”  in the “Services” tab for our web server
+Update Your RasPi and Set up SSH Connection
+Verify your RasPi’s internet connection and open up a command terminal. Run these commands in the terminal:
+sudo apt update
+sudo apt upgrade
+sudo apt install openssh-server
+These commands will update your RasPi system and install the OpenSSH server package which we will use to set up our web server. The SSH server should already be running and we can verify this by the command
+sudo service ssh status
+If the server is not running, start it up with
+sudo service ssh start
+Once the server is running, check its IP address on your network using the command
+hostname -I
+Interface With the RasPi Terminal on Another Device
+On another device connected to the same WiFi network, open a terminal and use this command to connect to the RasPi via its IP address
+ssh pi@<RASPI_ADDRESS_HERE>
+Replace <RASPI_ADDRESS_HERE> with the correct IP address You will be prompted to enter the SSH password you set when you first botted the RasPi
+Congratulations! You are now connected to the RasPi’s terminal and can run scripts remotely from your personal device as long as you are connected to the same WiFi network and the RasPi is powered on.
+Transfer Files from Another Device to RasPi
+Ok, now we can run scripts remotely on the RasPi terminal from our personal device! But how do we get our scripts/applications onto the RasPi remotely? We can use a variety of file transfer applications such as WinSCP, Cyberduck, or FileZilla. For this part of the tutorial, we will use WinSCP on our personal device but the same instructions apply to the other applications.
+On WinSCP, configure a new session with the following parameters
+File protocol: SFTP
+Host name: <RASPI_ADDRESS_HERE>
+Port number : 22
+Username: Your RasPi username (usually ‘pi’ by default)
+Password: Your RasPi password
+You can save this session so that you do not have to retype these parameters when you connect to the RasPi in the future. After saving the session, click login to connect to the RasPi
+The WinSCP interface should have two panels: one panel represents the RasPi directory while the other panel represents the directory on your current device. You can freely navigate the directories on either panel and drag files from your local directory panel to the RasPi panel to transfer them.
+Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi in a terminal window to run the desired files
+
+Use cases:
+Home automation:
+If you have many IOT devices on the same network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that SSHs into each IOT device (using their IP addresses) to send commands or gather data from the device. Running this script on the RasPi means that the controller will be running 24/7 (assuming it is on). As a result, we don’t have to worry about keeping the script running on our personal computer all the time.
+File server:
+Even simpler than running scripts/programs, the RasPi can be used as a generic file server. Assuming a sufficiently large storage microSD card, the RasPi can be used to store and share files between devices on the local network.
+Personal Website:
+The RasPi can host a website using various common web server packages (e.g. Apache, Nginx). There are many tutorials on how to initialize the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. Accessing the website on the internet would require configuring your WiFi router to forward external requests to the RasPi’s local IP address.
+
+Conclusion:
+Altogether, the Raspberry Pi is a compact, powerful solution for server-based projects. It is also easily scalable with other RaspPis/IOT devices, which greatly expands its potential uses and capabilities. People have performed advanced projects, such as daisy-chaining RasPi servers to extend WiFi coverage or distributing control tasks between multiple RasPis. The possibilities are truly endless, which is what makes developing RasPi server applications so exciting.
+
+References:
