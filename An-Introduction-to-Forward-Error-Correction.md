@@ -18,15 +18,24 @@ To understand the channels, we require an understanding of what channel capacity
 ### Mutual Information
 ### Channel Capacity
 
+## Basic Models of Noise: Channels
 ### The binary symmetric channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
 
 ### The additive white Gaussian (AWGN) channel
 
 ## Forward Error Correction
+
+### Repetition Codes
 We begin with a simple example of a three-bit repetition code.
 
-This code performance 
+This code performance
+
+### A note on more codes
+Repetition codes are the most basic example and very clearly poor performing. I encourage you to explore more codes and delve further into the   world of channel coding. A list of codes to explore include (polar, LDPC, turbo, Vitterbi). 
+
+Although I will not present the technical aspect of more complicated codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with very low error rate close to zero. The best performing ones are LDPC codes and their performance can be seen in Figure _, which shows. 
+
 
 
 ## Conclusion
