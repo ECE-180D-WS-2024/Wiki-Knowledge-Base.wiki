@@ -26,7 +26,7 @@ Figure 2: High-NA EUV lithography exposure tool improvements [10]
 The semiconductor industry confronts a multitude of intricate challenges as it grapples with complexities inherent in sustaining Moore’s Law and advancing semiconductor technology. Moore’s Law, an observation on the doubling of the number of transistors on integrated circuits every two years, has served as a guiding principle in the industry since 1965. However, the relentless pursuit of miniaturization faces physical and technological barriers. As it stands, “semiconductor technology rapidly approaches the limitations of Moore’s Law” [5]. Certain issues such as quantum tunneling, increased power consumption, and heat dissipation challenges pose formidable complexities. The industry also deals with the intricacies of developing novel materials to enhance transistor performance. With these challenges and the rising costs of research and development as well as the current geopolitical tensions impacting semiconductor manufacturing, it is clear to see the industry’s intricate landscape. 
 
 ![Moore's_Law_Transistor_Count_1970-2020](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/86812860/90985862-f6bf-4f46-99d4-598d9a1f97d3)
-Figure 3: Graph from Our World in Data. Number of transistors present on microchip per year
+Figure 3: Graph from Our World in Data. Number of transistors present on microchips per year
 
 # Conclusion
 
