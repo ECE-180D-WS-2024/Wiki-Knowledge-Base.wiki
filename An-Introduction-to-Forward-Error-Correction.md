@@ -69,10 +69,14 @@ The mutual information is a measure that describes how much information two rand
 
 Figure 5: Diagram of a BSC channel
 
-### The additive white Gaussian (AWGN) channel
+Figure 6: Channel capacity of a BSC channel
+
+### The additive white Gaussian noise (AWGN) channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGN%20channel.png" width ="500">
 
-Figure 6: Diagram of a AWGN noise channel
+Figure 7: Diagram of an AWGN channel
+
+Figure 8: Channel capacity of an AWGN channel
 
 ## Forward Error Correction (FEC)
 
@@ -80,13 +84,15 @@ Under these noise channels, the channel capacity informs us that there is a theo
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/figure1.jpeg" width="500">
 
-Figure 7: Overall communication system with the addition of forward error correction
+Figure 9: Overall communication system with the addition of forward error correction
 
-Communication systems inevitably face noise, therefore, we need forward error correction codes and that addition to our system is reflected in Figure. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementation FEC codes, because we encode and decode our messages, which creates codes that our computers communicate with. 
+Communication systems inevitably face noise, therefore, we need forward error correction codes, and that addition to our system is reflected in Figure. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementations FEC codes because we encode and decode our messages, which creates codes that our computers communicate with. 
 
 
 ### Repetition Codes
 We begin with a simple example of a forward error correction code, a three-bit repetition code.
+
+Figure 10: Performance of repetition codes based on N
 
 This code performance
 
@@ -99,8 +105,9 @@ Repetition codes are the most basic example and very clearly poor performing. Th
 - Turbo Codes (3G/4G standard and deep space)
 - Convolutional Codes and Viterbi Decoding (satellites and mobile devices)
 
-Although I will not present the technical aspect of more codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with very low error rate close to zero. The best performing ones are LDPC codes and their performance can be seen in Figure _, which shows. It is important to note that not codes are not one size fits all and there are always tradeoffs in complexity, rate and bit error for all codes that create the need for designers. 
+Although I will not present the technical aspect of more codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with a very low error rate close to zero. The current best performing codes are LDPC codes, which are depicted in Figure 11. This shows. It is important to note that codes are not one size fits all and there are always tradeoffs in complexity, rate, and bit error for all codes that create the need for designers. 
 
+Figure 11: LDPC performance under an AWGN channel
 
 ## Conclusion
 ## References
