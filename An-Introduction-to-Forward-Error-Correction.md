@@ -69,6 +69,15 @@ The mutual information is a measure that describes how much information two rand
 
 Figure 5: Diagram of a BSC channel
 
+```MATLAB
+figure
+p = linspace(0,1,1001);
+C = 1+(1-p).*log2(1-p)+p.*log2(p);
+plot(p, C);
+title("Capacity of BSC vs Probability of error, p");
+xlabel('Probability of error, p')
+ylabel('Capacity, C')
+```
 <img src ="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSCCapacity.png" width = "500">
 Figure 6: Channel capacity of a BSC channel
 
@@ -77,6 +86,15 @@ Figure 6: Channel capacity of a BSC channel
 
 Figure 7: Diagram of an AWGN channel
 
+```
+figure 
+SNR = linspace(1, 10.^(2.5), 1000);
+C = .5*(log2(1+SNR));
+plot(10*log10(SNR), C)
+title("Capacity of AWGN channel vs SNR");
+xlabel('SNR (dB)')
+ylabel('Capacity, C')
+```
 Figure 8: Channel capacity of an AWGN channel
 
 ## Forward Error Correction (FEC)
