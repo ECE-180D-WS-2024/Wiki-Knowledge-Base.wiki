@@ -55,10 +55,9 @@ I(X;Y) &=& H(X) - H(X|Y)      \nonumber \\
 &=& H(Y) - H(Y|X)  \nonumber
 \end{eqnarray}$$
 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/VennDiagram.PNG" width="500">
+
 The mutual information is a measure that describes how much information two random variables share. Another way to think about mutual information is that it is a measure of how much information we gain about one random variable from knowing the other variable. This is reflected in the calculation because H(X|Y) is the uncertainty of X based on Y and if we take that away from the total uncertainty of X, H(X), we end up with the "certainty" of X from knowing Y. This relationship is summarized in Figure 4 that demonstrates how the information we gain and lose is related to each other and reflected in the mutual information equation. 
-
-
-
 
 ### Channel Capacity
 
