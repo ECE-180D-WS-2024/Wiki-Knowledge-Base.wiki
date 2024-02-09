@@ -1,3 +1,4 @@
+# WIP
 # Intro
 In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a versatile powerhouse. One of its most major popular applications is as a server, where it can be used to host websites, control other IOT devices, and much more! If you have an application that needs to run 24/7 and/or interface with other IOT devices, odds are you can run it on a Raspberry Pi. This takes away the headache of keeping your computer running all the time or having your web application down for periods of time when you don’t have a device available to run it. Let’s take a look at how to set up our Raspberry Pi server and some example uses!
 
