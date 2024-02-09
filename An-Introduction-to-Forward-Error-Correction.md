@@ -18,8 +18,9 @@ Figure 2: Noise causing bit flips in our message
 In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels to model noise. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel, which are two very commonly used channels. 
 
 ## A crash course in Information Theory
-To understand the properties of a channels, we require an understanding of what channel capacity implies. To do so, the knowledge of a couple fundamental information theory concepts is crucial.
+To understand the properties of a channel, we require an understanding of what channel capacity implies. To do so, the knowledge of a couple of fundamental information theory concepts is crucial.
 ### Entropy
+Assume we have a random variable \mathcal{X}
 ### Mutual Information
 ### Channel Capacity
 
