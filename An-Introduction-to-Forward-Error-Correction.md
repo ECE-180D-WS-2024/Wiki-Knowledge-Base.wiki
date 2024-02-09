@@ -104,7 +104,7 @@ Figure 8: Channel capacity of an AWGN channel
 
 Under these noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error. However, this clearly can not be done by simply sending the bits due to the noise, therefore we have forward error correction or channel coding. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message and lower the chance of losing our message to noise. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/image.jpeg" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/image.png" width="500">
 
 Figure 9: Overall communication system with the addition of forward error correction
 
