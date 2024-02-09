@@ -38,22 +38,23 @@ For context, the Raspberry Pi is a compact computer that runs a Linux-based oper
 
 ### Transfer Files from Another Device to RasPi
 Ok, now we can run scripts remotely on the RasPi terminal from our personal device! But how do we get our scripts/applications onto the RasPi remotely? We can use a variety of file transfer applications such as WinSCP, Cyberduck, or FileZilla. For this part of the tutorial, we will use WinSCP on our personal device but the same instructions apply to the other applications.
-On WinSCP, configure a new session with the following parameters
-File protocol: SFTP
-Host name: <RASPI_ADDRESS_HERE>
-Port number : 22
-Username: Your RasPi username (usually ‘pi’ by default)
-Password: Your RasPi password
-You can save this session so that you do not have to retype these parameters when you connect to the RasPi in the future. After saving the session, click login to connect to the RasPi
-The WinSCP interface should have two panels: one panel represents the RasPi directory while the other panel represents the directory on your current device. You can freely navigate the directories on either panel and drag files from your local directory panel to the RasPi panel to transfer them.
-Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi in a terminal window to run the desired files
+1. On WinSCP, configure a new session with the following parameters
+   - File protocol: SFTP
+   - Host name: <RASPI_ADDRESS_HERE>
+   - Port number : 22
+   - Username: Your RasPi username (usually ‘pi’ by default)
+   - Password: Your RasPi password
+
+    You can save this session so that you do not have to retype these parameters when you connect to the RasPi in the future. After saving the session, click login to connect to the RasPi
+2. The WinSCP interface should have two panels: one panel represents the RasPi directory while the other panel represents the directory on your current device. You can freely navigate the directories on either panel and drag files from your local directory panel to the RasPi panel to transfer them.
+3. Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi in a terminal window to run the desired files
 
 # Use Cases
-Home automation:
+### Home automation:
 If you have many IOT devices on the same network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that SSHs into each IOT device (using their IP addresses) to send commands or gather data from the device. Running this script on the RasPi means that the controller will be running 24/7 (assuming it is on). As a result, we don’t have to worry about keeping the script running on our personal computer all the time.
-File server:
+### File server:
 Even simpler than running scripts/programs, the RasPi can be used as a generic file server. Assuming a sufficiently large storage microSD card, the RasPi can be used to store and share files between devices on the local network.
-Personal Website:
+### Personal Website:
 The RasPi can host a website using various common web server packages (e.g. Apache, Nginx). There are many tutorials on how to initialize the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. Accessing the website on the internet would require configuring your WiFi router to forward external requests to the RasPi’s local IP address.
 
 # Conclusion
