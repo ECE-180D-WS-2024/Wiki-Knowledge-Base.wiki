@@ -29,10 +29,17 @@ To understand the properties of a channels, we require an understanding of what 
 
 ### The additive white Gaussian (AWGN) channel
 
-## Forward Error Correction
+## Forward Error Correction (FEC)
+
+Under these noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error. However, this clearly can not be done by simply sending the bits due to the noise, therefore we have forward error correction or channel coding. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message. 
+
+Figure : Overall communication system with the addition of forward error correction
+
+Communication systems inevitably face noise, therefore, we need forward error correction codes and that addition to our system is reflected in Figure. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementation FEC codes, because we encode and decode our messages, which creates codes that our computers communicate with. 
+
 
 ### Repetition Codes
-We begin with a simple example of a three-bit repetition code.
+We begin with a simple example of a forward error correction code, a three-bit repetition code.
 
 This code performance
 
@@ -55,3 +62,5 @@ Although I will not present the technical aspect of more codes due to their comp
 [2] Cover, Thomas M.; Thomas, Joy A. (1991). Elements of Information Theory. Hoboken, New Jersey: Wiley. [ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier)) [978-0-471-24195-9](https://en.wikipedia.org/wiki/Special:BookSources/978-0-471-24195-9).
 
 [3] [Shannon, C. E.](https://en.wikipedia.org/wiki/Claude_E._Shannon) (1948). "A Mathematical Theory of Communication". Bell System Technical Journal. 27 (3): 379–423. [doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002%2Fj.1538-7305.1948.tb01338.x).
+
+[4] https://www.signalintegrityjournal.com/articles/1284-what-is-fec-and-how-do-i-use-it
