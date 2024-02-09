@@ -1,7 +1,7 @@
-### Intro
+# Intro
 In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a versatile powerhouse. One of its most major popular applications is as a server, where it can be used to host websites, control other IOT devices, and much more! If you have an application that needs to run 24/7 and/or interface with other IOT devices, odds are you can run it on a Raspberry Pi. This takes away the headache of keeping your computer running all the time or having your web application down for periods of time when you don’t have a device available to run it. Let’s take a look at how to set up our Raspberry Pi server and some example uses!
 
-### Setup
+# Setup
 For context, the Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can also use any Raspberry Pi model, but the computing power and memory size for different models will vary. This SSH server will enable other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
 Setup the Raspberry Pi OS
 We first image the Raspian OS onto a microSD card. The microSD card should be at least 32 GB so that there is adequate space for both the OS and your application files. The OS can be loaded onto the microSD card using the Raspberry Pi Imager software downloaded here: https://www.raspberrypi.com/software/ 
@@ -35,7 +35,7 @@ You can save this session so that you do not have to retype these parameters whe
 The WinSCP interface should have two panels: one panel represents the RasPi directory while the other panel represents the directory on your current device. You can freely navigate the directories on either panel and drag files from your local directory panel to the RasPi panel to transfer them.
 Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi in a terminal window to run the desired files
 
-### Use Cases
+# Use Cases
 Home automation:
 If you have many IOT devices on the same network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that SSHs into each IOT device (using their IP addresses) to send commands or gather data from the device. Running this script on the RasPi means that the controller will be running 24/7 (assuming it is on). As a result, we don’t have to worry about keeping the script running on our personal computer all the time.
 File server:
@@ -43,7 +43,7 @@ Even simpler than running scripts/programs, the RasPi can be used as a generic f
 Personal Website:
 The RasPi can host a website using various common web server packages (e.g. Apache, Nginx). There are many tutorials on how to initialize the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. Accessing the website on the internet would require configuring your WiFi router to forward external requests to the RasPi’s local IP address.
 
-### Conclusion
+# Conclusion
 Altogether, the Raspberry Pi is a compact, powerful solution for server-based projects. It is also easily scalable with other RaspPis/IOT devices, which greatly expands its potential uses and capabilities. People have performed advanced projects, such as daisy-chaining RasPi servers to extend WiFi coverage or distributing control tasks between multiple RasPis. The possibilities are truly endless, which is what makes developing RasPi server applications so exciting.
 
-### References
+# References
