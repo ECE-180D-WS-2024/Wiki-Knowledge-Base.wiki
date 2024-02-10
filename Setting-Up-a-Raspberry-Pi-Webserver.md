@@ -1,12 +1,18 @@
-# WIP
 # Intro
 In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a versatile powerhouse. One of its most major popular applications is as a server, where it can be used to host websites, control other IOT devices, and much more! If you have an application that needs to run 24/7 and/or interface with other IOT devices, odds are you can run it on a Raspberry Pi. This takes away the headache of keeping your computer running all the time or having your web application down for periods of time when you don’t have a device available to run it. Let’s take a look at how to set up our Raspberry Pi server and some example uses!
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/raspi.jpg" width="500">
+</p>
 
 # Setup
 For context, the Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can also use any Raspberry Pi model, but the computing power and memory size for different models will vary. This SSH server will enable other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
 ### Download the Raspberry Pi OS
-1. We first image the Raspian OS onto a microSD card. The microSD card should be at least 32 GB so that there is adequate space for both the OS and your application files. The OS can be loaded onto the microSD card using the Raspberry Pi Imager software downloaded here: https://www.raspberrypi.com/software/ 
+1. We first image the Raspian OS onto a microSD card. The microSD card should be at least 32 GB so that there is adequate space for both the OS and your application files. The OS can be loaded onto the microSD card using the Raspberry Pi Imager software [[1](https://www.raspberrypi.com/software/)]
     - There are more detailed instructions here on which version of the OS to choose based on your RasPi model https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager 
+
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/raspi_imager.jpg" width="800">
+</p>
 
 2. Insert the microSD card into the microSD slot on the RasPi and turn it on for your first boot! You should be prompted with a window to set up WiFi and other settings. Make sure to check “Enable SSH”  in the “Services” tab for our web server
 ### Update Your RasPi and Set up SSH Connection
@@ -16,7 +22,7 @@ For context, the Raspberry Pi is a compact computer that runs a Linux-based oper
     sudo apt upgrade
     sudo apt install openssh-server
     ```
-    These commands will update your RasPi system and install the OpenSSH server package which we will use to set up our web server. The SSH server should already be running and we can verify this by the command
+    These commands will update your RasPi system and install the OpenSSH server package [[2](https://www.openssh.com/)] which we will use to set up our web server. The SSH server should already be running and we can verify this by the command
     ```
     sudo service ssh status
     ```
@@ -46,18 +52,37 @@ Ok, now we can run scripts remotely on the RasPi terminal from our personal devi
    - Password: Your RasPi password
 
     You can save this session so that you do not have to retype these parameters when you connect to the RasPi in the future. After saving the session, click login to connect to the RasPi
+
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/winscp_session.png" width="600">
+</p>
+
 2. The WinSCP interface should have two panels: one panel represents the RasPi directory while the other panel represents the directory on your current device. You can freely navigate the directories on either panel and drag files from your local directory panel to the RasPi panel to transfer them.
+
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/winscp_windows.png" width="800">
+</p>
+
 3. Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi in a terminal window to run the desired files
 
 # Use Cases
-### Home automation:
+### Home automation[[3](https://www.electromaker.io/blog/article/9-best-raspberry-pi-smart-home-software-options/)]:
 If you have many IOT devices on the same network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that SSHs into each IOT device (using their IP addresses) to send commands or gather data from the device. Running this script on the RasPi means that the controller will be running 24/7 (assuming it is on). As a result, we don’t have to worry about keeping the script running on our personal computer all the time.
-### File server:
+### File server[[4](https://raspberrytips.com/raspberry-pi-file-server/)]:
 Even simpler than running scripts/programs, the RasPi can be used as a generic file server. Assuming a sufficiently large storage microSD card, the RasPi can be used to store and share files between devices on the local network.
-### Personal Website:
+### Personal Website[[5](https://www.instructables.com/Host-your-website-on-Raspberry-pi/)]:
 The RasPi can host a website using various common web server packages (e.g. Apache, Nginx). There are many tutorials on how to initialize the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. Accessing the website on the internet would require configuring your WiFi router to forward external requests to the RasPi’s local IP address.
 
 # Conclusion
 Altogether, the Raspberry Pi is a compact, powerful solution for server-based projects. It is also easily scalable with other RaspPis/IOT devices, which greatly expands its potential uses and capabilities. People have performed advanced projects, such as daisy-chaining RasPi servers to extend WiFi coverage or distributing control tasks between multiple RasPis. The possibilities are truly endless, which is what makes developing RasPi server applications so exciting.
 
 # References
+[1] https://www.raspberrypi.com/software/
+
+[2] https://www.openssh.com/
+
+[3] https://www.electromaker.io/blog/article/9-best-raspberry-pi-smart-home-software-options/
+
+[4] https://raspberrytips.com/raspberry-pi-file-server/
+
+[5] https://www.instructables.com/Host-your-website-on-Raspberry-pi/
