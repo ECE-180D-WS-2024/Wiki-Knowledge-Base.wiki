@@ -73,7 +73,7 @@ def recover_game_data():
     for player, scores in player_data_buffer.items():
         print(f"{player}: User - {scores['user_score']} | AI - {scores['AI_score']}")
 
-#7. Function for game logic
+# 7. Function for game logic
 def determine_winner(user_choice, AI_choice):
     if user_choice == AI_choice:
         return 0, 0
@@ -84,7 +84,7 @@ def determine_winner(user_choice, AI_choice):
     else:
         return 0, 1
 #--------------------------------------------------
-#8. Create client and begin comms with MQTT
+# 8. Create client and begin comms with MQTT
 # Create an MQTT client
 client = mqtt.Client()
 client.on_connect = on_connect
