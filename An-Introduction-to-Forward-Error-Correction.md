@@ -1,11 +1,11 @@
 # An Introduction to Forward Error Correction
 ## Introduction
-The communication of information is key in our modern lives. This idea is even evident with this Wiki article, which is made to communicate important ideas. One way to communicate with each other is by turning information into bits and sending them out, which we call a communication system. With any communication system, however, we are bound to encounter errors known as noise, and miscommunication can have dire consequences. Therefore, we must have mechanisms in our communication to correct errors and we will be focusing on the mechanism of forward error correction. This article will explain the formation of forward error correction codes and its importance by introducing you to the basic architecture of a communication system, the effect of noise on our system, and a couple forward error correction codes.
+The communication of information is key in our modern lives. This idea is even evident in this Wiki article, which is made to communicate important ideas. One way to communicate with each other is by turning information into bits and sending them out, which we call a communication system. With any communication system, however, we are bound to encounter errors known as noise, and miscommunication can have dire consequences. Therefore, we must have mechanisms in our communication to correct errors and one largely used mechanism is forward error correction. This article will explain the formation of forward error correction codes and their importance by introducing you to the basic architecture of a communication system, how we model noise, information theory basics, and forward error correction codes.
 
 ## Communication System Overview
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure1" width="500">
 
-Figure 1: A high level depiction of a communication system. 
+Figure 1: A high-level depiction of a communication system. 
 
 Figure 1 depicts a simple model of a communication system. We begin with a user, for example, the computer that needs to send information in the form of bits. The transmitter then transmits these bits using a physical medium, which will eventually be processed by a receiver. 
 
@@ -112,7 +112,7 @@ ylabel('Capacity, C')
 
 Figure 6: Channel capacity of a BSC channel
 
-It makes sense that our capacity is at zero when $p$=.5 because when there is an equally likely probability of a bit flip, we have no idea what the bit could be. Moreover, when there is no probability of error, our capacity is one because we can send the straight message bits, which is rate 1, since we send one bit per channel use. It may be perplexing as to why the capacity goes up when the error goes up past $p$=.5, but this occurs because if our $p$=1, all we have to do is flip the bits to get back to our original message, which is again rate 1 and reflected in Figure 6.  
+It makes sense that our capacity is at zero when $p$=.5 because when there is an equally likely probability of a bit flip, we have no idea what the bit could be. Moreover, when there is no probability of error, our capacity is one because we can send the straight message bits, which is rate 1 since we send one bit per channel use. It may be perplexing as to why the capacity goes up when the error goes up past $p$=.5, but this occurs because if our $p$=1, all we have to do is flip the bits to get back to our original message, which is again rate 1 and reflected in Figure 6.  
 
 ### The additive white Gaussian noise (AWGN) channel
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGN%20channel.png" width ="500">
@@ -153,14 +153,75 @@ Figure 9: Overall communication system with the addition of forward error correc
 Communication systems inevitably face noise, therefore, we need forward error correction codes, and that addition to our system is reflected in Figure 9. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementations FEC codes because we encode and decode our messages, which creates codes that our computers communicate with. 
 
 ### Repetition Codes
-We begin with a simple example of a forward error correction code, a three-bit repetition code.
+We begin with a simple example of a forward error correction code, a three-bit repetition code. The three-bit repetition code sends 000 when the input is a 0 and 111 when the input is a 1. After the message travels through the channel, it will experience noise in the form of bit flips, and we must decode our message. Our decoding is decided based on this table and what our output is
+| Output   | Decoded Output |
+| -------- | ------- |
+| 000  | 0    |
+| 001 | 0     |
+| 010    | 0   |
+| 100  | 0    |
+| 101 | 1     |
+|  110  | 1   |
+| 011  | 1    |
+| 111 | 1     |
+Table 1: Three-bit repetition code
 
+Our system is now more robust to errors because instead of one-bit flip causing an error, we require two-bit flips. Presume we have $p$=.1 in a BSC. We examine the code over a BSC channel instead of an AWGN channel because we are looking at binary input-output, however, most codes are tested over an AWGN channel because it mimics nature and our input is all real usually.  If we were to just send one bit, our probability of error is .1, but when we send three bits, we need to have two-bit flips or one bit flip, so our probability of error is .028. We have reduced our error three-fold because we applied forward error correction and added redundant information by repeating the bit. This demonstrates the power of forward error correction in reducing our percentage error, however, this code is not optimal because even if we are reducing the error, we are not reaching channel capacity. The rate for a three-bit repetition code is $\frac{1}{3}$ Thus, we see a clear tradeoff in code design between rate and probability of error.
+
+We can reduce this error by increasing the number of repetitions, N. The code below plots the theoretical and experimental error rates of various N-bit repetition codes. 
+
+```MATLAB
+N = [1,3,5,6,7,8,9,10,20,30,40,50,60]; %Number of Repetitions
+p = .1; %Probability 
+numTrials = 100000; %Number of Trials
+errorRate = zeros(1,size(N,2)); %Store experimental error rate
+theoreticalErrorRate = zeros(1,size(N,2)); %Store theoretical error rate
+for n = 1:numTrials
+    message = randi([0 1], 1, 1);
+    for i = 1:size(N,2)
+        if message == 1
+            encoded_message = ones(1,N(i));
+        else
+            encoded_message = zeros(1,N(i));
+        end
+        output= bsc(encoded_message, p);
+        [numerrs,pcterrs] = biterr(encoded_message,output);
+        if pcterrs >= .5
+           errorRate(i) = errorRate(i) + 1; 
+        end
+    end
+end
+errorRate = errorRate./numTrials;
+
+for i = 1:size(N,2)
+    theoreticalErrorRate(i) = calculateErrorRate(p, N(i));
+end
+
+N = 1./N;
+scatter(N, errorRate,[], "green", "filled");
+set(gca,'yscale','log')
+hold on
+plot(N, theoreticalErrorRate, Color="blue");
+title("Bit error rate vs Rate (1/N)");
+xlabel('Rate (1/N)')
+ylabel('Bit error Rate')
+
+function P_error = calculateErrorRate(p, N)
+    P_error = 0;
+    % Start summing from the smallest number of errors needed to fail (more than half)
+    start = ceil(N/2);
+    % Calculate for more than half of the bits being in error
+    for k = start:N
+        P_error = P_error + nchoosek(N, k) * p^k * (1-p)^(N-k);
+    end
+end
+```
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/RepetitionCodeErrorRate.png" width="500">
 Figure 10: Performance of repetition codes based on N
 
-We examine the code over a BSC channel instead of an AWGN channel because we are looking at binary input-output, however, most codes are tested over an AWGN channel because it mimics nature and our input is all real usually. This code performance
-
+As we go higher in N, we need higher test cases, which requires too much computational complexity. Therefore, in Figure 10, there are fewer green dots, which are the experimental points, compared to points for the blue curve, which is theoretical. The dots match up well with the blue curve demonstrating the accuracy of our theoretical curves. The oscillating behavior can be explained by the fact that for even number N, we have to consider ties, which increases the number of codewords that can be an error, so we see spikes for even N compared to odd N. Ultimately, for repetition codes as we increase N our error is shown to approach zero in Figure 10, which is desirable, however, we are moving away from capacity, so this code is not sufficient for practical applications, but a good way to understand how forward error correction improves error by adding redundancy.
 ### The vast ecosystem of codes
-Repetition codes are the most basic example and very clearly poor performing. This example is just the tip of the iceberg of a vast ecosystem of codes that have been discovered and are waiting to be discovered. Thus, equipped with the structural framework of forward error correction this article has laid, I encourage you to explore more codes and delve further into the world of channel coding. A list of codes to explore along with their application space include 
+Repetition codes are the most basic example and very clearly poor performing. This example is just the tip of the iceberg of a vast ecosystem of codes that have been discovered and are waiting to be discovered. A list of codes to explore along with their application space include 
 
 - Reed Solomon Codes (used in CDs, DVDs)
 - Polar Codes (used in the 5G standard)
@@ -175,6 +236,8 @@ Although I will not present the technical aspect of more codes due to their comp
 Figure 11: LDPC performance under an AWGN channel
 
 ## Conclusion
+Communication systems are vital to our everyday lives, as we rely on communicating with each other wirelessly for any operation or just to connect with loved ones. This article presented the basic architecture of communication systems and the problems that noise creates for our system. Through a technical discussion of information theory and analysis of channels, we present the need for forward error correction to achieve capacity. Forward error corrections make modern-day communication possible and we always require more channel coding theorists to push the boundary. Thus, equipped with the structural framework of forward error correction this article has laid, I encourage you to explore more codes and delve further into the world of channel coding and make the world more connected as we increase the rate at which information can travel.
+
 ## References
 [1] https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html
 
