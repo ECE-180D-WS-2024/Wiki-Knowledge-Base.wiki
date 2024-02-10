@@ -1,4 +1,4 @@
-**Introduction to OpenCV in Game Development**
+## Introduction to OpenCV in Game Development
 OpenCV, an open-source computer vision library, has transformed numerous technology sectors with its powerful image and video analysis capabilities. In the realm of game development, OpenCV offers unique opportunities to enhance gameplay and interaction through motion detection, player tracking, and more. This article introduces OpenCV's application in game development, providing insights and examples to inspire both current and future students in this course.
 
 ##What is OpenCV?
