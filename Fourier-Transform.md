@@ -56,11 +56,11 @@ Engineering and Science:
 (1) Structural analysis: Identifying natural frequencies of structures, predicting potential resonances and deformations.
 (2) Material science: Studying material properties based on their response to specific frequencies (e.g., ultrasonic testing).
 (3) Medical imaging: Analyzing brain activity (EEG), visualizing blood flow (MRI), image reconstruction (CT scans).
-Other Applications:
 
-Data compression: Exploiting the sparsity of information in the frequency domain for efficient data storage and transmission.
-Financial analysis: Identifying trends and patterns in financial time series data.
-Cryptography: Implementing frequency-based encryption techniques
+Other Applications:
+(1) Data compression: Exploiting the sparsity of information in the frequency domain for efficient data storage and transmission.
+(2) Financial analysis: Identifying trends and patterns in financial time series data.
+(3) Cryptography: Implementing frequency-based encryption techniques
 
 ## Explanation of the Fast Fourier Transform 
 
