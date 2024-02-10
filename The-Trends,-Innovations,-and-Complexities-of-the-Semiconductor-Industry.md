@@ -29,6 +29,7 @@ The semiconductor industry confronts a multitude of intricate challenges as it g
 Figure 3: Graph from Our World in Data. Number of transistors present on microchips per year
 
 # Conclusion
+The semiconductor industry poses a unique nexus of challenges and opportunities. It is here where the relentless pursuit of Moore’s Law meets the frontier of technological innovation. While the challenges and complexities demand inventive solutions, simultaneously, the industry is propelled forward by groundbreaking advancements such as quantum computing and extreme ultraviolet lithography. The advancement of IoT, 5G, and AI also pushes the industry to new heights, garnishing the semiconductor landscape with high demands for specialized components. With the CHIPS and Science Act underway, it is an exciting time for advancements in the U.S. semiconductor manufacturing realm, signaling a strategic and pivotal initiative to bolster domestic semiconductor capabilities.
 
 # References
 [1] https://employamerica.medium.com/a-brief-history-of-semiconductors-how-the-us-cut-costs-and-lost-the-leading-edge-c21b96707cd2
