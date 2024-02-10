@@ -78,10 +78,13 @@ Cooley-Tukey algorithm: This popular FFT algorithm factors N (number of samples)
 3. Twiddle factors:
 These pre-computed factors (e^(-j2pikn/N)) are used in the butterfly operations. By storing these values beforehand, we avoid redundant calculations within the loop, increasing efficiency.
 
-## Consequences and limitations:
+Consequences and limitations of FFT:
 Efficiency: FFT algorithms reduce the complexity from O(N^2) for DFT to O(N log N), a significant improvement for large N.
 Memory: While faster, FFT implementations often require more memory due to temporary data storage during the recursive calculations.
 Restrictions: FFT algorithms usually require N to be a power of 2 for optimal efficiency. Non-power-of-2 sizes require zero-padding or other adaptations.
+
+## Applications of FFT: 
+
 
 ## Sources:
 [1] https://www.thefouriertransform.com/  
