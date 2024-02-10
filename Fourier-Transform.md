@@ -88,4 +88,7 @@ Restrictions: FFT algorithms usually require N to be a power of 2 for optimal ef
 [2] An Interactive Guide To The Fourier Transform   
 https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/  
 [3] Fourier Transform - Science Direct  
-https://www.sciencedirect.com/topics/chemistry/fourier-transform
+https://www.sciencedirect.com/topics/chemistry/fourier-transform  
+[4] Fast Fourier Transform Explained  
+https://builtin.com/articles/fast-fourier-transform  
+
