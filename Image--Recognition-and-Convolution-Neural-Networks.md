@@ -20,6 +20,9 @@ Neural networks depend on labeled images as training data to gain an understandi
 
 ## References
 [1] Khandelwal, Prerak. “Basics of Image Recognition: A Beginner’s Approach.” Medium, Becoming Human: Artificial Intelligence Magazine, 28 Jan. 2022, becominghuman.ai/basics-of-image-recognition-a-beginners-approach-4b534c94a884.
+
 [2] “Image Recognition.” Image Recognition - an Overview | ScienceDirect Topics, www.sciencedirect.com/topics/engineering/image-recognition. Accessed 9 Feb. 2024.
+
 [3] Lang, Niklas. “Breaking down Convolutional Neural Networks: Understanding the Magic behind Image Recognition.” Medium, Towards Data Science, 13 May 2023, towardsdatascience.com/using-convolutional-neural-network-for-image-classification-599
+
 [4] “Image Recognition with Machine Learning: How and Why?” Kili, kili-technology.com/data-labeling/computer-vision/image-annotation/image-recognition-with-machine-learning-how-and-why. Accessed 9 Feb. 2024.
