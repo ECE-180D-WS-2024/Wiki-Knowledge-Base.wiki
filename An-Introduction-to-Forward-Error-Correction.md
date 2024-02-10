@@ -240,12 +240,12 @@ Figure 11: LDPC performance under an AWGN channel
 Communication systems are vital to our everyday lives, as we rely on communicating with each other wirelessly for any operation or just to connect with loved ones. This article presented the basic architecture of communication systems and the problems that noise creates for our system. Through a technical discussion of information theory and analysis of channels, we present the need for forward error correction to achieve capacity. Forward error corrections make modern-day communication possible and we always require more channel coding theorists to push the boundary. Thus, equipped with the structural framework of forward error correction this article has laid, I encourage you to explore more codes and delve further into the world of channel coding and make the world more connected as we increase the rate at which information can travel.
 
 ## References
-[1] https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html
+[1]D. MacKay, “Repetition codes,” www.inference.org.uk, May 10, 1997. https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html (accessed Feb. 10, 2024).
 
-[2] Cover, Thomas M.; Thomas, Joy A. (1991). Elements of Information Theory. Hoboken, New Jersey: Wiley. [ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier)) [978-0-471-24195-9](https://en.wikipedia.org/wiki/Special:BookSources/978-0-471-24195-9).
+[2]T. M. Cover and J. A. Thomas, Elements of information theory. Hoboken, N.J.: Wiley-Interscience, 2006.
 
-[3] [Shannon, C. E.](https://en.wikipedia.org/wiki/Claude_E._Shannon) (1948). "A Mathematical Theory of Communication". Bell System Technical Journal. 27 (3): 379–423. [doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002%2Fj.1538-7305.1948.tb01338.x).
+[3]C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, vol. 27, no. 3, pp. 379–423, 1948.
 
-[4] https://www.signalintegrityjournal.com/articles/1284-what-is-fec-and-how-do-i-use-it
+[4]C. Liu, “What is FEC, and How Do I Use It?,” www.signalintegrityjournal.com, Jun. 01, 2019. https://www.signalintegrityjournal.com/articles/1284-what-is-fec-and-how-do-i-use-it
 
-[5] https://www.semanticscholar.org/paper/Design-of-capacity-approaching-irregular-codes-Richardson-Shokrollahi/02746a7981e1e6a8fd252b80e31bf782f5843eec
+[5]T. J. Richardson, M. A. Shokrollahi, and R. L. Urbanke, “Design of capacity-approaching irregular low-density parity-check codes,” IEEE Transactions on Information Theory, vol. 47, no. 2, pp. 619–637, 2001, doi: https://doi.org/10.1109/18.910578.
