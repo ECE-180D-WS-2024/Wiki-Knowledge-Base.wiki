@@ -1,0 +1,32 @@
+# An Introduction to Forward Error Correction
+## Introduction
+The communication of information is key in our modern lives. This idea is even evident with this Wiki article, which is made to communicate important ideas. One way to communicate with each other is by turning information into bits and sending them out, which we call a communication system. With any communication system, however, we are bound to encounter errors known as noise, and miscommunication can have dire consequences. Therefore, we must have mechanisms in our communication to correct errors and we will be focusing on the mechanism of forward error correction. This article will explain the formation of forward error correction codes and its importance by introducing you to the basic architecture of a communication system, the effect of noise on our system, and a couple forward error correction codes.
+
+## Communication System Overview
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure1" width="500">
+
+## Noise
+The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips. In the binary case, this means we will interpret a one as a zero or a zero as a one.
+ 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure2.PNG" width="500">
+
+In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel to simplify our discussion.
+
+## A crash course in Information Theory
+To understand the channels, we require an understanding of what channel capacity implies. To do so, understanding a couple of fundamental information theory concepts is crucial. 
+### Entropy
+### Mutual Information
+### Channel Capacity
+
+### The binary symmetric channel
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSC.PNG" width="500">
+
+### The additive white Gaussian (AWGN) channel
+
+## Forward Error Correction
+We begin with a simple example of a three-bit repetition code.
+## Conclusion
+## References
+[1] https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html
+[2] Cover, Thomas M.; Thomas, Joy A. (1991). Elements of Information Theory. Hoboken, New Jersey: Wiley. [ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier)) [978-0-471-24195-9](https://en.wikipedia.org/wiki/Special:BookSources/978-0-471-24195-9).
+[3] [Shannon, C. E.](https://en.wikipedia.org/wiki/Claude_E._Shannon) (1948). "A Mathematical Theory of Communication". Bell System Technical Journal. 27 (3): 379–423. [doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002%2Fj.1538-7305.1948.tb01338.x).
