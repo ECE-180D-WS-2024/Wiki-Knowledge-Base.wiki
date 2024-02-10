@@ -69,7 +69,7 @@ def on_message(client, userdata, msg):
     # Update the persistent game data in the file
     save_game_data_to_file()
 
-# 6. Define functions to handle file writing and reading 
+# 5. Define functions to handle file writing and reading 
 def save_game_data_to_file():
     # Save game data to a file (game_data.json)
     with open("game_data.json", "w") as file:
@@ -80,7 +80,7 @@ def recover_game_data():
     print("Lifetime Wins Tally:")
     print(f"Human: {game_data_buffer['human_score']} | AI: {game_data_buffer['AI_score']}")
 
-# 7. Function for game logic
+# 6. Function for game logic
 def determine_winner(user_choice, AI_choice):
     if user_choice == AI_choice:
         print("It's a tie!")
@@ -95,7 +95,7 @@ def determine_winner(user_choice, AI_choice):
         return 0, 1
 
 #--------------------------------------------------
-# 8. Create client and begin comms with MQTT
+# 7. Create client and begin comms with MQTT
 # Create an MQTT client
 client = mqtt.Client()
 client.on_connect = on_connect
@@ -105,7 +105,7 @@ client.on_message = on_message
 # Connect to the MQTT broker
 client.connect("mqtt.eclipseprojects.io", 1883, 60)
 
-# 9. Start the MQTT client loop
+# 8. Start the MQTT client loop
 client.loop_start()
 
 try:
@@ -133,11 +133,11 @@ finally:
 ## Implementing the Code
 The following sub-sections are labeled with a number which corresponds to a section in the code which is shared above. Please refer to the provided code sections as needed. 
 
-##### 1. Including Libraries 
+##### **1. Including Libraries **
 
 Assuming the paho MQTT library is installed on your machine, the first step to use MQTT is including the library "paho.mqtt.client" in your python script. This libarary will allow us to create a client which will communicate through the MQTT broker. In addition, we also want to include the "json" library for file writing/reading, "random" to randomize the computers moves, and "time" which will be used to create delays in our code. 
 
-##### 2. Defining Data Buffers
+##### 2. **Defining Data Buffers**
 
 In this section of code, we are declaring the data structure which will keep track of game data. This can be any data structure that suits your particular game. Good choices are lists, defenitions, and qeueus. If you would like to learn more information on the differnet data structures and how they work; see reference #3 at the bottom of this wiki article. 
 
@@ -149,7 +149,7 @@ game_data_buffer = {'human_score': 0, 'AI_score': 0}
 } 
 ```
 
-##### 3. Loading Game History (If it exists)
+##### **3. Loading Game History (If it exists)**
 Here we define a function which upon call will locate a file called "player_wins.json" and load it into our data buffer. Here is a quick breakdown of what is happening: 
 
 ``` python
@@ -169,7 +169,7 @@ game_data_buffer = load_game_data_from_file()
 * except FileNotFoundError: If the specified file ("player_wins.json") is not found, this block catches the FileNotFoundError exception.
 * return {}: If an exception occurs (e.g., the file is not found), an empty dictionary ({}) is returned.
 
-##### 4. MQTT Callbacks
+##### **4. MQTT Callbacks**
 MQTT callbacks are specific functions that run under specific circumsatances when you try to connect a client over the MQTT broker. The three main ones are:
 
 * on_connect() : This function runs when the client sucessfully connects through MQTT. For simpler programs, this function only confirms connection through a print statement and allows the client to subscribe to a specific topic. However, for our application, we use the on_connect() function to a little bit more. After confimation of connection and subscribing to the topic we additionally search for game data if it exists. This is shown in the line:
@@ -196,8 +196,63 @@ MQTT callbacks are specific functions that run under specific circumsatances whe
         save_player_data_to_file()
 ```
 
-* on_message(): This function is called anytime a new new message is received through MQTT. In our case, this is called whenever our user inputs their choice for rock, paper, or scissors. Once the input is received, we publish it and then this function is called. The function will read both the players and computers moves, and then call the function which handles the game logic.  
+* on_message(): This function is called anytime a new new message is received through MQTT. In our case, this is called whenever our user inputs their choice for rock, paper, or scissors. Once the input is received, we publish it and then this function is called. The function will read both the players and computers moves, and afterwards call the determine_winner() function which handles the game logic. The important thing to notice is that afterwards, we update our data buffer, print the results to the screen, and then directly save the new data to the file. With each round the file will be overwritten to reflect the new history. This keeps a current scoreboard directly after the results are determined. 
 
+##### **5. Reading and Writing data functions**
+These functions are simply used to write and display the data from the files
+
+##### **6. Game Logic**
+This function is what handles the game logic. Depending on your application, this may be more complex or simple. For rock paper scissors, this function simply compares the choices of the human user and the computer and determines the winner based off the standard rock, paper, scissors rules. Once the results are determined, it returns the results. 
+
+##### **7. Creating a client with MQTT**
+```python
+# Create MQTT Client
+client = mqtt.Client()
+
+# Assign Callback Functions
+client.on_connect = on_connect
+client.on_disconnect = on_disconnect
+client.on_message = on_message
+
+# Connect to MQTT Broker
+client.connect("mqtt.eclipseprojects.io", 1883, 60)
+```
+
+* Create MQTT Client:
+   - This line creates an instance of the MQTT client. The `mqtt.Client()` creates a new MQTT client object.
+
+* Assign Callback Functions:
+   - These lines assign callback functions to the client instance. Callback functions are user-defined functions that get executed when certain events occur, like when the client connects to the broker (`on_connect`), disconnects (`on_disconnect`), or receives a message (`on_message`).
+
+* Connect to MQTT Broker:
+   - This line connects the MQTT client to the specified MQTT broker. The parameters are:
+      - `"mqtt.eclipseprojects.io"`: The address of the MQTT broker.
+      - `1883`: The port number on which the MQTT broker is listening.
+      - `60`: The keep-alive interval in seconds. It defines the maximum time interval between communications with the broker. If no communication happens within this interval, the broker considers the client disconnected.
+
+In summary, this code initializes an MQTT client, assigns callback functions to handle connection, disconnection, and message events, and then connects the client to an MQTT broker. Once connected, the client will start listening for incoming messages and trigger the appropriate callback functions when events occur.
+
+##### **8. Starting MQTT client loop**
+* Start MQTT Client Loop:
+   - `client.loop_start()`: This line starts a background thread that handles the MQTT client's communication loop. The loop allows the client to efficiently process incoming and outgoing messages without blocking the main thread.
+
+* Infinite Loop for Simulating a Game:
+   - This block contains a `while True` loop, which runs indefinitely. It simulates the continuous flow of a game. In a real game, this loop would likely wait for user input, make decisions, and then publish those decisions to the MQTT broker.
+
+* Publish Player Choices to MQTT Topic:
+   - Inside the loop, random choices for the player and AI are generated, and a dictionary (`player_choices`) is created. This dictionary is then converted to JSON format and published to the "game/player_choices" topic on the MQTT broker.
+
+* Sleep Between Games:
+   - `time.sleep(5)`: This line pauses the execution of the program for 5 seconds between games. It simulates a delay between rounds.
+
+* Handling KeyboardInterrupt:
+   - `except KeyboardInterrupt:`: This part catches a `KeyboardInterrupt` exception, typically triggered by pressing Ctrl+C. It allows the program to exit gracefully.
+
+* Stop MQTT Client Loop and Disconnect:
+   - `client.loop_stop()`: This stops the background thread responsible for the MQTT client's loop.
+   - `client.disconnect()`: This disconnects the client from the MQTT broker when the program is interrupted or terminated. 
+## Conclusion
+In the world of gaming, where losing progress can be a frustrating setback, the combination of Python, MQTT, and data buffers proves to be a game-changer. This setup ensures that player data is safeguarded, allowing for uninterrupted gaming experiences. MQTT acts as a reliable communication link, facilitating real-time updates and efficient data exchange between players and a central server. The use of data buffers, illustrated through Python dictionaries, becomes essential for temporarily storing player information before it's transmitted or saved persistently. This, coupled with file operations for loading and saving game data, provides a safety net, ensuring that player progress is preserved, even in the face of unexpected disruptions. Essentially, the incorporation of data buffers not only enhances the reliability of player data but empowers developers to craft games that resiliently withstand unforeseen interruptions, offering players a seamless and enjoyable gaming journey.
 ## References
 ####
 1.	https://mqtt.org/
