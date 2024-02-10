@@ -119,6 +119,15 @@ It makes sense that our capacity is at zero when $p$=.5 because when there is an
 
 Figure 7: Diagram of an AWGN channel
 
+When examining the AWGN channel, we move away from binary input and now $X\in \mathbb{R}$. The noise that we add is $Z$ and $Z$ is distributed $\mathcal{N}(0,\sigma)$. So, $Y = X \oplus Y$.
+
+The capacity equation derivation for the AWGN channel poses a couple of restrictions on power and is quite complicated. Thus, I will provide the capacity equation. The capacity of an AWGN channel is 
+
+```math
+C = \frac{1}{2} \log_2 (1+\text{SNR})
+```
+
+The capacity of an AWGN channel is beautifully simple, despite how complex the Gaussian function is, and is very useful because we only consider SNR, which is usually a defined measure. This capacity equation can be graphed with MATLAB using this code. 
 ```MATLAB
 figure 
 SNR = linspace(1, 10.^(2.5), 1000);
