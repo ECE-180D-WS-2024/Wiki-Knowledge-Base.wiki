@@ -10,23 +10,20 @@ Under the umbrella of serial communication there are two primary forms on how th
 Transmission modes in serial communication refer to the direction of data flow between communicating devices. In serial communication there are three types of modes Simplex Method, Half Duplex Method, Full Duplex Method. Simplex transmission is a one way direction of data transmission where one device only receives data and the other device only transmits data. An example of this can be between a sensor and a monitoring device where the sensor only transmits data and the monitoring device only receives the data not transmitting anything back to the sensor. Half Duplex transmission data can flow in both directions, but not simultaneously. Devices can either transmit or receive at any given time, but not both simultaneously. An example of this can be seen with walkie talkies. Full Duplex transmission data flows simultaneously in both directions between the sender and receiver. Devices can transmit and receive data simultaneously. This can be seen in our phones where both devices can send an receive data and can both do it at the same time.
 ![image](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/69992477/dfa6a02c-47fc-4f4b-9498-da16db53cc67)
 
+## Common Communication Protocols
+Now that we've established what serial communication is and the two sub categories a type of communication protocol can fall under, we'll be going into more detail how exactly each communication protocol works and the advantages and disadvantages to each one.
 
-# Synchronous and Asynchronous Communication
+### SPI
+SPI communication works and its advantages and disadvantages. MISO, MOSI, SCK and SS. This can be configured as either master or slave.
 
-# 
-# 
+### UART
 
-## SPI 
-MISO, MOSI, SCK and SS. This can be configured as either master or slave.
+### I2C
 
-## UART
+### RS232
 
-## I2C
+### USB
 
-## RS232
+### 1-Wire
 
-## USB
-
-## 1-Wire
-
-## SATA
+### SATA
