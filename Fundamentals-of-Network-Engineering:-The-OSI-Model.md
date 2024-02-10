@@ -14,6 +14,9 @@ Network devices all have to be able to communicate from different layers, here a
 ## Conclusion
 Network engineering is vital in shaping the digital infrastructure that powers our connected world. By integrating hardware and software, network engineers ensure networks are efficient, secure, and scalable. The OSI model, with its seven-layered framework, is crucial for standardizing and troubleshooting network operations, promoting interoperability, and guiding technological advancements. As the field evolves, embracing next-generation technologies and protocols, the principles of the OSI model ensure the continued development of robust and efficient communication systems. Network engineering, therefore, stands at the forefront of fostering a secure, interconnected digital future, underpinning the seamless operation of both everyday internet usage and complex enterprise environments.
 
-
+## Sources
+https://en.wikipedia.org/wiki/OSI_model
+https://www.freecodecamp.org/news/osi-model-networking-layers-explained-in-plain-english/
+https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/
 
 
