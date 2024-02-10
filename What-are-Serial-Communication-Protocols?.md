@@ -28,3 +28,10 @@ UART is a widely used asynchronous serial communication protocol that facilitate
 
 # Conclusion
 Serial communication serves as a fundamental method for transmitting data between devices, whether it's through wired connections or wirelessly. It encompasses both synchronous and asynchronous communication modes, each offering distinct advantages and limitations. Understanding the transmission modes - simplex, half-duplex, and full-duplex - provides insight into the directionality of data flow between communicating devices. SPI communication, operating under full-duplex transmission and synchronized with a clock signal, enables simultaneous bidirectional data transfer between the master and slave devices, making it suitable for high-speed applications. While SPI offers advantages such as high-speed data transfer and simple implementation, it may face challenges like limited distance and increased wiring complexity in systems with multiple slave devices. On the other hand, I2C communication, with its simplicity and support for multi-master operation, caters to low-speed, short-distance communication needs, despite potential drawbacks like slower data transfer rates and susceptibility to clock stretching issues. Lastly, UART communication stands out for its simplicity and versatility, but it may not be optimal for high-speed applications due to limited data transfer rates. Overall, each serial communication protocol has its niche applications, and understanding their nuances is crucial for selecting the most suitable protocol for a given application.
+
+# References
+1. https://learn.sparkfun.com/tutorials/serial-communication/all
+2. https://www.rfwireless-world.com/Terminology/Advantages-and-Disadvantages-of-SPI.html
+3. https://www.totalphase.com/blog/2020/12/differences-between-uart-i2c/
+4. https://circuitdigest.com/tutorial/serial-communication-protocols
+5. https://microcontrollerslab.com/uart-communication-working-applications/
