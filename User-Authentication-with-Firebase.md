@@ -45,8 +45,9 @@ Run the following command and visit the url http://localhost:5002
 ```sh
 firebase serve
 ```
+Now, any time during our coding process, we can refresh the url to see our changes. The command firebase serve hosts our webpage locally so that we can guarantee its functionality before the final deployment.
 
-Edit the `index.html` as follows, pasting in the script tag from Project settings. Ensure that the urls are `app.js`, `auth.js`, and `database.js`. Refresh the url to see the changes at any given time.
+Next we edit the `index.html` as follows, pasting in the script tag from Project settings. Ensure that the urls are `app.js`, `auth.js`, and `database.js`. The `index.html` file is the file containing the code for our webpage. By adding a css style sheet, we can also do some front end work to improve the UI of the webpage.
 ```html
 <!DOCTYPE html>
 <html>
@@ -81,7 +82,7 @@ Edit the `index.html` as follows, pasting in the script tag from Project setting
 </html>
 
 ```
-Create a file `index.js` in the same directory as `index.html` and paste in the config from Project settings.
+Now we create a file `index.js` in the same directory as `index.html` and paste in the config from Project settings. The `index.js` file contains the firebase config as well as the event handlers for pressing the login and register buttons. When either button is clicked, the webapp should validate the email and correctly authenticate it as a new or existing user.
 ```javascript
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -102,7 +103,7 @@ const auth = firebase.auth()
 const database = firebase.database()
 ```
 
-We create a function to verify that the input email is in the correct format using regex.
+We can easily create a function to verify that the input email is in the correct format using regex. This function does not check if the email exists, but simply checks whether the format is valid or not.
 ```javascript
 // Validate Email
 function validate_email(email) {
@@ -116,7 +117,7 @@ function validate_email(email) {
     }
 }
 ```
-We add the register function.
+Now we add the register function that will be called when the register button is pressed. First we parse the email and password inputs and validate the email.
 ```javascript
 // Register Function
 function register () {
@@ -129,7 +130,7 @@ function register () {
     }
 }
 ```
-We add the following code within the register function to proceed with the authentication
+We add the following code within the register function to proceed with the authentication. The authentication is done using a built-in library function from Firebase.
 ```javascript
 // User Authentication
 auth.createUserWithEmailAndPassword(email, password).then(function() {
@@ -151,7 +152,7 @@ auth.createUserWithEmailAndPassword(email, password).then(function() {
 })
 ```
 
-We create the Login Function
+Similarly, we create the Login Function to handle the event where the login button is pressed. Once again, we begin by validating the email.
 ```javascript
 // Login Function
 function login () {
@@ -167,7 +168,7 @@ function login () {
 }
 ```
 
-We add the following code within the login function to proceed with the authentication
+Once again, we add the following code within the login function to proceed with the authentication. Here the authentication is done with a sign in function since the user already exists.
 ```javascript
 auth.signInWithEmailAndPassword(email, password)
 .then(function() {
@@ -188,7 +189,7 @@ auth.signInWithEmailAndPassword(email, password)
 })
 ```
 
-In the Firebase project, click Realtime Database -> Rules and paste the following:
+Now that our authentication is working, we are ready to deploy the webpage. In the Firebase project, click Realtime Database -> Rules and paste the following:
 ```javascript
 {
   "rules": {
@@ -202,10 +203,13 @@ In the Firebase project, click Realtime Database -> Rules and paste the followin
 }
 ```
 
-Now deploy the server
+Now deploy the server using the following command.
 ```javascript
 firebase deploy
 ```
+We observe that our connection to the webpage is completely secure, without any additional code!
 
 ## Conclusion
-Any real-time multiplayer activity requires constant updates of data and synchronization between all clients. Firebase is an excellent choice for an secure, real-time, and highly performant database and backend to meet those needs. With only a few lines of code, you can deploy a fully functional web app with user authentication and store any data for free, which makes Firebase the ideal backend provider for most projects.
+Congratulations! You have succesfully deployed your first webapp with user authentication using Firebase. As you probably experienced, Firebase greatly reduces the amount of backend development; as a result, with only html and javascript we can achieve a fully deployed webapp with a database. Firebase is particularly notable for its ease-of-use that allows any developer to tackle a full-stack project.
+
+Moreover, any real-time multiplayer activity requires constant updates of data and synchronization between all clients. Firebase is an excellent choice for a secure, real-time, and highly performant database and backend to meet those needs. With only a few lines of code, you can deploy a fully functional web app with user authentication and store any data for free, which makes Firebase the ideal backend provider for most projects.
