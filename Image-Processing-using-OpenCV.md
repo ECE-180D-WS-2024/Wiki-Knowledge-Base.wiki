@@ -6,7 +6,7 @@ Welcome to our exploration of OpenCV, a powerful tool in the realm of image proc
 ## A Breif Background of Image Processing
 Image processing involves applying methods to images to improve them or extract valuable information. It's a form of signal processing where input is an image, and output can be the enhanced picture or its features. There are two types of image processing: analog and digital. Analog processing improves physical copies like prints, while digital methods allow computer-assisted alterations. Image analysts use various interpretative approaches in their work. Digital image processing techniques facilitate computer-assisted image editing. In digital processing, data undergoes three main phases: preprocessing, augmentation and display, and information extraction.
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Image.jpg" width="300">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Image.jpg" width="500">
 Figure 1. How Image Processing works, Source: https://www.researchgate.net/publication/309242883_Image_Acquisition_Noise_removal_Edge_Detection_Methods_in_Image_Processing_Using_Matlab_for_Prawn_Species_Identification
 
 When diving into the world of image processing with OpenCV, illuminating the path to mastering its myriad functionalities. Let's explore three fundamental aspects of image processing using OpenCV tutorials: Changing colorspaces, Image Gradient, and Contours.
@@ -35,7 +35,7 @@ Before we dive into extracting image derivatives with OpenCV, let's quickly gras
 The Sobel operator combines Gaussian smoothing with differentiation, making it robust against noise. It allows specifying the direction of derivatives (vertical or horizontal) using the 'yorder' and 'xorder' arguments, respectively. Additionally, the 'ksize' argument lets you define the kernel size. If 'ksize' equals -1, a 3x3 Scharr filter is applied, which typically yields better results than a 3x3 Sobel filter. 
 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Sobel%20Operator.png" width="300">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Sobel%20Operator.png" width="500">
 Figure 2. Sober operator, source: https://theailearner.com/tag/scharr-operator/
 
 ### Tutorial 3: Contours
