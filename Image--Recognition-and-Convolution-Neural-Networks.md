@@ -18,7 +18,7 @@ The fully connected layer processes the entire image by assigning a neuron to ev
 Neural networks depend on labeled images as training data to gain an understanding of how certain classes or objects look like [4]. Additionally, images of different angles of a particular object foster a deeper comprehension on how the object looks like. Training an image recognition algorithm enables CNNs to distinguish between different classes. To assess the model’s performance and accuracy, images that were not included in the training dataset are used. Approximately 80% to 90% of the entire image dataset is allocated for model training, and the rest is kept aside for testing purposes. 
  
 
-References
+## References
 [1] Khandelwal, Prerak. “Basics of Image Recognition: A Beginner’s Approach.” Medium, Becoming Human: Artificial Intelligence Magazine, 28 Jan. 2022, becominghuman.ai/basics-of-image-recognition-a-beginners-approach-4b534c94a884.
 [2] “Image Recognition.” Image Recognition - an Overview | ScienceDirect Topics, www.sciencedirect.com/topics/engineering/image-recognition. Accessed 9 Feb. 2024.
 [3] Lang, Niklas. “Breaking down Convolutional Neural Networks: Understanding the Magic behind Image Recognition.” Medium, Towards Data Science, 13 May 2023, towardsdatascience.com/using-convolutional-neural-network-for-image-classification-599
