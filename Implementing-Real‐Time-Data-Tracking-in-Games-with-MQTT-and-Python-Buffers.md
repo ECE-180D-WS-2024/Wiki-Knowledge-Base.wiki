@@ -11,15 +11,16 @@ In our Python game, we'll use software-based data structures as temporary buffer
 The following code will be a simplified example which tracks the lifetime wins of a player against the computer. When the player disconnects, the lifetime wins will be saved to a local file which will be opened every time the game is played. The next sections will go into detail analyzing the code.
 
 ```python
+# 1. Import necessary libraries 
 import paho.mqtt.client as mqtt
 import json
 import random
 import time
 
-# Dictionary to store player data in memory (buffer)
+# 2.Define data structure to store player data in memory (buffer)
 player_data_buffer = {}
 
-# Load existing wins data from file
+# 3. Load existing wins data from file
 def load_player_data_from_file():
     try:
         with open("player_wins.json", "r") as file:
@@ -29,7 +30,7 @@ def load_player_data_from_file():
 
 player_data_buffer = load_player_data_from_file()
 
-# MQTT callbacks
+# 4. MQTT callbacks
 def on_connect(client, userdata, flags, rc):
     print("Connected with result code " + str(rc))
     client.subscribe("game/player_choices")
@@ -51,7 +52,7 @@ def on_message(client, userdata, msg):
         "AI_score": player_data_buffer.get(player_id, {}).get("AI_score", 0) + AI_score
     }
 
-    # Display the tally after each round
+    # 5. Display the tally after each round
     print(f"{player_id}: {user_score} | AI: {AI_score}")
     print("Lifetime Wins Tally:")
     for player, scores in player_data_buffer.items():
