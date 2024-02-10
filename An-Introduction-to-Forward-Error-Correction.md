@@ -150,15 +150,14 @@ Under these noise channels, the channel capacity informs us that there is a theo
 
 Figure 9: Overall communication system with the addition of forward error correction
 
-Communication systems inevitably face noise, therefore, we need forward error correction codes, and that addition to our system is reflected in Figure. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementations FEC codes because we encode and decode our messages, which creates codes that our computers communicate with. 
-
+Communication systems inevitably face noise, therefore, we need forward error correction codes, and that addition to our system is reflected in Figure 9. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementations FEC codes because we encode and decode our messages, which creates codes that our computers communicate with. 
 
 ### Repetition Codes
 We begin with a simple example of a forward error correction code, a three-bit repetition code.
 
 Figure 10: Performance of repetition codes based on N
 
-This code performance
+We examine the code over a BSC channel instead of an AWGN channel because we are looking at binary input-output, however, most codes are tested over an AWGN channel because it mimics nature and our input is all real usually. This code performance
 
 ### The vast ecosystem of codes
 Repetition codes are the most basic example and very clearly poor performing. This example is just the tip of the iceberg of a vast ecosystem of codes that have been discovered and are waiting to be discovered. Thus, equipped with the structural framework of forward error correction this article has laid, I encourage you to explore more codes and delve further into the world of channel coding. A list of codes to explore along with their application space include 
