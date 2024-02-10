@@ -6,5 +6,3 @@ It's like taking a picture and asking, "What are the main colors in this image?"
 
 # The Theory 
 
-Every information can 
-be decomposed into a set of 
