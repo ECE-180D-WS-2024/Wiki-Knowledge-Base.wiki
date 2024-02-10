@@ -74,7 +74,7 @@ To add a direction for a microphone or an audio source, a pyroomacoustics.direct
     # place the microphone in the room
     room.add_microphone(loc=[2.5, 5, 1.76], directivity=dir_obj)
 
-# Works Cited
+# Sources
 
 https://www.quora.com/Audiophiles-How-does-spatial-audio-work
 
