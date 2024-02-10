@@ -12,6 +12,24 @@ Fun Example:
 Line Drawing of Joseph Fourier
 https://www.youtube.com/watch?v=r6sGWTCMz2k
 
+## Applications: 
+The Fourier Transform, both continuous and discrete, has a wide range of applications across various fields. Here are some basic examples:
+
+Signal Processing:
+(1) Audio analysis and processing: Identifying musical notes, separating instruments, noise reduction, audio compression (MP3, AAC), voice coding.
+(2) Image processing: Edge detection, image filtering (sharpening, blurring), image compression (JPEG).
+(3) Radar and communications: Analyzing signal strength, filtering specific frequencies, identifying signal sources.
+
+Engineering and Science:
+(1) Structural analysis: Identifying natural frequencies of structures, predicting potential resonances and deformations.
+(2) Material science: Studying material properties based on their response to specific frequencies (e.g., ultrasonic testing).
+(3) Medical imaging: Analyzing brain activity (EEG), visualizing blood flow (MRI), image reconstruction (CT scans).
+
+Other Applications:
+(1) Data compression: Exploiting the sparsity of information in the frequency domain for efficient data storage and transmission.
+(2) Financial analysis: Identifying trends and patterns in financial time series data.
+(3) Cryptography: Implementing frequency-based encryption techniques
+
 ## Discrete Fourier Transform (DFT) for signals:
 
 The DFT transforms a discrete signal x[n] with N samples into the frequency domain representation X[k]. Here's the formula:
@@ -44,23 +62,7 @@ The Fast Fourier Transform (FFT) is an efficient algorithm for calculating the D
 Windowing techniques are often used with the DFT to reduce spectral leakage, which occurs when finite signal segments don't align with integer periods of the desired frequencies. 
 
 
-## Basic Applications: 
-The Fourier Transform, both continuous and discrete, has a wide range of applications across various fields. Here are some basic examples:
 
-Signal Processing:
-(1) Audio analysis and processing: Identifying musical notes, separating instruments, noise reduction, audio compression (MP3, AAC), voice coding.
-(2) Image processing: Edge detection, image filtering (sharpening, blurring), image compression (JPEG).
-(3) Radar and communications: Analyzing signal strength, filtering specific frequencies, identifying signal sources.
-
-Engineering and Science:
-(1) Structural analysis: Identifying natural frequencies of structures, predicting potential resonances and deformations.
-(2) Material science: Studying material properties based on their response to specific frequencies (e.g., ultrasonic testing).
-(3) Medical imaging: Analyzing brain activity (EEG), visualizing blood flow (MRI), image reconstruction (CT scans).
-
-Other Applications:
-(1) Data compression: Exploiting the sparsity of information in the frequency domain for efficient data storage and transmission.
-(2) Financial analysis: Identifying trends and patterns in financial time series data.
-(3) Cryptography: Implementing frequency-based encryption techniques
 
 ## Explanation of the Fast Fourier Transform 
 
