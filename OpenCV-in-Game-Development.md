@@ -22,3 +22,8 @@ To begin using OpenCV in your game development projects, you'll need to familiar
 
 ##Conclusion
 OpenCV offers game developers a powerful toolset for incorporating computer vision into their games. Whether it's through motion detection for interactive gameplay, object detection for enhanced game mechanics, or creating educational content, OpenCV provides a pathway to innovative and engaging game experiences. As this technology continues to evolve, so too will the opportunities for its application in game development.
+
+##Sources
+Pysource. "How I Built a Computer Vision Game with OpenCV, Mediapipe, and Python." (https://pysource.com/2021/08/24/how-i-built-a-computer-vision-game-with-opencv-mediapipe-and-python/)
+Tautvidas Sipavičius. "Automating Basic Tasks in Games with OpenCV and Python." (https://www.tautvidas.com/blog/2018/02/automating-basic-tasks-in-games-with-opencv-and-python/)
+Learn Code By Gaming. "Real-Time Object Detection." (https://www.learncodebygaming.com/blog/real-time-object-detection)
