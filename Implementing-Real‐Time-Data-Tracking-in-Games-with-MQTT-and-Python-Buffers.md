@@ -42,6 +42,14 @@ def on_connect(client, userdata, flags, rc):
     # Check for and recover saved game data
     recover_game_data()
 
+def on_disconnect(client, userdata, rc):
+    if rc != 0:
+        print('Unexpected Disconnect')
+    else:
+        print('Expected Disconnect')
+        # Save player data to file when the client disconnects
+        save_player_data_to_file()
+
 def on_message(client, userdata, msg):
     player_choices = json.loads(msg.payload.decode())
     player_id = player_choices['player_id']
