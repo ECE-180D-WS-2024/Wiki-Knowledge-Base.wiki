@@ -31,6 +31,9 @@ def on_connect(client, userdata, flags, rc):
     print("Connected with result code " + str(rc))
     client.subscribe("game/player_choices")
 
+    # Check for and recover saved game data
+    recover_game_data()
+
 def on_message(client, userdata, msg):
     player_choices = json.loads(msg.payload.decode())
     player_id_1 = player_choices['player_id_1']
@@ -61,6 +64,12 @@ def save_player_data_to_file():
     with open("player_wins.json", "w") as file:
         json.dump(player_data_buffer, file)
 
+def recover_game_data():
+    # Display the tally at the start of each round
+    print("Wins Tally:")
+    for player, wins in player_data_buffer.items():
+        print(f"{player}: {wins} wins")
+
 # Create an MQTT client
 client = mqtt.Client()
 client.on_connect = on_connect
@@ -74,11 +83,6 @@ client.loop_start()
 
 try:
     while True:
-        # Display the tally at the start of each round
-        print("Wins Tally:")
-        for player, wins in player_data_buffer.items():
-            print(f"{player}: {wins} wins")
-
         # In a real game, you would have logic to receive player choices and publish them to "game/player_choices" topic
         # For simplicity, let's assume choices are received from another part of your code
         player_choices = {'player_id_1': 'R', 'player_id_2': 'S'}
