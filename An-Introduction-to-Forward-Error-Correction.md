@@ -146,7 +146,7 @@ Figure 8: Channel capacity of an AWGN channel
 
 Under these noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error. However, this clearly can not be done by simply sending the bits due to the noise, motivating the need for forward error correction or channel coding. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message and lower the chance of losing our message to noise. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/image.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BlockDiagram.png" width="500">
 
 Figure 9: Overall communication system with the addition of forward error correction
 
@@ -168,7 +168,9 @@ Repetition codes are the most basic example and very clearly poor performing. Th
 - Turbo Codes (3G/4G standard and deep space)
 - Convolutional Codes and Viterbi Decoding (satellites and mobile devices)
 
-Although I will not present the technical aspect of more codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with a very low error rate close to zero. The current best performing codes are LDPC codes, which are depicted in Figure 11. This shows. It is important to note that codes are not one size fits all and there are always tradeoffs in complexity, rate, and bit error for all codes that create the need for designers. 
+Although I will not present the technical aspect of more codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with a very low error rate close to zero. In Figure 11, we see codes compared to the maximum capacity of an AWGN channel indicated by the dark line labeled Shannon limit. LDPC codes have proven to be very close to capacity approaching in the simulations of this paper with around a .1dB gap, which is very small. It is important to note that codes are not one size fits all and there are always tradeoffs in complexity, rate, and bit error for all codes that create the need for designers. 
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/7-Figure3-1.png" width="500">
 
 Figure 11: LDPC performance under an AWGN channel
 
@@ -181,3 +183,5 @@ Figure 11: LDPC performance under an AWGN channel
 [3] [Shannon, C. E.](https://en.wikipedia.org/wiki/Claude_E._Shannon) (1948). "A Mathematical Theory of Communication". Bell System Technical Journal. 27 (3): 379–423. [doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002%2Fj.1538-7305.1948.tb01338.x).
 
 [4] https://www.signalintegrityjournal.com/articles/1284-what-is-fec-and-how-do-i-use-it
+
+[5] https://www.semanticscholar.org/paper/Design-of-capacity-approaching-irregular-codes-Richardson-Shokrollahi/02746a7981e1e6a8fd252b80e31bf782f5843eec
