@@ -74,6 +74,20 @@ To add a direction for a microphone or an audio source, a pyroomacoustics.direct
     # place the microphone in the room
     room.add_microphone(loc=[2.5, 5, 1.76], directivity=dir_obj)
 
+Finally, to create the RIRs and convolve the audio signals against the RIR the room.computer_rir() method must be used alongside room.simulate().
+
+    room.compute_rir()
+
+    # plot the RIR between mic 1 and source 0
+    import matplotlib.pyplot as plt
+    plt.plot(room.rir[1][0])
+    plt.show()
+
+    room.simulate()
+
+    # plot signal at microphone 1
+    plt.plot(room.mic_array.signals[1,:])
+
 # Sources
 
 https://www.quora.com/Audiophiles-How-does-spatial-audio-work
