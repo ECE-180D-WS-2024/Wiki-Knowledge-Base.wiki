@@ -7,7 +7,7 @@ Version control is the practice of logging and managing changes made to a file o
 When only looked at locally, Git has a rather simple model: it maintains a database of every version a file has had. Each version in this database is called a "commit", which contains a snapshot of the file at the time the commit was made. Looking back at each commit allows the user to see the entire state of the file at the time the commit was created, as opposed to only seeing what changed between the last commit and this one.  
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/local_vc.png" width="500">
 
-There are several steps necessary to creating a commit in Git. When a file is newly added or modified, it is added to the working directory, or the working tree. For Git to track the changes made to the file, the user needs explicitly tell it to. To do this, we add the file to the staging area, which contains only the changes that the we want to have in our next commit. The changes in the staging area can then be committed and permanently stored as a snapshot in the Git repository. They become another version history that we can visit later.  
+There are several steps necessary to creating a commit in Git. When a file is newly added or modified, it is added to the working directory, or the working tree. For Git to track the changes made to the file, the user needs to explicitly tell it to. To do this, we add the file to the staging area, which contains only the changes that the we want to have in our next commit. The changes in the staging area can then be committed and permanently stored as a snapshot in the Git repository. They become another version history that we can visit later.  
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/three_states.png" width="500">
 
 An advantage of this design is the flexibility of controlling what is in each commit. Since a commit only includes what is added to the staging area, the user can group their changes into many different commits, allowing more freedom to organize commit history in a logical way. 
@@ -54,11 +54,11 @@ This command set up the `https://github.com/YOUR-USERNAME/YOUR-REPOSITORY-NAME.g
     git push 
 
 If you or your friend check the website `https://github.com/YOUR-USERNAME/YOUR-REPOSITORY-NAME` now, you will both be able to see your past commits hosted on this site.  
-Now, your friend can obatin a clone of your project by running 
+Now, your friend can obtain a clone of your project by running 
 
     git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY-NAME.git
 
-Thanks to Git's distributed version control system, your friend now has an identical copy of your repository, include all of it's history and past versions. They can now make their own changes and commits on their local version of the repository.   
+Thanks to Git's distributed version control system, your friend now has an identical copy of your repository, including all of its history and past versions. They can now make their own changes and commits on their local version of the repository.   
 After your friend is ready to share their edits with you, they can make their changes visible on GitHub by running `git push`. For you to see your friend's changes on your local machine, run 
 
     git pull
@@ -67,7 +67,7 @@ This command updates your local repository with the new changes that is on the r
 It is usually good practice to always run `git pull` before making changes to your local repository. This is to make sure you are editing on the latest version of your project and to avoid conflicts when merging your edits with your friends'. 
 
 ## Conclusion 
-In this article, we covered the concepts of local and distributed version control, basics of Git and GitHub, and some simple commands to use them. Here are some of the key takeaways of this article: 
+In this article, we covered the concepts of local and distributed version control, basics of Git and GitHub, and some simple commands to use them. Some key takeaways of this article include: 
 - Git is a distributed version control system that allows developers to track the history of a project made by multiple collaborators
 - Git repositories can be hosted on platforms like GitHub to allow remote storage and collaboration 
 - There are numerous Git commands on the command line that allow users to fully access the various functionalities of Git. 
