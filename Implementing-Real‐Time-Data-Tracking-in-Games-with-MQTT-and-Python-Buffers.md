@@ -11,101 +11,101 @@ In our Python game, we'll use software-based data structures as temporary buffer
 The following code will be a simplified example which tracks the lifetime wins of a player against the computer. When the player disconnects, the lifetime wins will be saved to a local file which will be opened every time the game is played. The next sections will go into detail analyzing the code.
 
 ```python
-# 1. Import necessary libraries 
+# 1. Import necessary libraries
 import paho.mqtt.client as mqtt
 import json
 import random
 import time
 
-# 2.Define data structure to store player data in memory (buffer)
-player_data_buffer = {
-    'player_1': {'user_score': 0, 'AI_score': 0},
-    'player_2': {'user_score': 0, 'AI_score': 0},
-    # ... more players can be added as needed
-}
+# 2. Define data structure to store game data in memory (buffer)
+game_data_buffer = {'human_score': 0, 'AI_score': 0}
 
-# 3. Load existing wins data from file
-def load_player_data_from_file():
+# 3. Load existing game data from file
+def load_game_data_from_file():
     try:
-        with open("player_wins.json", "r") as file:
+        with open("game_data.json", "r") as file:
             return json.load(file)
     except FileNotFoundError:
-        return {}
+        return {'human_score': 0, 'AI_score': 0}
 
-player_data_buffer = load_player_data_from_file()
+game_data_buffer = load_game_data_from_file()
 
 # 4. MQTT callbacks
 def on_connect(client, userdata, flags, rc):
     print("Connected with result code " + str(rc))
     client.subscribe("game/player_choices")
 
-    # Check for and recover saved game data
+    # Load existing game data
+    load_game_data_from_file()
+    
+    #display the recovered data
     recover_game_data()
+
 
 def on_disconnect(client, userdata, rc):
     if rc != 0:
         print('Unexpected Disconnect')
     else:
         print('Expected Disconnect')
-        # Save player data to file when the client disconnects
-        save_player_data_to_file()
+        # Save game data to file when the client disconnects
+        save_game_data_to_file()
 
 def on_message(client, userdata, msg):
     player_choices = json.loads(msg.payload.decode())
-    player_id = player_choices['player_id']
-
-    # Determine the winner and update wins count
     user_choice = player_choices['user_choice']
     AI_choice = player_choices['AI_choice']
+
+    # Determine the winner and update scores
     user_score, AI_score = determine_winner(user_choice, AI_choice)
 
-    player_data_buffer[player_id] = {
-        "user_score": player_data_buffer.get(player_id, {}).get("user_score", 0) + user_score,
-        "AI_score": player_data_buffer.get(player_id, {}).get("AI_score", 0) + AI_score
-    }
+    game_data_buffer['human_score'] += user_score
+    game_data_buffer['AI_score'] += AI_score
 
     # Display the tally after each round
-    print(f"{player_id}: {user_score} | AI: {AI_score}")
+    print(f"Human: {user_score} | AI: {AI_score}")
     print("Lifetime Wins Tally:")
-    for player, scores in player_data_buffer.items():
-        print(f"{player}: User - {scores['user_score']} | AI - {scores['AI_score']}")
+    print(f"Human: {game_data_buffer['human_score']} | AI: {game_data_buffer['AI_score']}")
 
-    # Update the persistent wins data in the file
-    save_player_data_to_file()
+    # Update the persistent game data in the file
+    save_game_data_to_file()
 
 # 6. Define functions to handle file writing and reading 
-def save_player_data_to_file():
-    # Save player wins data to a file (player_wins.json)
-    with open("player_wins.json", "w") as file:
-        json.dump(player_data_buffer, file)
+def save_game_data_to_file():
+    # Save game data to a file (game_data.json)
+    with open("game_data.json", "w") as file:
+        json.dump(game_data_buffer, file)
 
 def recover_game_data():
     # Display the tally at the start of each round
     print("Lifetime Wins Tally:")
-    for player, scores in player_data_buffer.items():
-        print(f"{player}: User - {scores['user_score']} | AI - {scores['AI_score']}")
+    print(f"Human: {game_data_buffer['human_score']} | AI: {game_data_buffer['AI_score']}")
 
 # 7. Function for game logic
 def determine_winner(user_choice, AI_choice):
     if user_choice == AI_choice:
+        print("It's a tie!")
         return 0, 0
     elif (user_choice == 'R' and AI_choice == 'S') or \
          (user_choice == 'P' and AI_choice == 'R') or \
          (user_choice == 'S' and AI_choice == 'P'):
+        print("You win!")
         return 1, 0
     else:
+        print("AI wins!")
         return 0, 1
+
 #--------------------------------------------------
 # 8. Create client and begin comms with MQTT
 # Create an MQTT client
 client = mqtt.Client()
 client.on_connect = on_connect
+client.on_disconnect = on_disconnect
 client.on_message = on_message
 
 # Connect to the MQTT broker
 client.connect("mqtt.eclipseprojects.io", 1883, 60)
 
-# Start the MQTT client loop
+# 9. Start the MQTT client loop
 client.loop_start()
 
 try:
@@ -116,7 +116,7 @@ try:
         AI_choice = random.choice(['R', 'P', 'S'])
 
         # Publish player choices to the MQTT topic
-        player_choices = {'player_id': 'player_1', 'user_choice': user_choice, 'AI_choice': AI_choice}
+        player_choices = {'user_choice': user_choice, 'AI_choice': AI_choice}
         client.publish("game/player_choices", json.dumps(player_choices))
 
         time.sleep(5)  # Sleep for 5 seconds between games
@@ -131,6 +131,7 @@ finally:
 
 ```
 ## Implementing the Code
+The following sub-sections are labeled with a number which corresponds to a section in the code which is shared above. Please refer to the provided code sections as needed. 
 
 ##### 1. Including Libraries 
 
@@ -138,10 +139,67 @@ Assuming the paho MQTT library is installed on your machine, the first step to u
 
 ##### 2. Defining Data Buffers
 
-In this section of code, we are declaring the type of data structure that we will used to keep track of our game data.  
+In this section of code, we are declaring the data structure which will keep track of game data. This can be any data structure that suits your particular game. Good choices are lists, defenitions, and qeueus. If you would like to learn more information on the differnet data structures and how they work; see reference #3 at the bottom of this wiki article. 
 
+For this particular game, we use "dictionaries" because we are able to define the player and their lifetime score. In Python, a dictionary is a collection of key-value pairs. It is defined using curly braces {}, and each key-value pair is separated by a colon :. Here we are pairing users (human) to their lifetime score and the computer (AI) to its lifetime score. Initially the script sets the score to zero, but we will update this later if their exists history of passed wins. 
+
+``` python 
+# 2.Define data structure to store player data in memory (buffer)
+game_data_buffer = {'human_score': 0, 'AI_score': 0}
+} 
+```
+
+##### 3. Loading Game History (If it exists)
+Here we define a function which upon call will locate a file called "player_wins.json" and load it into our data buffer. Here is a quick breakdown of what is happening: 
+
+``` python
+def load_game_data_from_file():
+    try:
+        with open("game_data.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {'human_score': 0, 'AI_score': 0}
+
+game_data_buffer = load_game_data_from_file()
+```
+
+* try: This block of code is attempting to open and read the contents of a file named "player_wins.json". The file is opened in read mode ("r").
+* with open(...) as file: The with statement is used for file handling. It ensures that the file is properly closed after reading its contents. The open("player_wins.json", "r") part opens the file in read mode and associates it with the variable file.
+* json.load(file): The json.load() function reads the JSON data from the file and parses it into a Python dictionary. JSON is a common data format used for storing and exchanging data.
+* except FileNotFoundError: If the specified file ("player_wins.json") is not found, this block catches the FileNotFoundError exception.
+* return {}: If an exception occurs (e.g., the file is not found), an empty dictionary ({}) is returned.
+
+##### 4. MQTT Callbacks
+MQTT callbacks are specific functions that run under specific circumsatances when you try to connect a client over the MQTT broker. The three main ones are:
+
+* on_connect() : This function runs when the client sucessfully connects through MQTT. For simpler programs, this function only confirms connection through a print statement and allows the client to subscribe to a specific topic. However, for our application, we use the on_connect() function to a little bit more. After confimation of connection and subscribing to the topic we additionally search for game data if it exists. This is shown in the line:
+
+``` python 
+    # Load existing game data
+    load_game_data_from_file()
+
+    # Recover and display game data
+    recover_game_data()
+
+
+     #Here we are calling two important functions:
+
+    #load_game_data_from_file(): This function first searches for existing game data and loads it into our data buffer if it exists
+    #recover_game_data(): This function displays the lifetime scores. If data was recovered, then it will display the lifetime scores,                  otherwise it will diplay the default scores of '0'. 
+
+```
+
+* on_disconnect: This function is called when our client cuts connection with MQTT either intentionally or unintentionally. This function will save the game data to a local file in either case which we can then access upon reconnect at a later time. This is how we avoid losing user data. This is achieved using the following line: 
+```python
+
+        # Save player data to file when the client disconnects
+        save_player_data_to_file()
+```
+
+* on_message(): This function is called anytime a new new message is received through MQTT. In our case, this is called whenever our user inputs their choice for rock, paper, or scissors. Once the input is received, we publish it and then this function is called. The function will read both the players and computers moves, and then call the function which handles the game logic.  
 
 ## References
 ####
 1.	https://mqtt.org/
 2.	[Usmani, Mohammad Faiz. "MQTT Protocol for the IoT."](https://www.researchgate.net/profile/Mohammad-Faiz-Usmani/publication/373640610_MQTT_Protocol_for_the_IoT_-_Review_Paper/links/64f522c648c07f3da3d5d423/MQTT-Protocol-for-the-IoT-Review-Paper.pdf)
+3. [Python Data Structures](https://docs.python.org/3/tutorial/datastructures.html)
