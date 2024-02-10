@@ -16,7 +16,9 @@ Network engineering is vital in shaping the digital infrastructure that powers o
 
 ## Sources
 https://en.wikipedia.org/wiki/OSI_model
+
 https://www.freecodecamp.org/news/osi-model-networking-layers-explained-in-plain-english/
+
 https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/
 
 
