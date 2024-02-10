@@ -18,17 +18,17 @@ Recall that a ket (wavefunction) is related to the probability of a qubit being 
 
 A great visualization tool for qubits is the **Bloch sphere**. You can think of a qubit as a vector on a sphere, of constant radius 1 (this comes from the normalization requirement). The |1> state points in the +z direction (straight up), and the |0> state points in the -z direction (straight down). Another important region is the equator, which is an equal superposition of |0> and |1>. The different directions the state may point in is simply a difference in relative phase between $\alpha$ and $\beta$. Since the probabilities are unaffected by a phase (they are related to the magnitudes of $\alpha$ and $\beta$), the entire equator is the equal superposition. In the next section, we will cover quantum gates. These are **operators**, which can be envisioned as rotations on the Bloch sphere. They simply move a qubit from one state to another.
 
-[Bloch sphere](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/tree/main/Images/nturner/bloch_sphere.png)
+![bloch_sphere](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/108026048/b1a0159e-dc7b-4a8e-8b44-d4a99924e052)
 
 Measurement is the final step in a quantum circuit. When measuring a qubit, there is a $|\alpha|^2$ chance that |0> will be measured, and a $|\beta|^2$ chance that |1> will be measured. While there is some debate, the majority of leading physicists believe that this measurement is <ins>truly random</ins>. Once a state is measured, it collapses into the resulting basis state. That is, if a 1 is measured, then the state must be in |1> <ins>immediately</ins> after measurement.
 
 ## Quantum circuits:
 
 Quantum circuit diagrams may appear intimidating at first, but they are an incredibly clear and useful tool to visualize quantum circuits. Here is an example diagram (we will break down the components, so don't try to grasp it all immediately):
-[Simple Circuit](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/tree/main/Images/nturner/simple_quantum_circuit.png)
+![simple_quantum_circuit](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/108026048/dd2317e4-d91a-4a5a-a3ab-491abf9a44da)
 
 A circuit for a full program is more complex; even just 4 bits may seem overwhelming:
-[Grover's Algorithm 4 bits](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/tree/main/Images/nturner/grovers_4_bit.png)
+![grovers_4_bit](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/108026048/231adb2b-d38d-4edf-bbef-a8f0a37f4c0a)
 
 In quantum circuit diagrams, time is the x axis, and moves from left to right. Quantum circuits have 3 components: initialization, quantum gates, and measurement. So, initialization involves the left inputs, and measurement occurs at the right outputs. Only experimentalists are concerned with the initialization, but in brief, an ensemble (i.e. MANY copies of identical initial qubits) must be prepared, and the quantum circuit run MANY times in succession to determine the statistical averages of the system. Measurement occurs as the very final step in a quantum circuit, as it destroys the qubits (destroys is not to be taken literally, it just collapses the state in 0 and 1 qubits, but the previous states are completely lost).
 
