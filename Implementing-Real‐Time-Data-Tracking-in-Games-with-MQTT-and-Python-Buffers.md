@@ -11,6 +11,7 @@ In our Python game, we'll use software-based data structures as temporary buffer
 ```python
 import paho.mqtt.client as mqtt
 import json
+import random
 import time
 
 # Dictionary to store player data in memory (buffer)
@@ -36,25 +37,23 @@ def on_connect(client, userdata, flags, rc):
 
 def on_message(client, userdata, msg):
     player_choices = json.loads(msg.payload.decode())
-    player_id_1 = player_choices['player_id_1']
-    player_id_2 = player_choices['player_id_2']
+    player_id = player_choices['player_id']
 
     # Determine the winner and update wins count
-    if player_choices[player_id_1] == player_choices[player_id_2]:
-        print("It's a tie!")
-    elif (player_choices[player_id_1] == 'R' and player_choices[player_id_2] == 'S') or \
-         (player_choices[player_id_1] == 'P' and player_choices[player_id_2] == 'R') or \
-         (player_choices[player_id_1] == 'S' and player_choices[player_id_2] == 'P'):
-        print(f"{player_id_1} wins!")
-        player_data_buffer[player_id_1] = player_data_buffer.get(player_id_1, 0) + 1
-    else:
-        print(f"{player_id_2} wins!")
-        player_data_buffer[player_id_2] = player_data_buffer.get(player_id_2, 0) + 1
+    user_choice = player_choices['user_choice']
+    AI_choice = player_choices['AI_choice']
+    user_score, AI_score = determine_winner(user_choice, AI_choice)
 
-    # Display the tally at the start of each round
-    print("Wins Tally:")
-    for player, wins in player_data_buffer.items():
-        print(f"{player}: {wins} wins")
+    player_data_buffer[player_id] = {
+        "user_score": player_data_buffer.get(player_id, {}).get("user_score", 0) + user_score,
+        "AI_score": player_data_buffer.get(player_id, {}).get("AI_score", 0) + AI_score
+    }
+
+    # Display the tally after each round
+    print(f"{player_id}: {user_score} | AI: {AI_score}")
+    print("Lifetime Wins Tally:")
+    for player, scores in player_data_buffer.items():
+        print(f"{player}: User - {scores['user_score']} | AI - {scores['AI_score']}")
 
     # Update the persistent wins data in the file
     save_player_data_to_file()
@@ -66,9 +65,19 @@ def save_player_data_to_file():
 
 def recover_game_data():
     # Display the tally at the start of each round
-    print("Wins Tally:")
-    for player, wins in player_data_buffer.items():
-        print(f"{player}: {wins} wins")
+    print("Lifetime Wins Tally:")
+    for player, scores in player_data_buffer.items():
+        print(f"{player}: User - {scores['user_score']} | AI - {scores['AI_score']}")
+
+def determine_winner(user_choice, AI_choice):
+    if user_choice == AI_choice:
+        return 0, 0
+    elif (user_choice == 'R' and AI_choice == 'S') or \
+         (user_choice == 'P' and AI_choice == 'R') or \
+         (user_choice == 'S' and AI_choice == 'P'):
+        return 1, 0
+    else:
+        return 0, 1
 
 # Create an MQTT client
 client = mqtt.Client()
@@ -85,7 +94,11 @@ try:
     while True:
         # In a real game, you would have logic to receive player choices and publish them to "game/player_choices" topic
         # For simplicity, let's assume choices are received from another part of your code
-        player_choices = {'player_id_1': 'R', 'player_id_2': 'S'}
+        user_choice = random.choice(['R', 'P', 'S'])
+        AI_choice = random.choice(['R', 'P', 'S'])
+
+        # Publish player choices to the MQTT topic
+        player_choices = {'player_id': 'player_1', 'user_choice': user_choice, 'AI_choice': AI_choice}
         client.publish("game/player_choices", json.dumps(player_choices))
 
         time.sleep(5)  # Sleep for 5 seconds between games
@@ -96,6 +109,7 @@ finally:
     # Disconnect the MQTT client when the program is interrupted
     client.loop_stop()
     client.disconnect()
+
 
 ```
 
