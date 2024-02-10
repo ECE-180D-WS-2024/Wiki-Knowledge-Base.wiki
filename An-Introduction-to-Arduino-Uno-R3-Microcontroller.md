@@ -119,6 +119,7 @@ where
 ## Write Code for external LED
 
 
+
 With the above knowledge, you are able to write your own small projects. Let's start with write your own LED blink code. This time, we are not using the onboard LED, instead, we use an external LED which connected on the breadboard like this:
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoBlinkLED.png" width="500">
