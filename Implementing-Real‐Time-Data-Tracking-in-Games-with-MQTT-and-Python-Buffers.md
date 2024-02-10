@@ -18,7 +18,11 @@ import random
 import time
 
 # 2.Define data structure to store player data in memory (buffer)
-player_data_buffer = {}
+player_data_buffer = {
+    'player_1': {'user_score': 0, 'AI_score': 0},
+    'player_2': {'user_score': 0, 'AI_score': 0},
+    # ... more players can be added as needed
+}
 
 # 3. Load existing wins data from file
 def load_player_data_from_file():
@@ -120,7 +124,13 @@ finally:
 ```
 ## Implementing the Code
 
-##### Including Libraries 
+##### 1. Including Libraries 
+
+Assuming the paho MQTT library is installed on your machine, the first step to use MQTT is including the library "paho.mqtt.client" in your python script. This libarary will allow us to create a client which will communicate through the MQTT broker. In addition, we also want to include the "json" library for file writing/reading, "random" to randomize the computers moves, and "time" which will be used to create delays in our code. 
+
+##### 2. Defining Data Buffers
+
+In this section of code, we are declaring the type of data structure that we will used to keep track of our game data.  
 
 
 ## References
