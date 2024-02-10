@@ -5,10 +5,10 @@ Have you ever wished that you could refer back to every past version of a file y
 ## Idea Behind Git: Version Control
 Version control is the practice of logging and managing changes made to a file or a set of files, either by one person or by multiple people. Oftentimes in software development, it is useful to look at previous versions, keep track of reasons of changes, potentially roll back to a previous version if desired, and much more. We will discuss how version control and Git is useful for project collaboration later in this article. For now, we will focus on local version control: managing changes on a single computer.  
 When only looked at locally, Git has a rather simple model: it maintains a database of every version a file has had. Each version in this database is called a "commit", which contains a snapshot of the file at the time the commit was made. Looking back at each commit allows the user to see the entire state of the file at the time the commit was created, as opposed to only seeing what changed between the last commit and this one.  
-![local version control diagram](local_vc.png)
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/local_vc.png" width="500">
 
 There are several steps necessary to creating a commit in Git. When a file is newly added or modified, it is added to the working directory, or the working tree. For Git to track the changes made to the file, the user needs explicitly tell it to. To do this, we add the file to the staging area, which contains only the changes that the we want to have in our next commit. The changes in the staging area can then be committed and permanently stored as a snapshot in the Git repository. They become another version history that we can visit later.  
-![the three states of git](three_states.png)
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/three_states.png" width="500">
 
 An advantage of this design is the flexibility of controlling what is in each commit. Since a commit only includes what is added to the staging area, the user can group their changes into many different commits, allowing more freedom to organize commit history in a logical way. 
 
@@ -40,7 +40,7 @@ to see what files are modified and what files are staged.
 ## GitHub and Git Repository Collaboration 
 So far, we have covered how to use Git to track changes made on one computer. In fact, Git is much more powerful than just local version control. When there are multiple collaborators involved in the same project, they can leverage the Git's distributed version control system. 
 In the distributed version control model, multiple machines have the full repository and its version history locally. This allows many people to work on the same repository on their own machines while having access to the changes everyone made. Under this model, copies of the project still exist in case any machine fails and loses its local copy.  
-![distributed version control diagram](distributed_vc.png)
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/distributed_vc.png" width="500">
 
 GitHub is a popular platform that hosts Git repositories. 
 
