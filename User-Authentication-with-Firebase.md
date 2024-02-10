@@ -1,17 +1,17 @@
 # Firebase Setup and User Authentication
 
 ## Introduction
-Firebase [[1](https://firebase.google.com/)] is a free and unified app development platform that features a suite of user-friendly tools to deploy robust and scalable applications. Most notably, Firebase supports real-time databases with built-in user authentication, web hosting, and storage that is used as a comprehensive Backend-as-a-service (BaaS). Its wide array of Software Development Kits (SDKs) and broad cross-platform support makes Firebase the ideal choice for developers to write full-stack applications with minimal backend code.
+Firebase [[1](https://firebase.google.com/)] is a free and unified app development platform that features a suite of user-friendly tools to deploy robust and scalable applications. Most notably, Firebase supports real-time databases with built-in user authentication, web hosting, and storage that is used as a comprehensive Backend-as-a-service (BaaS) [[2](https://www.youtube.com/watch?v=vAoB4VbhRzM)]. Its wide array of Software Development Kits (SDKs) and broad cross-platform support makes Firebase the ideal choice for developers to write full-stack applications with minimal backend code.
 
 ## Why Firebase?
 Firebase is most recognized for its unique cloud-hosted real-time database. Unlike traditional databases that require the user to refresh to pull new data, Firebase automatically synchronizes all clients with the latest data&mdash;an absolutely essential element of any low-latency real-time collaborative application. 
 
-Furthermore, Firebase utilizes an event-driven architechture with asynchronous requests that eliminate the need for regular polling to communicate with the server. In fact, this underlying architechture was designed to be highly scalable for a large number of concurrent users, all while remaining performant. Firebase also utilizes websockets to maximize security and leverages the local cache to provide robust offline support that allows the application to function seemlessly despite an abrput loss of connection.
+Furthermore, Firebase utilizes an event-driven architechture with asynchronous requests that eliminate the need for regular polling to communicate with the server. In fact, this underlying architechture was designed to be highly scalable for a large number of concurrent users, all while remaining performant. Firebase also utilizes websockets to maximize security and leverages the local cache to provide robust offline support that allows the application to function seemlessly despite an abrput loss of connection [[3](https://firebase.google.com/docs/database#:~:text=The%20Firebase%20Realtime%20Database%20lets,end%20user%20a%20responsive%20experience.)].
 
-But the benefits don't end there. Since Firebase stores all of your data as a json file, communicating with the server is as easy as sending an HTTP request. Thanks to this easy-to-use and streamlined process, developers can forego the complexities of maintaining a backend infrastructure, and instead focus on the front-end or application itself. And of course, for your average project, Firebase is completely free.
+But the benefits don't end there. Since Firebase stores all of your data as a json file, communicating with the server is as easy as sending an HTTP request [[4](https://firebase.google.com/docs/functions/http-events?gen=2nd)]. Thanks to this easy-to-use and streamlined process, developers can forego the complexities of maintaining a backend infrastructure, and instead focus on the front-end or application itself. And of course, for your average project, Firebase is completely free.
 
 ## Getting Started
-This tutorial leverages Firebase's user-friendly setup and detailed documentation [[2](https://firebase.google.com/docs)] to host a simple website that supports email and password user authentication. This guide assumes familiarity with Javascript and html, but should be easy to follow nonetheless.
+This tutorial leverages Firebase's user-friendly setup and detailed documentation [[5](https://firebase.google.com/docs)] to host a simple website that supports email and password user authentication. This guide assumes familiarity with Javascript and html, but should be easy to follow nonetheless.
 
 ### Setup
 We begin by creating a new Firebase project:
@@ -213,3 +213,20 @@ We observe that our connection to the webpage is completely secure, without any 
 Congratulations! You have succesfully deployed your first webapp with user authentication using Firebase. As you probably experienced, Firebase greatly reduces the amount of backend development; as a result, with only html and javascript we can achieve a fully deployed webapp with a database. Firebase is particularly notable for its ease-of-use that allows any developer to tackle a full-stack project.
 
 Moreover, any real-time multiplayer activity requires constant updates of data and synchronization between all clients. Firebase is an excellent choice for a secure, real-time, and highly performant database and backend to meet those needs. With only a few lines of code, you can deploy a fully functional web app with user authentication and store any data for free, which makes Firebase the ideal backend provider for most projects.
+
+## Sources
+[1] https://firebase.google.com/
+
+[2] https://www.youtube.com/watch?v=vAoB4VbhRzM
+
+[3] https://firebase.google.com/docs/database#:~:text=The%20Firebase%20Realtime%20Database%20lets,end%20user%20a%20responsive%20experience.
+
+[4] https://firebase.google.com/docs/functions/http-events?gen=2nd
+
+[5] https://firebase.google.com/doc
+
+https://console.firebase.google.com/
+
+https://nodejs.org/en/download/current
+
+https://firebase.google.com/docs/web/setup#add-sdk-and-initialize
