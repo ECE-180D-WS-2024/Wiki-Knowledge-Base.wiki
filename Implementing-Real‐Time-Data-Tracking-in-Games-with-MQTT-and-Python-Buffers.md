@@ -52,7 +52,7 @@ def on_message(client, userdata, msg):
         "AI_score": player_data_buffer.get(player_id, {}).get("AI_score", 0) + AI_score
     }
 
-    # 5. Display the tally after each round
+    # Display the tally after each round
     print(f"{player_id}: {user_score} | AI: {AI_score}")
     print("Lifetime Wins Tally:")
     for player, scores in player_data_buffer.items():
@@ -61,6 +61,7 @@ def on_message(client, userdata, msg):
     # Update the persistent wins data in the file
     save_player_data_to_file()
 
+# 6. Define functions to handle file writing and reading 
 def save_player_data_to_file():
     # Save player wins data to a file (player_wins.json)
     with open("player_wins.json", "w") as file:
@@ -72,6 +73,7 @@ def recover_game_data():
     for player, scores in player_data_buffer.items():
         print(f"{player}: User - {scores['user_score']} | AI - {scores['AI_score']}")
 
+#7. Function for game logic
 def determine_winner(user_choice, AI_choice):
     if user_choice == AI_choice:
         return 0, 0
@@ -81,7 +83,8 @@ def determine_winner(user_choice, AI_choice):
         return 1, 0
     else:
         return 0, 1
-
+#--------------------------------------------------
+#8. Create client and begin comms with MQTT
 # Create an MQTT client
 client = mqtt.Client()
 client.on_connect = on_connect
