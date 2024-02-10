@@ -145,7 +145,6 @@ void loop() {
 
 Congratulations, you have completed your first Arduino project! There are more interesting things to do with Arduino Uno R3. I hope you find this tutorial helpful.
 
-
 ## References
 Gupta, Pooja. “What Is Arduino Uno?: Amazing 11 Features of Arduino Uno.” EDUCBA, 4 Mar. 2021, https://educba.com/what-is-arduino-uno/. Accessed 09 Feb. 2024. 
 
