@@ -2,7 +2,7 @@
 In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a versatile powerhouse. One of its most popular applications is as a server, where it can host websites, control other IOT devices, and much more! If you have an application that needs to run 24/7 or interface with other IOT devices, a Raspberry Pi server can be invaluable. Running applications on the Raspberry Pi server takes away the headache of keeping your computer running all the time or having your web application down for periods of time when you don’t have a device available to run it. Let’s take a look at how to set up our Raspberry Pi server and some example uses!
 
 # Setup
-For context, the Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can also use any Raspberry Pi model, but the computing power and memory size for different models will vary. This tutorial uses the Raspberry Pi 3. The SSH server will enable other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
+For context, the Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can use any Raspberry Pi model, but the computing power and memory size for different models will vary. This tutorial uses the Raspberry Pi 3. The SSH server we set up will allow other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
 
 <p align="center">
   <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/raspi.jpg" width="500">
@@ -24,7 +24,7 @@ For context, the Raspberry Pi is a compact computer that runs a Linux-based oper
     sudo apt upgrade
     sudo apt install openssh-server
     ```
-    These commands will update your RasPi system and install the OpenSSH server package [[2](https://www.openssh.com/)] which we will use to set up our web server. The SSH server should already be running and we can verify this by the command
+    These commands will update your RasPi system and install the OpenSSH server package [[2](https://www.openssh.com/)] which we will use to set up our SSH server. The SSH server should already be running after installing the package and we can verify this by the command
     ```
     sudo service ssh status
     ```
@@ -41,7 +41,7 @@ For context, the Raspberry Pi is a compact computer that runs a Linux-based oper
     ```
     ssh pi@<RASPI_ADDRESS_HERE>
     ```
-    - Replace <RASPI_ADDRESS_HERE> with the correct IP address. You will be prompted to enter the SSH password you set when you first botted the RasPi
+    - Replace <RASPI_ADDRESS_HERE> with the correct IP address. You will be prompted to enter the SSH password you set when you first booted the RasPi
 
 <p align="center">
   <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/raspi_ssh.png" width="500">
@@ -74,14 +74,14 @@ Ok, now we can run scripts remotely on the RasPi terminal from our personal devi
 
 # Use Cases
 ### Home automation[[3](https://www.electromaker.io/blog/article/9-best-raspberry-pi-smart-home-software-options/)]:
-If you have many IOT devices on the same network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that SSHs into each IOT device (using their IP addresses) to send commands or gather data from the device. Running this script on the RasPi means that the controller will be running 24/7 (assuming it is on). As a result, we don’t have to worry about keeping the script running on our personal computer all the time.
+If you have many IOT devices on the same WiFi network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that uses terminal commands to SSH into each IOT device (using their IP addresses) and send commands or gather data from the device. Running this script on the RasPi means that we don’t have to worry about keeping the script running on our personal computer all the time.
 ### File server[[4](https://raspberrytips.com/raspberry-pi-file-server/)]:
-Even simpler than running scripts/programs, the RasPi can be used as a generic file server. Assuming a sufficiently large microSD card, the RasPi can be used to store and share files between devices on the local network. Other devices can connect to the RasPi on file transfer applications like WinSCP then pull the desired files to their local directory.
+Even simpler than running scripts/programs, the RasPi can be used as a generic file server. Assuming a sufficiently large microSD card or external storage device connected to the RasPi, the RasPi can be used to store and share files between devices on the local network. Other devices can connect to the RasPi on file transfer applications like WinSCP then pull the desired files to their local directory.
 ### Personal Website[[5](https://www.instructables.com/Host-your-website-on-Raspberry-pi/)]:
-The RasPi can host a website using various common web server packages (e.g. Apache, Nginx). There are many tutorials on how to initialize the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. Accessing the website on the internet would require configuring your WiFi router to forward external requests to the RasPi’s local IP address.
+The RasPi can be used to host a website via various web server packages (e.g. Apache, Nginx). There are many tutorials on how to instantiate the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. Accessing the website on the internet would require configuring your WiFi router to forward external requests to the RasPi’s local IP address.
 
 # Conclusion
-Altogether, the Raspberry Pi is a compact, powerful solution for server-based projects. It is also easily scalable with other RaspPis/IOT devices, which greatly expands its potential uses and capabilities. People have performed advanced projects, such as daisy-chaining RasPi servers to extend WiFi coverage or distributing control tasks between multiple RasPis. The possibilities are truly endless, which is what makes developing RasPi server applications so exciting.
+Altogether, the Raspberry Pi is a compact, powerful solution for server-based projects. It is also easily scalable with other RaspPis/IOT devices, which greatly expands its potential uses and capabilities. People have performed advanced projects, such as daisy-chaining RasPi servers to extend WiFi coverage or distributing control tasks between a network of RasPis. The possibilities are truly endless, which is what makes developing RasPi server applications so exciting.
 
 # References
 [1] https://www.raspberrypi.com/software/
