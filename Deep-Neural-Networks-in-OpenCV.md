@@ -21,8 +21,7 @@ The DNN module in OpenCV has an extensive list of features and applications, inc
 
 In order to support the above applications, there are a variety of pre-trained models that need to be implemented into OpenCV. Unfortunately, all of these models are not supported by a single framework, so we need to install additional frameworks to accomplish all these tasks. To install pre-trained TensorFlow models, we need the model weights file and the protobuf.pbtxt file to configure the model. To install Torch and PyTorch, all you need are the pre-trained weight file. 
 
-Tutorial for Image Classification Using OpenCV DNN
-![example-input-image-of-tiger](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/48427000/a8cf429d-35fe-43b0-8161-b29a4b9805e9)
+# Tutorial for Image Classification Using OpenCV DNN
 
 In this tutorial, we will use a pre-trained model based on the Caffe framework, which has already been pre-trained with a huge dataset. This will allow for analysis of a varied range of images. 
 
@@ -34,6 +33,10 @@ Below is a high-level overview of how the DNN protocol approaches image classifi
 2. Load the neural network
 3. Load the image 
 4. Propogate the image through the model and output results. 
+
+We will use this image of a tiger and pass it through the model to test the model. 
+![example-input-image-of-tiger](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/48427000/a8cf429d-35fe-43b0-8161-b29a4b9805e9)
+
 
 In this tutorial, we'll be utilizing Python, as it aligns with the programming language we’ve been using throughout the class. 
 
