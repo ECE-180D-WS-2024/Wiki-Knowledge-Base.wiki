@@ -1,1 +1,46 @@
-OpenCV has many internal complexities beyond simple computer vision applications. 
+
+OpenCV (Open Computer Vision Library) is a powerful open-source library that provides a variety of tools used in the field of computer vision. Computer vision is a field of artificial intelligence that allows computers to process and interpret visual information in images and videos. OpenCV offers a range of complexity, from simple image processing to more advanced tasks like object detection and machine learning. Deep learning/Deep neural networks (DNN) are a subset of machine learning that aims to mimic the information processing network of the brain, instead of using predetermined algorithms. These neural networks are biologically inspired, the network is given data and is then able to learn, generalize, and even predict future events. The integration of DNNs into OpenCV allows users to utilize state-of-the-art deep learning models for various computer vision tasks, such as image classification, object detection, semantic segmentation, and more. 
+
+OpenCV itself doesn’t natively support training DNNs, however, it does allow you to integrate pre-trained deep learning models. By using the ‘dnn’ module in OpenCV, users can load pre-trained deep learning models from popular frameworks like TensorFlow, Caffe, and PyTorch. Because OpenCV is highly optimized for Intel processors, you can achieve faster processing speeds on well optimized systems. 
+
+![bar-graph-image-classification-speed-comparison-on-cpu-using-different-frameworks](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/48427000/3544cc46-7229-48fc-9bdc-9e102e8662a0)
+
+You can see that OpenCV processing speeds are comparable to PyTorch, and that it is much faster than TensorFlow. 
+
+The DNN module in OpenCV has an extensive list of features and applications, including but not limited to: 
+
+Image classification.
+Object Detection.
+Image segmentation.
+Text detection and recognition.
+Pose estimation.
+Depth estimation.
+Person and face verification and detection.
+Person Reid.
+
+In order to support the above applications, there are a variety of pre-trained models that need to be implemented into OpenCV. Unfortunately, all of these models are not supported by a single framework, so we need to install additional frameworks to accomplish all these tasks. To install pre-trained TensorFlow models, we need the model weights file and the protobuf.pbtxt file to configure the model. To install Torch and PyTorch, all you need are the pre-trained weight file. 
+
+Tutorial for Image Classification Using OpenCV DNN
+![example-input-image-of-tiger](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/48427000/a8cf429d-35fe-43b0-8161-b29a4b9805e9)
+
+In this tutorial, we will use a pre-trained model based on the Caffe framework, which has already been pre-trained with a huge dataset. This will allow for analysis of a varied range of images. 
+
+
+
+Below is a high level overview of how the DNN protocol approaches image classification: 
+
+Load class names text file and extract the necessary labels. 
+Load the neural network
+Load the image 
+Propogate the image through the model and output results. 
+
+In this tutorial, we'll be utilizing Python, as it aligns with the programming language we’ve been using throughout the class. 
+
+First we must import the modules and load the class text files. 
+
+
+
+
+
+
+
