@@ -2,13 +2,13 @@ Author: Ian Wells
 ***
 
 # Introduction
-Audio processing is an essential element of music and sound production.  Utilizing a wide range of techniques, sound engineers can filter and transform sound to achieve desired outputs.  In the sphere of music production, audio processing is instrumental in removing noise, adjusting EQ, and creating enjoyable songs or scores.  This article will explore basic sound processing by defining sound, describing the fourier transform, and providing sample python code for sound processing techniques (frequency domain analysis and low pass filtration).  
+Audio processing is an essential element of music and sound production.  Utilizing a wide range of techniques, sound engineers can filter and transform sound to achieve desired outputs.  In the sphere of music production, audio processing is instrumental in removing noise, adjusting EQ, and creating enjoyable songs or scores.  This article will explore basic sound processing by defining sound, describing the Fourier transform, and providing sample python code for sound processing techniques (frequency domain analysis and low pass filtration).  
 
 ***
 
 # Understanding Sound
 
-By definition, sound is a longitudinal wave that travels through a medium (gas, liquid, or some solid).  In most practical cases, the noises humans hear propagate through air.  Created by vibrating objects, these waves can be thought of as compressions and rarefactions within a medium.  When a person hears sound, longitudinal waves vibrate the eardrum to create auditory sensations in the brain.  Sound waves can be represented in the time domain by plotting amplitude vs time on an xy plot.  Amplitude, more specifically, is defined as the amount of work required to generate the energy that sets a medium’s particles in motion. 
+By definition, sound is a longitudinal wave that travels through a medium (gas, liquid, or some solid).  In most practical cases, the noises humans hear propagate through air.  Created by vibrating objects, these waves can be thought of as compressions and rarefactions within a medium.  When a person hears sound, longitudinal waves vibrate the eardrum to create auditory sensations in the brain.  Sound waves can be represented in the time domain by plotting amplitude vs time on an xy plot.  Amplitude, more specifically, is defined as the amount of work required to generate the energy that sets a medium’s particles in motion [2]
 
 <img width="400" alt="Screen Shot 2024-02-11 at 5 09 19 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/c881460f-cadb-4f21-8938-3ec8ea301b27">
 
@@ -16,7 +16,7 @@ By definition, sound is a longitudinal wave that travels through a medium (gas, 
 
 The frequency of a wave is thought of as the amount of vibrations per second.  Mathematically, the relation between wavelength and frequency is defined by the following equation: `f = 1/T`. Where frequency is the inverse of a period.  
 
-The frequency components of a sound wave determine the pitch of particular noise.  For example, the note ‘A’ is a characteristic sound wave with frequency 440 Hz.  
+The frequency components of a sound wave determine the pitch of particular noise.  For example, the note ‘A’ is a characteristic sound wave with frequency 440 Hz [1].  
 
 <img width="400" alt="Screen Shot 2024-02-11 at 5 20 04 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/ff3a8632-6bd8-4991-b34a-48c4f5f50772">
 
@@ -28,7 +28,7 @@ The frequency components of a sound wave determine the pitch of particular noise
 
 In the real world, sound is a continuous analog signal.  Computers however, operate in the digital, discrete realm.  Thus, when sound is recorded, an Analog-to-Digital-Converter (ADC) is used to transform real sound into a stored signal.  ADCs use sampling rates to collect amplitude information about noise waves.  For audio, the standard commercial sampling rate is roughly 44.1 kHZ.  Every second, 44,100 samples of the sound’s amplitude are taken.  Increasing the sampling rate allows a computer to reconstruct an audio signal more accurately, though it takes more storage.  For the purposes of this article, sound will be stored discreetly and in the time domain.    
 
-Two of the most common storage files for audio include WAV (Waveform Audio File Format) and MP3 (MPEG Audio Layer III).  In these digital formats, sound is represented as a sequence of numerical values that correspond to the amplitude of the sound wave at different points in time.  For the purposes of simplicity, the coding segment of this article will focus on .WAV files.  
+Two of the most common storage files for audio include WAV (Waveform Audio File Format) and MP3 (MPEG Audio Layer III).  In these digital formats, sound is represented as a sequence of numerical values that correspond to the amplitude of the sound wave at different points in time.  For the purposes of simplicity, the coding segment of this article will focus on .WAV files. [3]
 
 ***
 
@@ -136,7 +136,7 @@ plt.show()
 
 > Figure 6: The above figure is the FFT of the same song, illustrating that lower frequencies are more common.  
 
-EQ or equalization is thought of as a fundamental audio processing tool for adjusting the frequency balance of audio signals.  Low frequencies correspond to bass sounds, with higher frequencies sounding more sharp (like the higher strings of a guitar or a singer hitting a ‘high note’). Adjusting an audio signal’s EQ is the equivalent to applying a low, high, or band pass filter to a signal’s frequency data.  The following python code is an example of using a FFT to create a low pass filter which can adjust the low frequencies present in a song.  
+EQ or equalization is thought of as a fundamental audio processing tool for adjusting the frequency balance of audio signals.  Low frequencies correspond to bass sounds, with higher frequencies sounding more sharp (like the higher strings of a guitar or a singer hitting a ‘high note’). Adjusting an audio signal’s EQ is the equivalent to applying a low, high, or band pass filter to a signal’s frequency data.  The following python code is an example of using a FFT to create a low pass filter which can adjust the low frequencies present in a song. [5] 
 
 ```python
 import matplotlib.pyplot as plt
@@ -209,3 +209,4 @@ Sound is a form of energy that propagates as a longitudinal wave.  In digital fo
 2. https://www.cs.toronto.edu/~gpenn/csc401/soundASR.pdf
 3. https://www.britannica.com/technology/sound-recording
 4. https://towardsdatascience.com/understanding-audio-data-fourier-transform-fft-spectrogram-and-speech-recognition-a4072d228520#:~:text=Fourier%20Transform%20is%20a%20mathematical%20concept%20that%20can%20decompose%20a,frequency%20present%20in%20the%20signal
+5. https://www.izotope.com/en/learn/principles-of-equalization.html#:~:text=EQ%20(or%20equalization)%20in%20music,in%20terms%20of%20its%20frequency.
