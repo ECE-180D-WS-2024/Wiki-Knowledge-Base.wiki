@@ -18,7 +18,7 @@ Audio Signal Processing involves the application of sophisticated algorithms and
 
 In order to accurately reproduce the sound/audio, we must take enough samples. In the final example above, enough samples are taken to successfully reconstruct the audio signal. After the sampling, the computer must store it. The bit depth characterizes the number of available bits the digital gear is able to map a signal’s amplitude values to. Since sound waves have an extensive array of potential amplitude values, it becomes necessary to represent these values as bits for accurate measurement within the digital domain. How the sample rate and bit depth work together to reconstruct a wave cycle is illustrated below. 
 
-![unnamed-2](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/156375700/d8f8a735-b525-4baf-864a-1b29f49e09c4)
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/156375700/d8f8a735-b525-4baf-864a-1b29f49e09c4" width="500" height="300">
 
 The bit depth cannot be too low, where we do not have enough bits to store our samples; therefore, having the correct bit depth is essential for accurately reproducing the audio.
 
