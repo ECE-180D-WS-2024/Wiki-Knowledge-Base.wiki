@@ -40,7 +40,18 @@ We will use this image of a tiger and pass it through the model to test the mode
 
 In this tutorial, we'll be utilizing Python, as it aligns with the programming language we’ve been using throughout the class. 
 
-First, we must import the modules and load the class text files. 
+First, we must import the modules and load the class text files.
+
+<html>
+<body>
+<!--StartFragment-->
+12 | import cv2import numpy as np
+-- | --
+
+
+<!--EndFragment-->
+</body>
+</html>
 
 
 
