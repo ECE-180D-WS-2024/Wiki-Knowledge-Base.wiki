@@ -42,11 +42,10 @@ In this tutorial, we'll be utilizing Python, as it aligns with the programming l
 
 First, we must import the modules and load the class text files.
 
-`import cv2
-import numpy as np`
-
-
-
+```
+import cv2
+import numpy as np
+```
 
 
 
