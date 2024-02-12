@@ -42,7 +42,7 @@ In this tutorial, we'll be utilizing Python, as it aligns with the programming l
 
 First, we must import the modules and load the class text files.
 
-<html>
+`<html>
 <body>
 <!--StartFragment-->
 12 | import cv2import numpy as np
@@ -51,7 +51,7 @@ First, we must import the modules and load the class text files.
 
 <!--EndFragment-->
 </body>
-</html>
+</html>`
 
 
 
