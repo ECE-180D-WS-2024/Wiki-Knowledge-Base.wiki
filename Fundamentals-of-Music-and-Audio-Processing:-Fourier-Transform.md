@@ -193,7 +193,7 @@ sd.wait()
 
 > Figure 7: The above figure illustrates the FFT of the sample song used, with the second plot illustrating the same song having undergone low pass filtration.   
 
-Having the correct mix of frequencies on each instrument in a song is crucial for achieving a balanced and enjoyable sound.  This article aims to explain the basics of sound processing, and how Fourier transforms play a pivotal role in shaping the overall sonic landscape of musical composition.
+Having the correct mix of frequencies on each instrument in a song is crucial for achieving a balanced and enjoyable sound.  This article has explained the basics of sound processing, and the role Fourier transforms play in shaping the overall sonic landscape of musical composition.
 
 ***
 
