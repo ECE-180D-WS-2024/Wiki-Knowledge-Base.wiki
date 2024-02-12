@@ -42,16 +42,8 @@ In this tutorial, we'll be utilizing Python, as it aligns with the programming l
 
 First, we must import the modules and load the class text files.
 
-`<html>
-<body>
-<!--StartFragment-->
-12 | import cv2import numpy as np
--- | --
-
-
-<!--EndFragment-->
-</body>
-</html>`
+`import cv2
+import numpy as np`
 
 
 
