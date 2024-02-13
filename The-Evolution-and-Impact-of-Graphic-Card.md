@@ -1,4 +1,3 @@
-# The Evolution and Impact of Graphic Card
 ## Introduction:
 
 In 1987, IBM released the first Graphics Processing Unit (GPU), the IBM 8514. The IBM 8514 could integrate fixed-function 2D primitives directly into electronic hardware. This GPU revolutionized graphical capabilities for computing devices of its time. Graphic cards are a specialized electronic circuit designed to accelerate the creation and rendering of images, videos, and 3D graphics. It works alongside the CPU (Central Processing Unit) to handle graphical tasks efficiently, freeing up the CPU for other computations. Today, we can see the importance of GPUs used in a variety of different fields including gaming, AI/ML applications, Computer Vision, High-Performance Computing, and Data Science. GPUs are irreplaceable and drive innovation in technology and the sciences. 
