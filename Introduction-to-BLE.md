@@ -61,7 +61,7 @@ To interact with these characteristics, we can perform operations on them. In BL
 5. Indications
 6. Confirmations
 
-### Generic Access Profile
+### Generic Access Profile (GAP)
 
 The Generic Access Profile (GAP) provides a framework that defines how BLE devices interact with each other. This includes:
 
