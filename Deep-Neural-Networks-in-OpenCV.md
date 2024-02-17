@@ -32,7 +32,7 @@ Below is a high-level overview of how the DNN protocol approaches image classifi
 1. Load the class names text file and extract the necessary labels. 
 2. Load the neural network
 3. Load the image 
-4. Propogate the image through the model and output results. 
+4. Propagate the image through the model and output results. 
 
 We will use this image of a tiger and pass it through the model to test the model. 
 ![example-input-image-of-tiger](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/48427000/a8cf429d-35fe-43b0-8161-b29a4b9805e9)
@@ -45,6 +45,12 @@ First, we must import the modules and load the class text files.
 ```
 import cv2
 import numpy as np
+
+# read the ImageNet class names
+with open('../../input/classification_classes_ILSVRC2012.txt', 'r') as f:
+   image_net_names = f.read().split('\n')
+# final class names (just the first word of the many ImageNet names for one image)
+class_names = [name.split(',')[0] for name in image_net_names] remote 
 ```
 
 
