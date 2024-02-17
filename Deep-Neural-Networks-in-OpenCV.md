@@ -50,8 +50,12 @@ with open('../../input/classification_classes_ILSVRC2012.txt', 'r') as f:
    image_net_names = f.read().split('\n')
 class_names = [name.split(',')[0] for name in image_net_names] remote 
 ```
+Now, we have a list of all the pre-trained class names, properly separated into individual strings using the comma (',') as a delimiter. After this, we can load our pre-trained DNN model, which requires weight files and config files discussed above. 
 
-
+'''
+# load the neural network model
+model = cv2.dnn.readNet(model='../../input/DenseNet_121.caffemodel', config='../../input/DenseNet_121.prototxt', framework='Caffe')
+'''
 
 
 
