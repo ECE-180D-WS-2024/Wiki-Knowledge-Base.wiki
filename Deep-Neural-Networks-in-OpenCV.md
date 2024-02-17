@@ -53,8 +53,14 @@ class_names = [name.split(',')[0] for name in image_net_names] remote
 Now, we have a list of all the pre-trained class names, properly separated into individual strings using the comma (',') as a delimiter. After this, we can load our pre-trained DNN model, which requires weight files and config files discussed above. 
 
 ```
-load the neural network model
 model = cv2.dnn.readNet(model='../../input/DenseNet_121.caffemodel', config='../../input/DenseNet_121.prototxt', framework='Caffe')
 ```
 
+The readNet() function from the DNN module which uses the weight file, config, and DNN framework we choose to use as function inputs. After loading the DNN framework, we must load the image and ensure it is the correct file format before pushing it through the neural network. 
 
+```
+image = cv2.imread('../../input/image_1.jpg')
+blob = cv2.dnn.blobFromImage(image=image, scalefactor=0.01, size=(224, 224), mean=(104, 117, 123))
+```
+
+The blobFromImage() function is used to preprocess images before passing them through a neural network, conveniently encapsulating several preprocessing steps such as mean subtraction, channel swapping, and conversion to blob (a multi-dimensional array that matches the input requirements of the neural network)  
