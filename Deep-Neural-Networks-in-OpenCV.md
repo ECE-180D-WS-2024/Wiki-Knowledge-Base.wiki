@@ -94,7 +94,10 @@ This shows that the Caffe framework can process the image and identify it as a t
 
 # References
 https://learnopencv.com/deep-learning-with-opencvs-dnn-module-a-definitive-guide/
+
 https://learnopencv.com/deep-learning-with-opencvs-dnn-module-a-definitive-guide/
+
 https://pyimagesearch.com/2017/08/21/deep-learning-with-opencv/
+
 https://github.com/opencv/opencv/wiki/Deep-Learning-in-OpenCV
 
