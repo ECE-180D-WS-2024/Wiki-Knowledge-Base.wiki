@@ -63,4 +63,37 @@ image = cv2.imread('../../input/image_1.jpg')
 blob = cv2.dnn.blobFromImage(image=image, scalefactor=0.01, size=(224, 224), mean=(104, 117, 123))
 ```
 
-The blobFromImage() function is used to preprocess images before passing them through a neural network, conveniently encapsulating several preprocessing steps such as mean subtraction, channel swapping, and conversion to blob (a multi-dimensional array that matches the input requirements of the neural network)  
+The blobFromImage() function is used to preprocess images before passing them through a neural network, conveniently encapsulating several preprocessing steps such as mean subtraction, channel swapping, and conversion to blob (a multi-dimensional array that matches the input requirements of the neural network). Finally, we can propagate the image through the model. 
+
+```
+model.setInput(blob)
+outputs = model.forward()
+```
+
+Forward propagation of the image through the model requires us to set the input to the image, then the forward() command pushes the image through the model. The 'outputs' variable will contain the predictions for the image processing. At this point, the neural network processing is complete, and the information stored needs to be parsed. We need to extract the highest confidence class name and assign it to the image which is done with the following code block. 
+
+```
+final_outputs = outputs[0]
+final_outputs = final_outputs.reshape(1000, 1)
+label_id = np.argmax(final_outputs)
+probs = np.exp(final_outputs) / np.sum(np.exp(final_outputs))
+final_prob = np.max(probs) * 100.
+out_name = class_names[label_id]
+out_text = f"{out_name}, {final_prob:.3f}"
+cv2.putText(image, out_text, (25, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+cv2.imshow('Image', image)
+cv2.waitKey(0)
+cv2.imwrite('result_image.jpg', image)
+```
+
+Our final result should look like this: 
+![image-classification-result](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/48427000/59449ee1-2cac-4583-ae05-ae3fda615439)
+
+This shows that the Caffe framework can process the image and identify it as a tiger, with around 91% confidence. 
+
+#References
+https://learnopencv.com/deep-learning-with-opencvs-dnn-module-a-definitive-guide/
+https://learnopencv.com/deep-learning-with-opencvs-dnn-module-a-definitive-guide/
+https://pyimagesearch.com/2017/08/21/deep-learning-with-opencv/
+https://github.com/opencv/opencv/wiki/Deep-Learning-in-OpenCV
+
