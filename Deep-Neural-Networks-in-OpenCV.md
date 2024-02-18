@@ -87,11 +87,12 @@ cv2.imwrite('result_image.jpg', image)
 ```
 
 Our final result should look like this: 
+
 ![image-classification-result](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/48427000/59449ee1-2cac-4583-ae05-ae3fda615439)
 
 This shows that the Caffe framework can process the image and identify it as a tiger, with around 91% confidence. 
 
-#References
+# References
 https://learnopencv.com/deep-learning-with-opencvs-dnn-module-a-definitive-guide/
 https://learnopencv.com/deep-learning-with-opencvs-dnn-module-a-definitive-guide/
 https://pyimagesearch.com/2017/08/21/deep-learning-with-opencv/
