@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Today, We often change the contents of our files; However, saving a change would result in losing the previous version of the file. To save the previous state, we need to make a copy of the file before the change. This approach fails as the number of changes increases since it will require tons of copies, which is a waste of memory. We need a tool to record changes in our files. Git does this job for us. This article will walk you through the fundamentals of Git starting from Git's concept to the benefits of Git and end with a small tutorial, which will teach all the basic Git operations. After reading this article, you will be able to utilize Git to work on personal or group projects more efficiently.
+Today, we often change the contents of our files; However, saving a change would result in losing the previous version of the file. To save the previous state, we need to make a copy of the file before the change. This approach fails as the number of changes increases since it will require tons of copies, which is a waste of memory. We need a tool to record changes in our files. Git does this job for us. This article will walk you through the fundamentals of Git starting from Git's concept to the benefits of Git and end with a small tutorial, which will teach all the basic Git operations. After reading this article, you will be able to utilize Git to work on personal or group projects more efficiently.
 
 ## The Core of Git: Version Control
 
