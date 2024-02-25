@@ -62,7 +62,7 @@ Git also provides an efficient development environment for people. With the stor
 
 ## How to use Git?
 
-Windows Operating System (OS) is used in this article, most of the operations will remain the same but the path and interface might be different depending on the OS. Git can be downloaded at [https://git-scm.com/downloads](https://git-scm.com/downloads). After following the prompt, Git will be installed on the computer. Now we are able to use Git in any command line such as Windows Command Prompt or Git Bash. The following tutorial will use Git Bash as an example. Once 
+Windows Operating System (OS) is used in this article, most of the operations will remain the same but the path and interface might be different depending on the OS. Git can be downloaded at [https://git-scm.com/downloads](https://git-scm.com/downloads). After following the prompt, Git will be installed on the computer. Now we can use Git in any command line such as Windows Command Prompt or Git Bash. The following tutorial will use Git Bash as an example. Once 
 we opened Git Bash, we can check the version of Git by simply typing `git --version` 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/6.png" width="500">
@@ -71,84 +71,75 @@ Figure 7. Git Version
 
 The first important step is to set up Git since that allows others to know who contributed to the repository. To set up Git we can use the command `git config`. For example, `git config --list --show-origin` shows all of the current settings of the Git environment. We then can use `git config --global user.name "John Doe"`  and `git config --global user.email johndoe@example.com`  to set up the account name and email. More about the configuration can be found here: [^4]. 
 
-With the example above, we can see that `config` has many options to use. Therefore, knowing all available options for an operation will be helpful while using Git. For getting information about a certain Git operation, we can use `git help <verb>`. For example, typing `git help config` tells us all learn about the `config` operation.[[4]](#4)
+With the example above, we can see that `config` has many options to use. Therefore, knowing all available options for an operation will be helpful while using Git. For getting information about a certain Git operation, we can use `git help <verb>`. For example, typing `git help config` tells us all to learn about the `config` operation.[[4]](#4)
 
-We now have our identity set up; however, we need a Git repository to start our workflow! We can use `cd path` to a path where we want to create our repository. Note the path could be different depending on the OS. For example, it is `cd /Users/user/my_project` for Mac OS, and `cd C:/Users/user/my_project` for Windows. Within that path, we can use `git init` to create an empty new repository. We can check the repository has been created by using `ls -a`.
+We now have our identity set up; however, we need a Git repository to start our workflow! We can use `cd path` to a path where we want to create our repository. Note the path could be different depending on the OS. For example, it is `cd /Users/user/my_project` for Mac OS, and `cd C:/Users/user/my_project` for Windows. Within that path, we can use `git init` to create an empty new repository. We can check the repository has been created by using `ls -a`. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/7.png" width="500">
 
 Figure 8. New Repository
 
-We often want to work on an existing project instead of creating a new one. Therefore, we can also use `git clone` to clone an existing Git repository. For example, `git clone https://github.com/huaqiangy16/Git-Test.git`.
- As Figure 9 shows, we successfully cloned an existing repository named “Git-Test”. It should also show up on the local computer of our project path.
+We often want to work on an existing project instead of creating a new one. Therefore, we can also use `git clone` to clone an existing Git repository. For example, `git clone https://github.com/huaqiangy16/Git-Test.git`. As Figure 9 shows, we successfully cloned an existing repository named “Git-Test”. It should also show up on the local computer of our project path.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/8.png" width="500">
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/9.png" width="500">
 
-Figure 10. Git Clone
+Figure 9. Git Clone
 
 
-With the repository we cloned, we can start the Git workflow. Let's create a new file in this repository called “Hello.txt”. Once we created that file, we can use `git status` to see the state of this file.
+With the repository we cloned, we can start the Git workflow. Let's create a new file in this repository called “Hello.txt”. Once we created that file, we can use `git status` to see the state of this file. Recall Git workflow has three main states: modified, staged, and committed. As Figure 10 shows, the current state of the file is modified, which shows it as an untracked file. We need to mark this file so that it will be included in the next commit. Otherwise, we won't be able to track the changes to this file. To mark this new/modified file, we can use `git add filename`, so it enters the next state. We can also add all the files we changed using the option `-A`, then we will not need to type all the filenames. Now all untracked files are added, which means their changes will be saved on the next commit. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/12.png" width="500">
 
-Figure 13. Untracked file
+Figure 10. Untracked file
 
-Recall Git workflow has three main states: modified, staged, and committed. As Figure 13 shows, the current state of the file is modified, which shows it as an untracked file. We need to mark this file so that it will be included in the next commit. Otherwise, we won't be able to track the changes to this file. 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/13.png" width="500"> 
 
-To mark this new/modified file, we can use `git add filename`, so it enters the next state. We can also add all the files we changed using the option `-A`, then we will not need to type all the filenames. Now all untracked files are added, which means their changes will be saved on the next commit. 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/13_1.png" width="500">
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/13.png" width="500">
-
-Figure 14. Marked File
+Figure 11. Marked File
 
 For Git to save a snapshot of the files in the repository, we need one last step: commit! To save the status of a file, simply use the command `git commit filename`. On execution of the command, Git Bash will open up the default editor where we can add our commit message, which can be a short description of what we changed. We can also write a commit message with the option `-m` without using the editor. Congratulations, we just completed one cycle of Git workflow and have our first commit/version of our files! 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/14.png" width="500"> <br>
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/15.png" width="500"> <br>
+Figure 12. Commit with -m
+
+Documenting changes without referring to them is useless, so it is important to know how to see all the records. To view all the commits, we can use the command `git log`. As Figure 13 shows, it will display a log containing all the change records along with the names of contributors. Note every commit has its unique ID, which allows developers to do all kinds of operations. For example in Figure 14, `git diff` performs a comparison between two commits and displays all the changes between them.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/15.png" width="500">
+
+Figure 13. commit log
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/16.png" width="500">
 
-Figure 15. First Commit
-
-
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/17.png" width="500">
-
-Figure 16. Commit with -m
-
-Documenting changes without referring to them is useless, so it is important to know how to see all the records. To view all the commits, we can use the command `git log`. It will display a log containing all the change records along with the names of contributors. 
-
-
-Note every commit has its own unique ID, which allows developers to do all kinds of operations. For example, `git diff` performs a comparison between two commits and displays all the changes between them.
+Figure 14. git diff
 
 
 Finally, all of the operations we have done so far are local. If we want to collaborate and share the changes with others, we need to send the local record to the central server. Therefore, the last two operations that will be covered in this tutorial are `git pull` and `git push`. Once we finish making changes to your local repository, we can then update the remote server (the server you cloned the repository from). To do that, simply use `git push` and the remote server will be updated. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/22.png" width="500"> <br>
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/17.png" width="500"> <br>
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/23.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/18.png" width="500">
 
-Figure 20. git push
+Figure 15. git push
 
-If someone updated the server while we were working in our local repository. We can always update your local repository with `git pull`. For example, let’s say the server made a new file called “Dog.txt”, you will see that your local repository will not have that file. 
+If someone updated the server while we were working in our local repository like in Figure 16, We can always update your local repository with `git pull`. For example, let’s say the server made a new file called “Dog.txt”, you will see that your local repository will not have that file. Now, if you type `git pull`, you will see that your local repository will have a new “Dog.txt”. Of course, `git log` will also provide the history commit when “Dog.txt” is added. We have gone through all the basic Git operations, and we can now be able to efficiently use Git to work on our project!
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/24.png" width="500"> <br>
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/19.png" width="500"> 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/25.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/20.png" width="500"> 
 
-Figure 21. server added file
+Figure 16. server added file
 
-Now, if you type `git pull`, you will see that your local repository will have a new “Dog.txt”. Of course, `git log` will also provide the history commit when “Dog.txt” is added.
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/26.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/21.png" width="500">
 
-Figure 22. Git pull
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/22.png" width="500">
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/27.png" width="500">
+Figure 17. Git pull
 
-Figure 23. Server Commit
-
-We have gone through all the basic Git operations, and we can now be able to efficiently use Git to work on our project!
 
 ## Conclusion
 
