@@ -2,28 +2,27 @@
 
 ## Introduction
 
-Throughout the entire history of humans, people tend to keep records of the changes around the world. Just like the world is changing every day, we often change the contents of our files until we finish a project. Whenever we save a change to a file, we would either use the previous version of the file or need to save a copy of the previous version. However, if we need to make a lot of changes, making tons of copies is a waste of memory. Thus, we need some kind of tool to record the changes in our file for us. Git is exactly the tool that does this job for us. This article will walk you through the fundamentals of Git starting from Git's concept to the benefits of Git and end with a small tutorial, which will teach all the basic Git operations. After finishing reading this article, you will be able to utilize Git to work on personal or group projects more efficiently.
+Today, We often change the contents of our files; However, saving a change would result in losing the previous version of the file. To save the previous state, we need to make a copy of the file before the change. This approach fails as the number of changes increases since it will require tons of copies, which is a waste of memory. We need a tool to record changes in our files. Git does this job for us. This article will walk you through the fundamentals of Git starting from Git's concept to the benefits of Git and end with a small tutorial, which will teach all the basic Git operations. After reading this article, you will be able to utilize Git to work on personal or group projects more efficiently.
 
 ## The Core of Git: Version Control
 
 
-Before we get into Git, learning the concept behind it would offer a better understanding of Git. Version control is the core concept that Git is based on. It is a system that records changes in one or multiple files over time. With that record, people can revisit the changes that they have made to their files, which makes a version control system such a powerful tool to use.
+We can better understand Git by learning version control. Git is based on version control, a system that records changes in one or multiple files over time. With the records, people can revisit the changes that they have made to their files, which makes a version control system such a powerful tool to use.
 
  
 
-There are three types of Version Control Systems: Local, Centralized, and Distributed. Local Version Control Systems (LVCS) keeps a local version database that stores all file versions.
+There are three types of Version Control Systems: Local, Centralized, and Distributed. As Figure 1 shows, Local Version Control Systems (LVCS) keeps a local version database that stores all file versions. However, keeping a local version database prevents people from collaborating as the changes of the file are stored locally only.  Centralized Version Control System (CVCS) becomes the solution. Like the diagram in Figure 2, it sets up a central server for everyone to access the version database.  
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/0.png" width="500">
 
 Figure 1. Local Version Control, Source: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
 
-However, keeping a local version database prevents people from collaborating as the changes of the file are stored locally only. Centralized Version Control System (CVCS) becomes the solution as it sets up a central server for everyone to access the version database. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/1.png" width="500">
 
 Figure 2. Centralized Version Control, Source: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
 
-As you might have guessed, CVCS was not enough for developers as if the server is down, the development progress will greatly slow down. Thus, the last type of Version Control System, Distributed Version Control Systems (DVCS), emerged. In addition to the central server, DVCS allows the clients to keep a clone of the version database. Therefore, even if the server is down, developers could continue the project and push all the changes to the server once it has recovered. As you will see, Git is a distributed version control system.
+CVCS was not enough for developers as if the server is down, the development progress will greatly slow down. Distributed Version Control Systems (DVCS), emerged to solve this problem. As shown in Figure 3, DVCS allows the clients to keep a clone of the version database in addition to the central server. Therefore, even if the server is down, developers could continue the project and push all the changes to the server once it has recovered. Now the question is: which type does Git use?
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/2.png" width="500">
 
@@ -32,7 +31,7 @@ Figure 3. Distributed Version Control, Source: https://git-scm.com/book/en/v2/Ge
 ## What is Git?
 
 
-Git is a free and open-source distributed version control system developed by the Linux development community in 2005 [[2]](#2). Compared to other VCS, Git handles file changes differently. Instead of storing changes for each file, Git stores a snapshot of the whole file database whenever the developers save a state of their files. For efficiency purposes, Git only stores files that have been modified.
+Git is a free and open-source DVCS developed by the Linux development community in 2005 [[2]](#2). Compared to other VCS, Git handles file changes differently. Instead of storing changes for each file like Figure 4, Git stores snapshots of the file database. For efficiency purposes, Git only updates the snapshot for files that have been modified as shown in Figure 5.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/3.png" width="500">
 
@@ -42,76 +41,67 @@ Figure 4. Saving only changes in the project, Source: https://git-scm.com/book/e
 
 Figure 5. Saving snapshots of the project, Source: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
 
-Besides that, most of the operation of Git is local. That means there is no network latency while developers are working on their project since everyone has a clone of the repository and there is no need to keep getting files from the server unless there is an update. Even if there is an update, it is not a problem as we will see later that people can easily update their local repository through a basic operation. One thing that is worth mentioning here is the word “repository” simply means a place where developers keep all the codes, files, and each file's revision history [[3]](#3).  A repository is just like a project folder or database that can be shared with many developers and it can be either private or public. 
+Most of the operation of Git is local. There is no network latency while developers are working on their projects as they no longer need to continuously get files from the server. When there is an update on the server, the developer can easily update their local repository. The word “repository” means a place where developers keep all the codes, files, and each file's revision history [[3]](#3).  A repository (either private or public) can be shared with many developers.
 
-Git has three main states of your file:
+Git has three main states of a file:
 
-1. Modified: you changed your file but haven’t committed it to your repository.
-2. Staged: you marked the modified file that you will be committed to your repository.
-3. Committed: your marked file has been uploaded to your local repository and you have created a new version of your file!
+1. Modified: The file changed but hasn't been added to the next commit
+2. Staged: The modified file gets marked and included in the next commit.
+3. Committed: The marked file has been uploaded to the local repository and a new snapshot created!
 
-These three states define the main workflow cycle of Git, and we will learn the actual operations on how to perform them in the tutorial below.
+These three states define the main workflow cycle of Git.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/5.png" width="500">
 
 Figure 6. Git Workflow Cycle, Source: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
 
-In addition, most of the operations of Git only add data to the repository. That means the only way that you would lose or mess up changes is to forget to commit (saving file status). Once you commit to a Git repository, it will be difficult to lose it. Therefore, you can do whatever you want with your files since Git allows you to store the status of your file and recover any history status of the file in the future. This is a very powerful characteristic of Git. For instance, if you committed a working version of your program to a repository, then you made some changes to that and it stopped working. You can always go back to the previous version of your program. In addition, even if your co-developer messes up, you can still recover from a working program. One suggestion is that you should never commit a non-working program to your repository. That might lead to confusion for others or yourself in the future as to why there is a non-working version sitting on the repository. With that, we can finally transition to the fun part of this article: learning Git in practice. 
+In addition, most of the operations of Git only add data to the repository. The only way to lose or mess up changes is by forgetting to commit (saving file status). That implies developers can recover any history version of the file in the future. For instance, say the developers have a working program in their repository and they made some changes. Then, they found that the new program stopped working. They can always go back and recover the previous version of their program. As the example suggests, Git is also a useful debug tool. Developer can compare two different versions of their program and find what changes caused the issue. 
+
+Git also provides an efficient development environment for people. With the stored records in the repository, developers can always keep track of the progress of their projects. Since everyone shares the same server, they always work on the same page. With that, we can finally transition to the fun part of this article: learning Git in practice. 
+
 
 ## How to use Git?
 
-
-Note this article goes through the basic operations of Git, if you want to learn some advanced operations, please refer to the Pro Git Book. Also note that Windows Operating System is used in this article, if you have a different OS, most of the operation will be the same but the paths and interface might be different. Now, with all of the background information about Git, let’s get our hands dirty and try to learn Git through practice. If you don't have Git on your computer already, you can download it at [https://git-scm.com/downloads](https://git-scm.com/downloads). After following the prompt, now you should have Git installed on your computer. Now you should be able to use Git in any command line such as Windows Command Prompt or Git Bash. The following tutorial will use Git Bash as an example. Once you installed Git and opened Git Bash, you can check the version of Git by simply typing `git --version` 
+Windows Operating System (OS) is used in this article, most of the operations will remain the same but the path and interface might be different depending on the OS. Git can be downloaded at [https://git-scm.com/downloads](https://git-scm.com/downloads). After following the prompt, Git will be installed on the computer. Now we are able to use Git in any command line such as Windows Command Prompt or Git Bash. The following tutorial will use Git Bash as an example. Once 
+we opened Git Bash, we can check the version of Git by simply typing `git --version` 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/6.png" width="500">
 
 Figure 7. Git Version
 
-To set up your Git you can use the command `git config`. For example, `git config --list --show-origin` shows all of the current settings of your Git environment,  `git config --global user.name "John Doe"`  and `git config --global user.email johndoe@example.com`  can set up your identity. You can read more about the configuration here [^4]. For getting information about a certain Git operation, you can use `git help <verb>`. For example, what the `config` operation does by typing `git help config`. It will send you to the manual page of that operation. [[4]](#4)
+The first important step is to set up Git since that allows others to know who contributed to the repository. To set up Git we can use the command `git config`. For example, `git config --list --show-origin` shows all of the current settings of the Git environment. We then can use `git config --global user.name "John Doe"`  and `git config --global user.email johndoe@example.com`  to set up the account name and email. More about the configuration can be found here: [^4]. 
 
-Now, the first thing you should do in working on a project is to create a Git repository or clone an existing Git repository from elsewhere. First, use `cd path` and go to the path that you want to work on the project. Note the path could be different for different OS. For example, it is `cd /Users/user/my_project` for Mac OS, and `cd C:/Users/user/my_project` for Windows. As you can see in Figure 7, the current path we are using is `~/Desktop/test`. Once you get to the path you want to work on your project, use `git init` to create an empty new repository. You can use `ls -a` to see that the repository has been created and the default branch is called “master” meaning this is the main branch.
+With the example above, we can see that `config` has many options to use. Therefore, knowing all available options for an operation will be helpful while using Git. For getting information about a certain Git operation, we can use `git help <verb>`. For example, typing `git help config` tells us all learn about the `config` operation.[[4]](#4)
+
+We now have our identity set up; however, we need a Git repository to start our workflow! We can use `cd path` to a path where we want to create our repository. Note the path could be different depending on the OS. For example, it is `cd /Users/user/my_project` for Mac OS, and `cd C:/Users/user/my_project` for Windows. Within that path, we can use `git init` to create an empty new repository. We can check the repository has been created by using `ls -a`.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/7.png" width="500">
 
 Figure 8. New Repository
 
-You can delete the newly created repository using `rm -rf .git`, which will forcibly remove everything in that repository. Therefore, you shouldn’t do this unless you know what you doing.
-
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/8.png" width="500">
-
-Figure 9. Removing Repository
-
-Other than creating an empty repository, you can also clone an existing Git repository. You can use the command `git clone` to do this. For example, 
-
- `git clone https://github.com/huaqiangy16/Git-Test.git`
+We often want to work on an existing project instead of creating a new one. Therefore, we can also use `git clone` to clone an existing Git repository. For example, `git clone https://github.com/huaqiangy16/Git-Test.git`.
+ As Figure 9 shows, we successfully cloned an existing repository named “Git-Test”. It should also show up on the local computer of our project path.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/9.png" width="500">
 
 Figure 10. Git Clone
 
-As you can see, we successfully cloned an existing repository named “Git-Test”. You can also `cd` into that repository to see what files are in there. It should also show up in your local computer as a folder in your path.
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/10.png" width="500">
-
-Figure 11. Repository Files
-
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/11.png" width="500">
-
-Figure 12. Local Folder
-
-Now, we can create a new file in this repository called “Hello.txt”. Once we created that file, we can use `git status` to see the state of this file as we mentioned in this article earlier. 
+With the repository we cloned, we can start the Git workflow. Let's create a new file in this repository called “Hello.txt”. Once we created that file, we can use `git status` to see the state of this file.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/12.png" width="500">
 
 Figure 13. Untracked file
 
-As we can see, the current state of the file is modified, which shows it as an unracked file. To mark this new/modified file, you can use `git add filename`, so it enters the next state. You can also add all the files you changed using the option `-A`, then you will not need to type all the filenames.
+Recall Git workflow has three main states: modified, staged, and committed. As Figure 13 shows, the current state of the file is modified, which shows it as an untracked file. We need to mark this file so that it will be included in the next commit. Otherwise, we won't be able to track the changes to this file. 
+
+To mark this new/modified file, we can use `git add filename`, so it enters the next state. We can also add all the files we changed using the option `-A`, then we will not need to type all the filenames. Now all untracked files are added, which means their changes will be saved on the next commit. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/13.png" width="500">
 
 Figure 14. Marked File
 
-After that, we can finally commit to our repository and have the first version of our file! To save the status of a file, simply use the command `commit filename`. Once you type that, Git Bash will open up the default editor where you can add your commit message.
+For Git to save a snapshot of the files in the repository, we need one last step: commit! To save the status of a file, simply use the command `git commit filename`. On execution of the command, Git Bash will open up the default editor where we can add our commit message, which can be a short description of what we changed. We can also write a commit message with the option `-m` without using the editor. Congratulations, we just completed one cycle of Git workflow and have our first commit/version of our files! 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/14.png" width="500"> <br>
 
@@ -121,37 +111,18 @@ After that, we can finally commit to our repository and have the first version o
 
 Figure 15. First Commit
 
-If you don’t want a text editor to pop up, you can also use the option `-m` to save a commit message. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/17.png" width="500">
 
 Figure 16. Commit with -m
 
-To view all the commits that you made to the repository, you can use the command `git log`, which will show all the commits you or others made and their names.
+Documenting changes without referring to them is useless, so it is important to know how to see all the records. To view all the commits, we can use the command `git log`. It will display a log containing all the change records along with the names of contributors. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/18.png" width="500">
 
-Figure 17. Git Log
+Note every commit has its own unique ID, which allows developers to do all kinds of operations. For example, `git diff` performs a comparison between two commits and displays all the changes between them.
 
-Now, try to add some contents to the file and use `git status` again. You will see:
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/19.png" width="500">
-
-Figure 18. Changed file
-
-Thus, to save the change you made, you need to `add` and `commit` the file again to save the version of the file to the repository. Before you `add` and `commit`, you can also use the command `git diff` to compare the current working directory with your previous committed repository:
-
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/20.png" width="500">
-
-Figure 19. Git Diff
-
-If you read closely on the log that `git log` prints, you will find that each commit has a commit number. That can be combined with `git diff`, which will show you the difference between two commits which can be very helpful in finding mistakes.
-
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/21.png" width="500">
-
-Figure 20. Git Diff Commits
-
-Finally, the last two operations that will be covered in this tutorial are `git pull` and `git push`. Once you finish making changes to your local repository, you must want to update the remote server (the server you cloned the repository from). To do that, simply use `git push` and the remote server will be updated. 
+Finally, all of the operations we have done so far are local. If we want to collaborate and share the changes with others, we need to send the local record to the central server. Therefore, the last two operations that will be covered in this tutorial are `git pull` and `git push`. Once we finish making changes to your local repository, we can then update the remote server (the server you cloned the repository from). To do that, simply use `git push` and the remote server will be updated. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/22.png" width="500"> <br>
 
@@ -159,7 +130,7 @@ Finally, the last two operations that will be covered in this tutorial are `git 
 
 Figure 20. git push
 
-If the server added/made some changes while you were working on your local repository. You can always update your local repository with `git pull`. For example, let’s say the server made a new file called “Dog.txt”, you will see that your local repository will not have that file. 
+If someone updated the server while we were working in our local repository. We can always update your local repository with `git pull`. For example, let’s say the server made a new file called “Dog.txt”, you will see that your local repository will not have that file. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/24.png" width="500"> <br>
 
@@ -177,30 +148,20 @@ Figure 22. Git pull
 
 Figure 23. Server Commit
 
-Now, that you have learned the basic Git operations, and should be able to efficiently use Git to work on your project. Note that this article didn’t go in-depth for each command, so feel free to visit Git’s website, [https://git-scm.com/](https://git-scm.com/). There are a bunch more useful commands such as `git branch` and `git merge` on that website.
+We have gone through all the basic Git operations, and we can now be able to efficiently use Git to work on our project!
+
+## Conclusion
+
+Congrats! It has been a long journey before getting here. After learning the background of Git, we know that: Git provides version control to projects, so developers don’t need to create copies all over the place. Git also promises changes to projects are safely stored in repositories, so developers can view the changes they made any time they want. Git also provides an efficient development environment where people can collaborate. Finally, Git allows developers to recover any version of the project they want. In addition to the background information about Git, we also walked through a small tutorial that shows all the basic operations. Note this article didn't go in-depth on each operation and covers all the operations of gits. Hence, more details and advanced operations can be found under the additional resources section. Now we can utilize Git efficiently to work on projects and colorable with others!
 
 ## Additional Resources
-
-
-If you like to explore more on Git, here are some useful resources:
-
 - Pro Git Book: A free and detailed book on all the fundamentals of Git, it is also the main reference for this article. [https://git-scm.com/book/en/v2](https://git-scm.com/book/en/v2)
 - Git Reference Manual: Contains all the information you need for every operation in Git. [https://git-scm.com/docs](https://git-scm.com/docs)
 - GitHub Cheat Sheet: a handy Git operation cheat sheet. The cheat sheet is available in many different languages. CS: [https://training.github.com/](https://training.github.com/), Visual Version: [https://ndpsoftware.com/git-cheatsheet.html#loc=index](https://ndpsoftware.com/git-cheatsheet.html#loc=index);
 - More links: Includes more tutorials, books, and videos on git. [https://git-scm.com/doc/ext](https://git-scm.com/doc/ext)
 
-## Conclusion
 
-
-Congrats! It has been a long journey before getting here. After learning the background of Git, you must know why people like to use it: 
-
-1. Git provides version control to projects, so developers don’t need to create copies all over the place
-2. Git promises changes to projects are safely stored in repositories, so developers can view the changes they made any time they want.
-3. Git allows developers to recover any version of the project they want
-
-In addition to the background information about Git, you also walked through a small tutorial that shows all the basic operations you should know to use Git. Therefore, you should now be able to utilize git to work on personal or group projects more efficiently. 
-
-## References:
+## References
 <a name="1">[1]</a>:[ProGitBook](https://git-scm.com/book/en/v2) <br>
 <a name="2">[2]</a>:[Short History of Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git) <br>
 <a name="3">[3]</a>:[About Repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories) <br>
