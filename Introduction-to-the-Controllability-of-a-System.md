@@ -18,27 +18,36 @@ Likewise, In closed loop control systems, output is fed back to the input, where
 In this tutorial, we will start from the beginning of controllability theories and concentrate on the key aspects of a control system which are stability, tracking, regulation, and controllability.
 
 # From Time domain to Frequency domain
-In a signal processing task, engineers usually study a control signal from two pivotal domains: the time domain and the frequency domain. 
+The above introduction wipes off the dust of the structure of a control system. Generally, in a signal processing task, engineers usually study a control signal (Open-loop or Closed-Loop) from the two pivotal domains: time domain and frequency domain. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%202.jpg" width="600">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure 2.jpg" width="600">
 
-For an input signal that’s perceived by a system, it would first convolute with the impulse signal of the system, and the output signal would be the convolutional product of those two signals. In signal processing, convolution is a mathematical way of combining two signals to form a third signal, which in this case would be the output signal of the system itself. 
+In signal processing, convolution is a mathematical way of combining two signals to form a third signal, which in this case would be the output signal of the system itself. For an time domain input signal that’s perceived by a linear time invariant (Usually abbreviated as LTI) system, it would first convolute with the impulse response of the system, and the output signal would be the convolutional product of those two signals. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%203.png" width="600">
 
-However, since convolution was an inefficient mathematical operation due to the complex calculation in the time domain, this headache inspires the application of Laplace transformation which through Laplace’s transform we can transform a signal from the time domain to the frequency domain. From the time domain to the frequency domain, there is a duality between those two domains as a convolution in the time domain becomes multiplication in the frequency domain.
+The Laplace transform, inspired by the complexity of time-domain convolution, can transform a signal from time domain to frequency domain. From time domain to frequency domain, there is a duality property between those two domains as convolution in time domain becomes multiplication in frequency domain.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%204.png" width="600">
 
-By applying Laplace’s Transform, we simplify the procedure of signal processing and engineers also benefit from filtering out the random noise in the time domain and get a more intuitive sense by analyzing a signal in the frequency domain.
-
+By applying Laplace’s Transform, we simplify the procedure of signal processing and also engineers are benefited from filtering out the random noise in the time domain and get a more intuitive sense by analyzing a signal in the frequency domain.
 
 # Stability 
-Now the control signal has been successfully processed by the system, and the struggle comes down to the stability of a system. Due to all the irreducible errors brought by the external factors (Noise; Temperature; etc…), when our system interacts with our input-controlling signal, there might be an issue of instability in the stage of signal processing. To tackle this problem, we would introduce the first controllability theory which is known as the Routh-Hurwitz stability criterion.
+Due to all the irreducible errors brought by the external factors (Noise; Temperature; etc…) , when our system interacts with our input controlling signal, there might be an issue of instability in the stage of signal processing. To stabilize our system, we would introduce the first controllability theory which is known as the Routh-Hurwitz stability criterion.
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%205.jpg" width="600" title = "123">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%205.jpg" width="600" title = "Routh-Hurwitz stability criterion">
 
-This matrix is constructed based on the coefficient of the transfer function. And Routh-Hurwitz stability criterion tells us that for the transfer function of a system (Product of System response and Control Gain), if the determinant of this matrix is positive, the output of this system is going to be bounded, meaning that the system will be able to stabilize its final output. This technique is specifically used in an LTI (Linear Time Invariant) control system. 
+This matrix is constructed based on the coefficient of the transfer function. And Routh-Hurwitz stability criterion tells us that for the transfer function of a system (Product of System response and Control Gain), if the determinant of this matrix is negative, the output of this system is going to be bounded, meaning that the system will be able to stabilize its final output. Routh-Hurwitz stability criterion is significant because it determines whether the poles of our control system would be negative or not in corresponding to the convergence of our output when it is converted back to the time domain with inverse Laplace Transform. Technically, that’s called the LHP stability(the Left Half Plane of complex planes) in terms of control theories. (a < 0)
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 13.png" width="600" title = "LT of e^at">
+
+A negative pole will lead to the convergence of an exponential function. (a < 0)
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 12.jpg" width="600" title = "convergence">
+
+A positive pole will lead to the divergence of an exponential function. (a > 0)
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 14.jpg" width="600" title = "divergence">
 
 # Tracking
 The issue of instability is solved, but we still want to ensure the intactness of our input system where there shouldn’t be a loss or defection during the processing. To achieve this goal, we will input a reference signal to a system after it is stable. The motivation behind this is to examine the discrepancies between our input reference signal and the output of the system for which this error would need to be approximately close to 0.
