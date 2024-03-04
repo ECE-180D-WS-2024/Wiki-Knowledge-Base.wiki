@@ -39,15 +39,15 @@ Due to all the irreducible errors brought by the external factors (Noise; Temper
 
 This matrix is constructed based on the coefficient of the transfer function. And Routh-Hurwitz stability criterion tells us that for the transfer function of a system (Product of System response and Control Gain), if the determinant of this matrix is negative, the output of this system is going to be bounded, meaning that the system will be able to stabilize its final output. Routh-Hurwitz stability criterion is significant because it determines whether the poles of our control system would be negative or not in corresponding to the convergence of our output when it is converted back to the time domain with inverse Laplace Transform. Technically, that’s called the LHP stability(the Left Half Plane of complex planes) in terms of control theories. (a < 0)
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 13.png" width="400" height="400" title = "LT of e^at">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 13.png" width="600" height="300" title = "LT of e^at">
 
 A negative pole will lead to the convergence of an exponential function. (a < 0)
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 12.png" width="400" height="400" title = "convergence">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 12.png" width="300" height="300" title = "convergence">
 
 A positive pole will lead to the divergence of an exponential function. (a > 0)
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 14.png" width="400" height="400" title = "divergence">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 14.png" width="300" height="300" title = "divergence">
 
 # Tracking
 The issue of instability is solved, but we still want to ensure the intactness of our input system where there shouldn’t be a loss or defection during the processing. To achieve this goal, we will input a reference signal to a system after it is stable. The motivation behind this is to examine the discrepancies between our input reference signal and the output of the system for which this error would need to be approximately close to 0.
