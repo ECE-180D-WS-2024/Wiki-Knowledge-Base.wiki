@@ -10,6 +10,11 @@ Control Systems can be classified as open loop control systems and closed loop c
 
 In open loop control systems, output is not fed-back to the input, where the control action is independent of the desired output. An input is applied to a controller and it produces an actuating signal or controlling signal. This signal is given as an input to a plant or process which is to be controlled. Hence, the plant produces an output, which is controlled.
 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure 11.png" width="600">
+
+Likewise, In closed loop control systems, output is fed back to the input, where the control action is dependent on the desired output. The error detector produces an error signal, which is the difference between the input and the feedback signal. This feedback signal is obtained from the block (feedback elements) by considering the output of the overall system as an input to this block. Instead of the direct input, the error signal is applied as an input to a controller. So, the controller produces an actuating signal which controls the plant. In this combination, the output of the control system is adjusted automatically till we get the desired response.
+
+
 
 # From Time domain to Frequency domain
 In a signal processing task, engineers usually study a control signal from two pivotal domains: the time domain and the frequency domain. 
