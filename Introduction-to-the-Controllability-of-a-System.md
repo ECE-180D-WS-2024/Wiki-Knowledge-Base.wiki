@@ -43,11 +43,11 @@ This matrix is constructed based on the coefficient of the transfer function. An
 
 A negative pole will lead to the convergence of an exponential function. (a < 0)
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 12.jpg" width="600" title = "convergence">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 12.png" width="600" title = "convergence">
 
 A positive pole will lead to the divergence of an exponential function. (a > 0)
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 14.jpg" width="600" title = "divergence">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 14.png" width="600" title = "divergence">
 
 # Tracking
 The issue of instability is solved, but we still want to ensure the intactness of our input system where there shouldn’t be a loss or defection during the processing. To achieve this goal, we will input a reference signal to a system after it is stable. The motivation behind this is to examine the discrepancies between our input reference signal and the output of the system for which this error would need to be approximately close to 0.
