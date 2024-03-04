@@ -182,7 +182,7 @@ Communication systems are vital to our everyday lives, as we rely on communicati
 
 [5] T. J. Richardson, M. A. Shokrollahi, and R. L. Urbanke, “Design of capacity-approaching irregular low-density parity-check codes,” IEEE Transactions on Information Theory, vol. 47, no. 2, pp. 619–637, 2001, doi: https://doi.org/10.1109/18.910578.
 
-##Appendix
+## Appendix
 ```MATLAB
 %Code for plotting entropy of a coin flip
 figure 
