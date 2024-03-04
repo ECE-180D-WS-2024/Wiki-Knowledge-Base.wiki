@@ -50,14 +50,16 @@ A positive pole will lead to the divergence of an exponential function. (a > 0)
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 14.png" width="300" height="300" title = "divergence">
 
 # Tracking
-The issue of instability is solved, but we still want to ensure the intactness of our input system where there shouldn’t be a loss or defection during the processing. To achieve this goal, we will input a reference signal to a system after it is stable. The motivation behind this is to examine the discrepancies between our input reference signal and the output of the system for which this error would need to be approximately close to 0.
+The intactness of our input system where there shouldn’t be a loss or defection during the processing is crucial. By inputting a reference input to our system we will be able to examine the discrepancies between our input reference signal and the output of the system for which this error would need to be approximately close to 0.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%206.png" width="600" title = "123">
 
-The above equation has a name called the Final Value Theorem. It tells us that when the time approaches infinity, the time response of our output should be equal to the frequency response of our output when the frequency approaches 0. This equation is usually used to determine the final value in the time domain by applying just the zero frequency component to the frequency domain representation of a system. Based on this equation we will be able to retrieve an estimation of the accuracy of our system. 
+The above equation has a name called Final Value Theorem. It tells us that when the time approaches infinity, the time response of our output should be equal to the frequency response of our output when frequency approaches 0. This equation is usually used to determine the final value in the time domain by applying just the zero frequency component to the frequency domain representation of a system. Based on this equation we will be able to retrieve an estimation of the accuracy of our system. 
 
 # Regulation
-After we finish the tracking of a system, if we find that there is an unavoidable error caused by a disturbance present in the system between our reference input and output, we would need to perform some regulation to compensate for this error. For example, we can adjust our input by adding in a regulation factor (such as a small signal that we can easily control or manage upon desire). 
+For the unavoidable error caused by disturbance present in the system between our reference input and output, we would need to perform some regulation to compensate for this error. For example, we can adjust our input by adding in a regulation factor (such as a small signal which we can easily control or manage upon desire). From a technical perspective, regulation improves the robustness of a control system and also provides a framework for consistency in system operations as it helps define and maintain a standard set of procedures, protocols, and specifications, reducing variability and improving predictability in the system's behavior.
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure 15.png" width="600" title = "123">
 
 # Controllability
 Finally, to design an input (controller) such that it’s going to stabilize the system. We will first check if the system is still controllable by finding the determinant of the controllability matrix. The controlling parameter, K, is the knot that engineers can design in the input stage to ensure the controllability of the system. 
