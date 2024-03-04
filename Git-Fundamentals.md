@@ -1,4 +1,5 @@
 # Git Fundamentals
+Word Count: 1957
 
 ## Introduction
 
