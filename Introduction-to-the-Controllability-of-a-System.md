@@ -6,6 +6,8 @@ Automation, as a hallmark to the modern industries, promotes the evolution of de
 
 # Open Loop and Closed Loop Control Systems
 Control Systems can be classified as open loop control systems and closed loop control systems based on the feedback path.
+
+
 In open loop control systems, output is not fed-back to the input, where the control action is independent of the desired output. An input is applied to a controller and it produces an actuating signal or controlling signal. This signal is given as an input to a plant or process which is to be controlled. Hence, the plant produces an output, which is controlled.
 
 
