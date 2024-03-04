@@ -63,11 +63,11 @@ For the unavoidable error caused by disturbance present in the system between ou
 
 # Controllability
 Finally, to design an input (controller) such that it’s going to stabilize the system. We will first check if the system is still controllable by finding the determinant of the controllability matrix. The controlling parameter, K, is the knot that engineers can design in the input stage to ensure the controllability of the system. 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%207.jpg" width= "300" height = "300">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%207.jpg" width= "400" height = "400">
 
 The controllability matrix is constructed by the concatenation of eigenvectors which are the product of the knot B and the characteristics function A derived based on the state of the system. The determinant of the controllability matrix tells us that if it is not equal to 0, the system is going to be controllable.
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%208.jpg" width= "300" height = "300">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%208.jpg" width= "400" height = "400">
 
 # Application of the controllability theories to a system
 Below is an application of the controllability theories to a closed-loop feedback sound-controlled system. In this project, I use a PID controller as my gain to my input signal, and based on the Routh-Hurwitz stability criterion I conclude on the legitimate combination of my PID factors. After that, I perform a series of analyses on the system to track and regulate its behavior to guarantee the output that I am expected to get. Below is the Bode plot analysis of the system. And later, I used a controllability matrix to regulate the knot of my input.
