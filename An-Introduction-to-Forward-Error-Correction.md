@@ -1,22 +1,22 @@
 # An Introduction to Forward Error Correction
 ## Introduction
-The communication of information is key in our modern lives. This idea is even evident in this Wiki article, which is made to communicate important ideas. One way to communicate with each other is by turning information into bits and sending them out, which we call a communication system. With any communication system, however, we are bound to encounter errors known as noise, and miscommunication can have dire consequences. Therefore, we must have mechanisms in our communication to correct errors and one largely used mechanism is forward error correction. This article will explain the formation of forward error correction codes and their importance by introducing you to the basic architecture of a communication system, how we model noise, information theory basics, and forward error correction codes.
+Communicating information is crucial in our modern lives. Even this wiki article, created to share important information, demonstrates this concept. In one communication method, we convert information into bits and send them out, which defines a communication system. However, every communication system inevitably encounters errors known as noise, which can lead to dire consequences. Consequently, we need error-correcting mechanisms within our communication systems, with forward error correction being a widely used method. This article will explain the formation of forward error correction codes and their importance by introducing you to the basic architecture of a communication system, how we model noise, information theory basics, and forward error correction codes.
 
 ## Communication System Overview
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure1" width="500">
 
 Figure 1: A high-level depiction of a communication system. 
 
-Figure 1 depicts a simple model of a communication system. We begin with a user, for example, the computer that needs to send information in the form of bits. The transmitter then transmits these bits using a physical medium, which will eventually be processed by a receiver. 
+Figure 1 depicts a simple model of a communication system. We begin with a user, for example, the computer that sends information as bits. The transmitter then transmits these bits using a physical medium, which is processed by a receiver. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Figure2.PNG" width="500">
 
 Figure 2: Noise causing bit flips in our message
 
-The bits that are sent most often as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage and that will cause us to experience bit flips depicted in Figure 2. In the binary case, this means we will interpret a one as a zero or a zero as a one.
+The bits that are sent as electromagnetic waves or lasers will experience noise in the channel in the form of electrical interference or blockage that will cause bit flips depicted in Figure 2. In the binary case, this means we will interpret a one as a zero or a zero as a one.
  
 
-In nature, noise is inevitably random, however, for analysis, theorists have come up with many types of channels to model noise. These channels are not only described by their structure but are governed by their channel capacity. I will introduce the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel, which are two very commonly used channels. 
+Although noise in nature is random, theorists have developed various channel models for analytical purposes. These channels are defined not just by their structure but also by their channel capacity. I will introduce two commonly used models: the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel.
 
 ## A crash course in Information Theory
 To understand the properties of a channel, we require an understanding of what channel capacity implies. To do so, the knowledge of a couple of fundamental information theory concepts is crucial. I present the discrete case, however, it is easy to extend it to the continuous domain by replacing sums with integrals. 
@@ -32,21 +32,12 @@ Entropy akin to the term in thermodynamics is a measure of the uncertainty of a 
 H(X) = -plog(p) - (1-p) log(1-p)
 ```
 This expression can then be graphed as a function of $p$ using Matlab for analysis. 
-```MATLAB
-%Plot the entropy of a coin flip with probability heads p and tails 1-p
-figure 
-p = linspace(0,1,1001);
-H = -p.*log2(p) - (1-p).*log2(1-p);
-plot(p, H);
-title("Entropy, H vs probability of heads, p");
-xlabel('probability of heads, p')
-ylabel('Entropy, H')
-```
+
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/Entropy.PNG" width = "500">
 
 Figure 3: Entropy vs p for a binary random variable
 
-The most illustrative case is when $p=.5$ and the entropy equals 1. This conveys that if the coin is equally likely to be heads or tails, we are uncertain about 1 coin flip. In other words, there is no way to predict what the next coin toss will be, because both outcomes are equally likely. Extending this to the idea of bits, if a zero or one is equally likely for our one-bit message, we are uncertain about one bit in the message. The entropy or "uncertainty" goes down when we move away from $p=.5$ because that provides us with more information making the outcome more "certain".
+The most illustrative case is when $p=.5$ and the entropy equals 1. This conveys that if the coin is equally likely to be heads or tails, we are uncertain about 1 coin flip. In other words, there is no way to predict what the next coin toss will be, because both outcomes are equally likely. Extending this to the idea of bits, if a zero or one is equally likely for our one-bit message, we are uncertain about one bit in the message. From this intuitive standpoint, we can examine bits as a fundamental unit of measure for information. The entropy or "uncertainty" goes down when we move away from $p=.5$ because that provides us with more information making the outcome more "certain".
 ### Mutual Information
 Assume we have two discrete random variables $X$ and $Y$ which represent possible binary messages in our system that are distributed according to $p_X$ and $p_Y$ respectively. Then, the mutual information $I(X;Y)$ can be defined as 
 
@@ -60,6 +51,8 @@ I(X;Y) &=& H(X) - H(X|Y)      \nonumber \\
 Figure 4: Venn diagram showing the relationship between entropies and mutual information
 
 The mutual information is a measure that describes how much information two random variables share. Another way to think about mutual information is that it is a measure of how much information we gain about one random variable from knowing the other variable. This is reflected in the calculation because $H(X|Y)$ is the uncertainty of $X$ based on $Y$ and if we take that away from the total uncertainty of $X$, $H(X)$, we end up with the "certainty" of $X$ from knowing $Y$. This relationship is summarized in Figure 4 which demonstrates how the information we gain and lose is related to each other and reflected in the mutual information equation. 
+
+To illustrate, imagine you roll a six-sided die where $X$ represents the value and $Y$ represents whether the roll was even. These two random variables will have mutual information because Y tells us information about $X$. Calculating the mutual information, $H(X) = log_2(6)$ because each value is equally likely and $H(X|Y) = log_2(3)$ because for each case of Y, the probabilities of possible rolls go up to one-third instead of one-sixth. Thus, $I(X:Y) = log_2(6)-log_2(3) = 1$ bit. Moreover, if we were to have $X$ and $Y$ represent a roll of a dice, respectively, then the mutual information is zero because the two events are independent, so we are unable to gain information about the other dice roll from knowing about either dice roll.  
 
 ### Channel Capacity
 Assume we have our channel input $X$ and channel output $Y$, which has experienced noise, then our channel can be characterized by the channel capacity
@@ -249,3 +242,16 @@ Communication systems are vital to our everyday lives, as we rely on communicati
 [4] C. Liu, “What is FEC, and How Do I Use It?,” www.signalintegrityjournal.com, Jun. 01, 2019. https://www.signalintegrityjournal.com/articles/1284-what-is-fec-and-how-do-i-use-it
 
 [5] T. J. Richardson, M. A. Shokrollahi, and R. L. Urbanke, “Design of capacity-approaching irregular low-density parity-check codes,” IEEE Transactions on Information Theory, vol. 47, no. 2, pp. 619–637, 2001, doi: https://doi.org/10.1109/18.910578.
+
+##Appendix
+```MATLAB
+%Code for Entropy
+%Plot the entropy of a coin flip with probability heads p and tails 1-p
+figure 
+p = linspace(0,1,1001);
+H = -p.*log2(p) - (1-p).*log2(1-p);
+plot(p, H);
+title("Entropy, H vs probability of heads, p");
+xlabel('probability of heads, p')
+ylabel('Entropy, H')
+```
