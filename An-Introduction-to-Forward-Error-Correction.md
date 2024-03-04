@@ -61,7 +61,7 @@ Assume we have our channel input $X$ and channel output $Y$, which has experienc
 C = \max_{p_X(x)} I(X;Y)
 ```
 
-By taking the maximum amount of information that is shared, the channel capacity defines the maximum rate (bits/channel use) at which we can send reliable information over the channel because the maximum rate is equivalent to the maximum amount of shareable information. This is important because the channel capacity sets a ceiling on the rate at which certain channels can operate at and provides us with a lower bound on our performance that we strive to reach. 
+By taking the maximum amount of information that is shared, the channel capacity defines the maximum rate (bits/channel use) at which we can send reliable information over the channel because the maximum rate is equivalent to the maximum amount of shareable information. This is important because the channel capacity sets a ceiling on the rate at which channels can operate providing us with a lower bound on our performance that we strive to reach. 
 
 ## Basic Models of Noise: Channels
 Now, let's take a look at two widely used channels that are used to simulate the performance of a system, the binary symmetric channel (BSC) and the additive white Gaussian noise (AWGN) channel. Knowing their structure and capacity provides context to the performance of codes we will discuss in the next section and materializes our abstract discussion of channels.
@@ -90,17 +90,8 @@ I(X;Y) &=& H(Y)-H(Y|X)       \nonumber \\
 &\leq& 1+(1-p)log_2(1-p)+plog_2(p)   \nonumber
 \end{eqnarray}$$
 
-This capacity equation can be graphed with MATLAB using this code. 
+This capacity equation can be graphed with MATLAB. 
 
-```MATLAB
-figure
-p = linspace(0,1,1001);
-C = 1+(1-p).*\log_2 (1-p)+p*\log_2 (p);
-plot(p, C);
-title("Capacity of BSC vs Probability of error, p");
-xlabel('Probability of error, p')
-ylabel('Capacity, C')
-```
 <img src ="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BSCCapacity.png" width = "500">
 
 Figure 6: Channel capacity of a BSC channel
@@ -120,33 +111,26 @@ The capacity equation derivation for the AWGN channel poses a couple of restrict
 C = \frac{1}{2} \log_2 (1+\text{SNR})
 ```
 
-The capacity of an AWGN channel is beautifully simple, despite how complex the Gaussian function is, and is very useful because we only consider SNR, which is usually a defined measure. This capacity equation can be graphed with MATLAB using this code. 
-```MATLAB
-figure 
-SNR = linspace(1, 10.^(2.5), 1000);
-C = .5*(log2(1+SNR));
-plot(10*log10(SNR), C)
-title("Capacity of AWGN channel vs SNR");
-xlabel('SNR (dB)')
-ylabel('Capacity, C')
-```
+The capacity of an AWGN channel is beautifully simple, despite how complex the Gaussian function is, and is very useful because we only consider SNR, which is usually a defined measure. This capacity equation can be graphed with MATLAB. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/AWGNCapacity.png" width="500">
 
 Figure 8: Channel capacity of an AWGN channel
 
+As we increase the signal power, we can more clearly understand our message, which supports why we gain capacity. However, we have demonstrated that the max capacity in a binary system is 1 because we are limited to sending only one bit per message. Therefore, to reach the higher levels of capacity depicted in Figure 8, we must use different modulation schemes to increase the number of bits per message. For example, to reach a capacity of 2, we must use a modulation scheme that has four constellations; in other words, we send two bits per message.
+
 ## Forward Error Correction (FEC)
 
-Under these noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error [3]. However, this clearly can not be done by simply sending the bits due to the noise, motivating the need for forward error correction or channel coding. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message and lower the chance of losing our message to noise. 
+Under noise channels, the channel capacity informs us that there is a theoretical rate limit at which we can send data without error [3]. To reach channel capacity, we require forward error correction or channel coding because the noise prevents us from simply sending the bits. Forward error correction is a method to protect our information from noise by adding bits that increase the redundancy of our message and lower the chance of losing our message to noise. 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/BlockDiagram.png" width="500">
 
 Figure 9: Overall communication system with the addition of forward error correction [4]
 
-Communication systems inevitably face noise, therefore, we need forward error correction codes, and that addition to our system is reflected in Figure 9. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementations FEC codes because we encode and decode our messages, which creates codes that our computers communicate with. 
+We need forward error correction codes because communication systems inevitably face noise and that addition is reflected in Figure 9. The encoding step is where we add redundancy to our message and the decoding step utilizes the redundancy to recover the original message that has been altered due to noise. Ultimately, this is why we call these implementations FEC codes because we encode and decode our messages, which creates codes that our computers communicate with. 
 
 ### Repetition Codes [1]
-We begin with a simple example of a forward error correction code, a three-bit repetition code. The three-bit repetition code sends 000 when the input is a 0 and 111 when the input is a 1. After the message travels through the channel, it will experience noise in the form of bit flips, and we must decode our message. Our decoding is decided based on this table and what our output is
+We begin with a simple example of a forward error correction code, a three-bit repetition code. The three-bit repetition code sends 000 when the input is a 0 and 111 when the input is a 1. After the message travels through the channel, it will experience noise in the form of bit flips, and we must decode our message. Our decoding is decided based on Table 1.
 | Output   | Decoded Output |
 | -------- | ------- |
 | 000  | 0    |
@@ -157,13 +141,77 @@ We begin with a simple example of a forward error correction code, a three-bit r
 |  110  | 1   |
 | 011  | 1    |
 | 111 | 1     |
+
 Table 1: Three-bit repetition code
 
-Our system is now more robust to errors because instead of one-bit flip causing an error, we require two-bit flips. Presume we have $p$=.3 in a BSC. We examine the code over a BSC channel instead of an AWGN channel because we are looking at binary input-output, however, most codes are tested over an AWGN channel because it mimics nature and our input is all real usually.  If we were to just send one bit, our probability of error is .3, but when we send three bits, we need to have two-bit flips or one bit flip, so our probability of error is $3*.3^2*.7 + .3^3=.216$. We have reduced our error by around 10% because we applied forward error correction and added redundant information by repeating the bit. This demonstrates the power of forward error correction in reducing our percentage error, however, this code is not optimal because even if we are reducing the error, we are not reaching channel capacity. The rate for a three-bit repetition code is $\frac{1}{3}$ Thus, we see a clear tradeoff in code design between rate and probability of error.
+Our system is now more robust to errors because we require two bit flips to cause an error instead of one bit flip. Now, we are prepared to analyze the repetition code's performance. Presume we have $p$=.3 in a BSC. We examine the code over a BSC channel instead of an AWGN channel because we are looking at binary input-output, however, most codes are tested over an AWGN channel because it mimics nature and our input is often all real.  If we were to send one bit, our probability of error is .3, but when we send three bits, we need to have one or two bit flips, so our probability of error is $3*.3^2*.7 + .3^3=.216$. We have reduced our error by around 10% because we applied forward error correction and added redundant information by repeating the bit. This demonstrates the power of forward error correction in reducing our percentage error, however, this code is not optimal because even if we are reducing the error, we are not reaching channel capacity. The rate for a three-bit repetition code has gone down from 1 to $\frac{1}{3}$, which demonstrates the tradeoff in code design between rate and probability of error.
 
 We can reduce this error by increasing the number of repetitions, N. The code below plots the theoretical and experimental error rates of various N-bit repetition codes. 
 
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/RepetitionCodeErrorRate.png">
+
+Figure 10: Performance of repetition codes based on N and p =.3
+
+As we go higher in N, we need higher test cases, which requires too much computational complexity. Therefore, in Figure 10, there are fewer green dots, which are the experimental points, compared to points for the blue curve, which is theoretical. The dots match up well with the blue curve confirming our theoretical results. The oscillating behavior can be explained by the fact that for even number N, we have to consider ties, which increases the number of codewords that can be an error, so we see spikes for even N compared to odd N. Ultimately, for repetition codes as we increase N our error is shown to approach zero in Figure 10, which is desirable, however, we are moving away from capacity, so this code is not sufficient for practical applications, but a good way to understand how forward error correction improves error by adding redundancy.
+### The vast ecosystem of codes
+Repetition codes are the most basic example and very clearly poor performing. This example is just the tip of the iceberg of a vast ecosystem of codes that have been discovered and are waiting to be discovered. A list of codes to explore along with their application space include 
+
+- Reed Solomon Codes (used in CDs, DVDs)
+- Polar Codes (used in the 5G standard)
+- LDPC Codes (satellites and WiFi)
+- Turbo Codes (3G/4G standard and deep space)
+- Convolutional Codes and Viterbi Decoding (satellites and mobile devices)
+
+Although I will not present the technical aspect of more codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with a very low error rate close to zero. In Figure 11, we see codes compared to the maximum capacity of an AWGN channel indicated by the dark line labeled Shannon limit. LDPC codes have proven to be very close to capacity approaching in the simulations of this paper with around a .1dB gap, which is very small. It is important to note that codes are not one size fits all and there are always tradeoffs in complexity, rate, and bit error for all codes that create the need for designers. 
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/7-Figure3-1.png" width="500">
+
+Figure 11: LDPC performance under an AWGN channel [5]
+
+## Conclusion
+Communication systems are vital to our everyday lives, as we rely on communicating with each other wirelessly for any operation or just to connect with loved ones. This article presented the basic architecture of communication systems and the problems that noise creates for our system. We presented the need for forward error correction to achieve capacity through a technical discussion of information theory and analysis of channels. Forward error corrections make modern-day communication possible and we always require more channel coding theorists to push the boundary. Thus, equipped with the structural framework of forward error correction this article has laid, I encourage you to explore more codes and delve further into the world of channel coding and make the world more connected as we increase the rate at which information can travel.
+
+## References
+[1] D. MacKay, “Repetition codes,” www.inference.org.uk, May 10, 1997. https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html (accessed Feb. 10, 2024).
+
+[2] T. M. Cover and J. A. Thomas, Elements of information theory. Hoboken, N.J.: Wiley-Interscience, 2006.
+
+[3] C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, vol. 27, no. 3, pp. 379–423, 1948.
+
+[4] C. Liu, “What is FEC, and How Do I Use It?,” www.signalintegrityjournal.com, Jun. 01, 2019. https://www.signalintegrityjournal.com/articles/1284-what-is-fec-and-how-do-i-use-it
+
+[5] T. J. Richardson, M. A. Shokrollahi, and R. L. Urbanke, “Design of capacity-approaching irregular low-density parity-check codes,” IEEE Transactions on Information Theory, vol. 47, no. 2, pp. 619–637, 2001, doi: https://doi.org/10.1109/18.910578.
+
+##Appendix
 ```MATLAB
+%Code for plotting entropy of a coin flip
+figure 
+p = linspace(0,1,1001);
+H = -p.*log2(p) - (1-p).*log2(1-p);
+plot(p, H);
+title("Entropy, H vs probability of heads, p");
+xlabel('probability of heads, p')
+ylabel('Entropy, H')
+
+%Code for plotting BSC capacity
+figure
+p = linspace(0,1,1001);
+C = 1+(1-p).*\log_2 (1-p)+p*\log_2 (p);
+plot(p, C);
+title("Capacity of BSC vs Probability of error, p");
+xlabel('Probability of error, p')
+ylabel('Capacity, C')
+
+%Code for plotting AWGN channel capacity
+figure 
+SNR = linspace(1, 10.^(2.5), 1000);
+C = .5*(log2(1+SNR));
+plot(10*log10(SNR), C)
+title("Capacity of AWGN channel vs SNR");
+xlabel('SNR (dB)')
+ylabel('Capacity, C')
+
+%Simulation of repetition code performance
 N = [1,3,5,6,7,8,9,10,20,30,40,50,60]; %Number of Repetitions
 p = .1; %Probability 
 numTrials = 100000; %Number of Trials
@@ -209,49 +257,4 @@ function P_error = calculateErrorRate(p, N)
     end
 end
 ```
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/RepetitionCodeErrorRate.png">
 
-Figure 10: Performance of repetition codes based on N and p =.3
-
-As we go higher in N, we need higher test cases, which requires too much computational complexity. Therefore, in Figure 10, there are fewer green dots, which are the experimental points, compared to points for the blue curve, which is theoretical. The dots match up well with the blue curve demonstrating the accuracy of our theoretical curves. The oscillating behavior can be explained by the fact that for even number N, we have to consider ties, which increases the number of codewords that can be an error, so we see spikes for even N compared to odd N. Ultimately, for repetition codes as we increase N our error is shown to approach zero in Figure 10, which is desirable, however, we are moving away from capacity, so this code is not sufficient for practical applications, but a good way to understand how forward error correction improves error by adding redundancy.
-### The vast ecosystem of codes
-Repetition codes are the most basic example and very clearly poor performing. This example is just the tip of the iceberg of a vast ecosystem of codes that have been discovered and are waiting to be discovered. A list of codes to explore along with their application space include 
-
-- Reed Solomon Codes (used in CDs, DVDs)
-- Polar Codes (used in the 5G standard)
-- LDPC Codes (satellites and WiFi)
-- Turbo Codes (3G/4G standard and deep space)
-- Convolutional Codes and Viterbi Decoding (satellites and mobile devices)
-
-Although I will not present the technical aspect of more codes due to their complexity, I will present the modern progress of coding. There have been codes found that approach the Shannon coding limit, which is defined by the capacity of the channel. In other words, there have been codes found that can reach channel capacity with a very low error rate close to zero. In Figure 11, we see codes compared to the maximum capacity of an AWGN channel indicated by the dark line labeled Shannon limit. LDPC codes have proven to be very close to capacity approaching in the simulations of this paper with around a .1dB gap, which is very small. It is important to note that codes are not one size fits all and there are always tradeoffs in complexity, rate, and bit error for all codes that create the need for designers. 
-
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Eugene-Min/7-Figure3-1.png" width="500">
-
-Figure 11: LDPC performance under an AWGN channel [5]
-
-## Conclusion
-Communication systems are vital to our everyday lives, as we rely on communicating with each other wirelessly for any operation or just to connect with loved ones. This article presented the basic architecture of communication systems and the problems that noise creates for our system. Through a technical discussion of information theory and analysis of channels, we present the need for forward error correction to achieve capacity. Forward error corrections make modern-day communication possible and we always require more channel coding theorists to push the boundary. Thus, equipped with the structural framework of forward error correction this article has laid, I encourage you to explore more codes and delve further into the world of channel coding and make the world more connected as we increase the rate at which information can travel.
-
-## References
-[1] D. MacKay, “Repetition codes,” www.inference.org.uk, May 10, 1997. https://www.inference.org.uk/mackay/itprnn/1997/l1/node6.html (accessed Feb. 10, 2024).
-
-[2] T. M. Cover and J. A. Thomas, Elements of information theory. Hoboken, N.J.: Wiley-Interscience, 2006.
-
-[3] C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, vol. 27, no. 3, pp. 379–423, 1948.
-
-[4] C. Liu, “What is FEC, and How Do I Use It?,” www.signalintegrityjournal.com, Jun. 01, 2019. https://www.signalintegrityjournal.com/articles/1284-what-is-fec-and-how-do-i-use-it
-
-[5] T. J. Richardson, M. A. Shokrollahi, and R. L. Urbanke, “Design of capacity-approaching irregular low-density parity-check codes,” IEEE Transactions on Information Theory, vol. 47, no. 2, pp. 619–637, 2001, doi: https://doi.org/10.1109/18.910578.
-
-##Appendix
-```MATLAB
-%Code for Entropy
-%Plot the entropy of a coin flip with probability heads p and tails 1-p
-figure 
-p = linspace(0,1,1001);
-H = -p.*log2(p) - (1-p).*log2(1-p);
-plot(p, H);
-title("Entropy, H vs probability of heads, p");
-xlabel('probability of heads, p')
-ylabel('Entropy, H')
-```
