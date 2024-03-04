@@ -2,7 +2,7 @@
 
 Automation, as a hallmark to the modern industries, promotes the evolution of designing and the pursuit of accuracy and efficiency. To achieve an automated process, all the industries should carry on in a precise, predictable and repeatable manner. The revolution of automation leads to the embryonic concept of a controller as it monitors a process and compares the output with the set value and this process repeats. And through a set of controllability theories which nowadays has been becoming the backbone of all sorts of technological inventions, control systems have become the core of many technologies. But before humans get divulged to the knowledge base of a control system, the opening question comes to, what is a system and how does it get controlled by humans? In the big picture, a control system is a network of electrical and electro-mechanical devices that’s used to regulate the behavior of a dynamic system with control loops. The following figure shows the simple block diagram of a control system.
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure 1.png" width="600">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure_1.png" width="600">
 
 # Open Loop and Closed Loop Control Systems
 Control Systems can be classified as open loop control systems and closed loop control systems based on the feedback path.
@@ -10,7 +10,7 @@ Control Systems can be classified as open loop control systems and closed loop c
 
 In open loop control systems, output is not fed-back to the input, where the control action is independent of the desired output. An input is applied to a controller and it produces an actuating signal or controlling signal. This signal is given as an input to a plant or process which is to be controlled. Hence, the plant produces an output, which is controlled.
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure 11.png" width="600">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure_11.png" width="600">
 
 Likewise, In closed loop control systems, output is fed back to the input, where the control action is dependent on the desired output. The error detector produces an error signal, which is the difference between the input and the feedback signal. This feedback signal is obtained from the block (feedback elements) by considering the output of the overall system as an input to this block. Instead of the direct input, the error signal is applied as an input to a controller. So, the controller produces an actuating signal which controls the plant. In this combination, the output of the control system is adjusted automatically till we get the desired response.
 
