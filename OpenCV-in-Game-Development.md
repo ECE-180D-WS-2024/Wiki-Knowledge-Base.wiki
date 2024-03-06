@@ -38,8 +38,8 @@ while True:
 
 # When everything is done, release the capture
 cap.release()
-cv2.destroyAllWindows()```
-
+cv2.destroyAllWindows()
+```
 
 This simple script initializes a camera object and continuously captures and displays frames from the camera, offering a basic introduction to handling video input in OpenCV.
 
