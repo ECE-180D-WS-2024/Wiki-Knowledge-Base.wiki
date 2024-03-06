@@ -19,8 +19,8 @@ Beyond entertainment, OpenCV's capabilities can also be leveraged to create educ
 Embarking on incorporating OpenCV into your game development projects begins with understanding the basics of how the library processes visual data. A good starting point is to work with video input capture and basic shape detection, which lays the foundation for understanding OpenCV's capabilities.
 
 For example, capturing video input from a camera in Python using OpenCV can be achieved with just a few lines of code:
-
-```import cv2
+```
+import cv2
 
 # Initialize the camera capture object with the device index. The default camera is typically device 0.
 cap = cv2.VideoCapture(0)
