@@ -55,11 +55,14 @@ By building on these fundamentals, you can start to harness the full potential o
 In closing, OpenCV stands as a cornerstone in the fusion of computer vision and game development, offering a suite of capabilities that open new horizons for interactive and immersive gameplay. From translating physical motions into digital responses with motion detection to enriching game environments with responsive object detection, OpenCV lays the groundwork for a new era of gaming that is more engaging, intuitive, and accessible. The potential applications of OpenCV in crafting educational content further illustrate its versatility and the broad impact it can have on both entertainment and learning experiences. As OpenCV evolves, it continues to unlock new possibilities for game developers, fueled by a vibrant community dedicated to innovation and collaboration in computer vision technology. This ecosystem not only facilitates the continuous enhancement of OpenCV but also empowers developers to explore and realize the untapped potential of computer vision in games, paving the way for future advancements that will redefine gaming experiences.
 
 ## Sources
-Pysource. "How I Built a Computer Vision Game with OpenCV, Mediapipe, and Python." 
-(https://pysource.com/2021/08/24/how-i-built-a-computer-vision-game-with-opencv-mediapipe-and-python/)
+Pysource. "How I Built a Computer Vision Game with OpenCV, Mediapipe, and Python." [Link](https://pysource.com/2021/08/24/how-i-built-a-computer-vision-game-with-opencv-mediapipe-and-python/)
 
-Tautvidas Sipavičius. "Automating Basic Tasks in Games with OpenCV and Python." 
-(https://www.tautvidas.com/blog/2018/02/automating-basic-tasks-in-games-with-opencv-and-python/)
+Tautvidas Sipavičius. "Automating Basic Tasks in Games with OpenCV and Python." [Link](https://www.tautvidas.com/blog/2018/02/automating-basic-tasks-in-games-with-opencv-and-python/)
 
-Learn Code By Gaming. "Real-Time Object Detection." 
-(https://www.learncodebygaming.com/blog/real-time-object-detection)
+Learn Code By Gaming. "Real-Time Object Detection." [Link](https://www.learncodebygaming.com/blog/real-time-object-detection)
+
+OpenCV. "OpenCV Documentation." [Link](https://docs.opencv.org/4.x/index.html)
+
+Andrew Zhang's GitHub Repository. "GTUber: Distance and Color Detection with OpenCV." [Link](https://github.com/aandrewzc/GTUber/blob/master/dist_vid_color.py)
+
+Jiwan's GitHub Repository. "Cyclepedia: Gesture Recognition with OpenCV." [Link](https://github.com/jiwan21/cyclepedia/blob/master/OpenCV/gestureRecognition.py)
