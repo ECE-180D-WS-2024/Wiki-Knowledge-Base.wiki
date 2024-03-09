@@ -1,8 +1,8 @@
 # Intro
-In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a versatile powerhouse. One of its most popular applications is as a server, where it can host websites, control other IOT devices, and much more! If you have an application that needs to run 24/7 or interface with other IOT devices, a Raspberry Pi server can be invaluable. Running applications on the Raspberry Pi server takes away the headache of keeping your computer running all the time or having your web application down for periods of time when you don’t have a device available to run it. Let’s take a look at how to set up our Raspberry Pi server and some example uses!
+In the vast landscape of microcontrollers and IOT devices, the Raspberry Pi is a versatile powerhouse. One of its most popular applications is as a server, where it can host websites, control other IOT devices, and much more! If you have an application that needs to run 24/7 or interface with other IOT devices, a Raspberry Pi server can be invaluable. Running applications on the Raspberry Pi server takes away the headache of keeping your computer running all the time or having your web application down when you don’t have a device available. The Raspberry Pi can also be found on popular sites like Amazon for as little as $25 (depending on the model you purchase), making it a cheap and easily accessible IOT solution. Let’s take a look at how to set up our Raspberry Pi server and some example uses!
 
 # Setup
-For context, the Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can use any Raspberry Pi model, but the computing power and memory size for different models will vary. This tutorial uses the Raspberry Pi 3. The SSH server we set up will allow other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
+The Raspberry Pi is a compact computer that runs a Linux-based operating system called Raspian OS. We can use any Raspberry Pi model, but the computing power and memory size for different models will vary. This tutorial uses the Raspberry Pi 3. The SSH server we set up will allow other devices on the same WiFi network as the Raspberry Pi to interface with the RasPi and send files/run scripts on the RasPi.
 
 <p align="center">
   <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/raspi.jpg" width="500">
@@ -50,7 +50,7 @@ For context, the Raspberry Pi is a compact computer that runs a Linux-based oper
 2. Congratulations! You are now connected to the RasPi’s terminal and can interact with it remotely from your personal device as long as you are connected to the same WiFi network and the RasPi is powered on.
 
 ### Transfer Files from Another Device to RasPi
-Ok, now we can run scripts remotely on the RasPi terminal from our personal device! But how do we get our scripts/applications onto the RasPi remotely? We can use a variety of file transfer applications such as WinSCP, Cyberduck, or FileZilla. For this part of the tutorial, we will use WinSCP on our personal device but a similar procedure applies for the other applications.
+Ok, now we can run scripts remotely on the RasPi terminal from our personal device! But how do we get our scripts/applications onto the RasPi remotely? We can use a variety of file transfer applications such as WinSCP, Cyberduck, or FileZilla. For this part of the tutorial, we will use WinSCP but a similar procedure applies for the other file transfer applications.
 1. On WinSCP, configure a new session with the following parameters
    - File protocol: SFTP
    - Host name: <RASPI_ADDRESS_HERE>
@@ -70,7 +70,7 @@ Ok, now we can run scripts remotely on the RasPi terminal from our personal devi
   <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/corwin/winscp_windows.png" width="800">
 </p>
 
-3. Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi in a terminal window to run the desired files
+3. Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi using a terminal window. We can now run the transferred files in the Raspi terminal.
 
 # Use Cases
 ### Home automation[[3](https://www.electromaker.io/blog/article/9-best-raspberry-pi-smart-home-software-options/)]:
