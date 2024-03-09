@@ -74,7 +74,7 @@ Ok, now we can run scripts remotely on the RasPi terminal from our personal devi
 
 # Use Cases
 ### Home automation[[3](https://www.electromaker.io/blog/article/9-best-raspberry-pi-smart-home-software-options/)]:
-If you have many IOT devices on the same WiFi network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that uses terminal commands to SSH into each IOT device (using their IP addresses) and send commands or gather data from the device. Running this script on the RasPi means that we don’t have to worry about keeping the script running on our personal computer all the time.
+If you have many IOT devices on the same WiFi network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that uses terminal commands to communicate with each IOT device (using their IP addresses) and send commands or gather data from the device. Running this script on the RasPi means that we don’t have to worry about keeping the script running on our personal computer all the time.
 ### File server[[4](https://raspberrytips.com/raspberry-pi-file-server/)]:
 Even simpler than running scripts/programs, the RasPi can be used as a generic file server. Assuming a sufficiently large microSD card or external storage device connected to the RasPi, the RasPi can be used to store and share files between devices on the local network. Other devices can connect to the RasPi on file transfer applications like WinSCP then pull the desired files to their local directory.
 ### Personal Website[[5](https://www.instructables.com/Host-your-website-on-Raspberry-pi/)]:
