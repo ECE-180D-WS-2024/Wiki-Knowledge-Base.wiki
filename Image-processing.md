@@ -10,7 +10,7 @@ These pixels aren't just placeholders; they carry vital information about the in
 Pixel values, which range from 0 to 255, indicate the intensity or brightness of that spot in the image. For example, a simple 20 x 20 image is made up of a matrix with 400 of these pixel values. 
 Images come in various types, with RGB images being one of the most common. These images use three layers (red, green, and blue) to create a full-color picture. Grayscale images, on the other hand, simplify things by using shades of gray, ranging from black to white, to depict the visual content, relying on a single layer for information.
 
-$ curl -I https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure0.png
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure0.png)
 
 
 **What is image processing and why is it important?**
@@ -173,3 +173,21 @@ Moreover, we introduced several key image processing techniques crucial for anal
 ‌[4] Mwiti, Derrick. “Essential Pil (Pillow) Image Tutorial (for Machine Learning People).” Neptune.ai, 21 July 2022, neptune.ai/blog/pil-image-tutorial-for-machine-learning. Accessed 13 Mar. 2024.
 
 
+**Appendix**
+
+**Installation Guide**
+
+Before diving into the world of OpenCV through Python, ensure that Python (version 3) is set up on your computer. This is a crucial step to get everything running smoothly. For different operating systems, the installation commands vary slightly.
+
+**Windows Users:**
+
+Type pip install opencv-python in your command prompt to install OpenCV.
+
+**MacOS Users:**
+
+Use the command brew install opencv3 --with-contrib --with-python3 in your terminal. This installs OpenCV along with additional contributions and Python 3 support.
+
+**Linux Users:**
+
+Enter sudo apt-get install libopencv-dev python-opencv in your terminal to get OpenCV ready for use.
+After installation, you might want to verify everything is set up correctly. To do this, open up a Python shell or your command prompt/terminal and run the command import cv2. If no errors appear, congratulations! You've successfully installed OpenCV on your workstation.
