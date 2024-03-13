@@ -5,6 +5,7 @@ This tutorial will guide you through image analysis with Python, ensuring your i
 With libraries such as OpenCV and Pillow, you'll enhance images easily. It's time to roll up your sleeves and immerse yourself in a comprehensive guide to mastering image processing techniques. Welcome to a world where images are not just viewed but truly comprehended.
 
 **What is an image?**
+
 An image is a way to capture and display visuals using pixels, tiny dots that together form a complete picture. You can think of an image as a map, where each pixel's location is determined by coordinates (x,y) in a two-dimensional space. When these pixels have specific, finite values, we're talking about a digital image, neatly organized into a grid of rows and columns.
 These pixels aren't just placeholders; they carry vital information about the intensity and color of the image. Beyond just flat, images can also be expanded into three dimensions, adding a z-coordinate to offer depth, making the pixels part of a larger matrix.
 Pixel values, which range from 0 to 255, indicate the intensity or brightness of that spot in the image. For example, a simple 20 x 20 image is made up of a matrix with 400 of these pixel values. 
@@ -14,13 +15,16 @@ Images come in various types, with RGB images being one of the most common. Thes
 
 
 **What is image processing and why is it important?**
+
 Image processing plays a crucial role in transforming raw image data into a format that's both usable and meaningful. This transformation is key to the field of computer vision, enabling the removal of unwanted distortions and the enhancement of specific features critical for various applications.
 It's important to distinguish between image processing and computer vision, though they are closely related. Both fields use images as input, but the distinction lies in the output: image processing outputs another image, refined or adjusted based on specific criteria, while computer vision seeks to extract features or information from the image for further analysis or decision-making. This distinction underscores the symbiotic relationship between the two, showcasing how image processing serves as a foundational step in the broader scope of computer vision tasks.
 Image processing encompasses a variety of techniques that are essential for preparing images for analysis, especially for machine learning and computer vision. Here are some key methods:
 
 **Resizing:** 
 To ensure consistency across your dataset, images must often be adjusted to a standard size. This is crucial for machine learning models to process the data efficiently. OpenCV offers a resize() function for this purpose.
-**Grayscaling:** Simplifying images by converting them from color to grayscale can make them easier to process and reduce the computational load. OpenCV's cvtColor() method is perfect for transforming RGB images into grayscale.
+
+**Grayscaling:** 
+Simplifying images by converting them from color to grayscale can make them easier to process and reduce the computational load. OpenCV's cvtColor() method is perfect for transforming RGB images into grayscale.
 
 **Noise Reduction:** 
 Images often come with a certain amount of noise or distortion. Applying smoothing, blurring, and filtering techniques helps clean up these images, making them clearer and more suitable for analysis. These techniques are readily available in OpenCV.
