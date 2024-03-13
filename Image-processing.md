@@ -10,6 +10,9 @@ These pixels aren't just placeholders; they carry vital information about the in
 Pixel values, which range from 0 to 255, indicate the intensity or brightness of that spot in the image. For example, a simple 20 x 20 image is made up of a matrix with 400 of these pixel values. 
 Images come in various types, with RGB images being one of the most common. These images use three layers (red, green, and blue) to create a full-color picture. Grayscale images, on the other hand, simplify things by using shades of gray, ranging from black to white, to depict the visual content, relying on a single layer for information.
 
+$ curl -I https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure0.png
+
+
 **What is image processing and why is it important?**
 Image processing plays a crucial role in transforming raw image data into a format that's both usable and meaningful. This transformation is key to the field of computer vision, enabling the removal of unwanted distortions and the enhancement of specific features critical for various applications.
 It's important to distinguish between image processing and computer vision, though they are closely related. Both fields use images as input, but the distinction lies in the output: image processing outputs another image, refined or adjusted based on specific criteria, while computer vision seeks to extract features or information from the image for further analysis or decision-making. This distinction underscores the symbiotic relationship between the two, showcasing how image processing serves as a foundational step in the broader scope of computer vision tasks.
