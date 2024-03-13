@@ -92,7 +92,7 @@ image = Image.open('original.jpg)
 resized = image.resize(224, 224)
 width, height, = image.size
 size = min(width, height)
-left = (width, height)
+left = (width, height)/2
 top = (height - size)/2
 right = (width + size)/2
 bottom = (height + size)/2
@@ -111,6 +111,7 @@ To illustrate, We'll start with a grayscale image of a rose and intentionally ad
 Figure1
 
 **Reducing Noise and Enhancing Image Clarity with Filters**
+
 After successfully loading images into Python, the next step is to refine them for analysis. Image filters play a crucial role in this phase, helping to diminish noise, accentuate details, and generally uplift the visual quality of images. Let's delve into some notable filters and their effects.
 
 **Gaussian Blur**
@@ -119,15 +120,20 @@ The Gaussian blur filter is renowned for its ability to soften images. It works 
 Figure2
 
 **Median Blur**
+
 Among the various filters at our disposal, the Median Blur stands out for its effectiveness in cleaning up images. This filter excels at removing the pesky "salt and pepper" noise, which is characterized by random occurrences of black and white pixels.
 The Median Blur operates by taking each pixel and setting its value to the median of the values in its surrounding neighborhood. This method is particularly adept at smoothing out the noise of isolated pixels without blurring the edges of the image, thus maintaining the clarity and integrity of its borders. 
+
 Figure3
+
 When comparing the Median Blur Filter in Figure 3 to the original grayscale version, the filtered image remarkably mirrors the initial one in both appearance and quality. The intensity and brightness levels are preserved, and even the luminous areas on the rose are distinctly emphasized. This demonstrates the Median Blur Filter's exceptional capability in mitigating the effects of salt and pepper noise, effectively restoring the image's original clarity and detail.
 
 **Laplacian Filter**
+
 The Laplacian filter is a powerful tool for edge detection within images. It identifies regions where there's a significant shift in intensity, effectively bringing the edges to the forefront. The result is an image where edges are prominently outlined, making it particularly useful for edge detection applications. This capability is invaluable for feature identification and extraction, enhancing the process of analyzing and interpreting images by emphasizing structural details.
 
 Figure4
+
 We can conclude that the Laplacian Filter is not a good option for salt and paper noise reduction because it enhances edges, making this random, sharp noise more pronounced instead of removing it.
 
 **Detecting and Removing Backgrounds With Segmentation**
@@ -149,18 +155,18 @@ Figure6
 Here are three key steps to discuss. Firstly, it reduces noise in the image, which is a common preliminary step in image processing. Secondly, it identifies edges by finding points where the first derivative of the image intensity sharply increases, indicating a potential edge. Finally, it applies thresholding to determine the actual edges. This technique uses two thresholds - a high and a low one. Points above the high threshold are immediately marked as edges. Points between the two thresholds are only considered edges if they are adjacent to points already identified as edges. This method helps to retain true edges while reducing false positives and negatives, making edge detection more reliable.
 
 **Conclusion**
+
 In this guide, we've explored how to set up OpenCV, the leading library for image processing with Python, across various operating systems including Windows, MacOS, and Linux. We delved into the basics of images and image processing, highlighting its significance in computer vision We examined common types of image noise and outlined methods to eliminate such noise using a range of filters, preparing images for further use in applications.
 Moreover, we introduced several key image processing techniques crucial for analyzing images, particularly for applications in machine learning. This guide merely scratches the surface of digital image processing, a field brimming with additional concepts and techniques awaiting exploration. 
 
 **References**
 
 [1]  Patel, Maahi. “The Complete Guide to Image Preprocessing Techniques in Python.” Medium, 23 Oct. 2023, medium.com/@maahip1304/the-complete-guide-to-image-preprocessing-techniques-in-python-dca30804550c.
+
 [2] “Introduction to Image Processing in Python with OpenCV.” Stack Abuse, 24 Feb. 2020, stackabuse.com/introduction-to-image-processing-in-python-with-opencv/. Accessed 13 Mar. 2024.
+
 ‌[3] “Image Processing in Python: Algorithms, Tools, and Methods You Should Know.” Neptune.ai, 9 Nov. 2020, neptune.ai/blog/image-processing-python. Accessed 18 Jan. 2022.
+
 ‌[4] Mwiti, Derrick. “Essential Pil (Pillow) Image Tutorial (for Machine Learning People).” Neptune.ai, 21 July 2022, neptune.ai/blog/pil-image-tutorial-for-machine-learning. Accessed 13 Mar. 2024.
 
-```
-this code
-```
 
-This command loads the image into a NumPy array, with the colors represented in the BGR (Blue, Green, Red) color space, which is the default for OpenCV.
