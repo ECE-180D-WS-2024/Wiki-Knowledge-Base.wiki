@@ -23,32 +23,81 @@ To begin working with image processing in Python, the first step is loading your
 **Loading Images with OpenCV**
 OpenCV is a library that supports a range of image formats, including PNG, JPG, TIFF, and BMP. To load an image using OpenCV, you'll start by importing the library and then using the cv2.imread() function. Here's how:
 
+```ruby
+import cv2
+image = cv2.imread('path/to/image.jpg')
+```
+
 This command loads the image into a NumPy array, with the colors represented in the BGR (Blue, Green, Red) color space, which is the default for OpenCV.
 
 **Loading Images with Pillow**
 Pillow, an accessible fork of the Python Image Library (PIL), expands the range of supported image formats even further, including PSD, ICO, and WEBP, among others. Loading an image with Pillow is straightforward:
 
+```ruby
+from PIL import Image
+image = Image.open('path/to/image.jpg')
+```
+
 This method loads the image in the RGB (Red, Green, Blue) color space, making it ready for further processing.
 
 **Converting Between Color Spaces**
+
 Depending on your project's needs, you might find it necessary to convert images between different color spaces, such as from RGB to Grayscale, BGR to HSV, etc. Both OpenCV and Pillow offer easy-to-use functions for these conversions.
 Converting with OpenCV: To convert an image from BGR to Grayscale:
 
+```ruby
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+```
+
 Converting with Pillow: To change an RGB image to HSV:
+
+```ruby
+image = image.convert('HSV')
+```
 
 In machine learning, consistency is key, especially when it comes to the size of your input images. Algorithms typically work best with images of uniform dimensions, making it necessary to resize and crop images to common square sizes, such as 224x224 or 256x256 pixels. Fortunately, this can be achieved easily using either PIL or OpenCV.
 
 **Resizing Images with OpenCV**
+
 OpenCV offers a straightforward approach to resizing images through its resize() function. Here's a quick example:
+
+```ruby
+import cv2
+image = cv2.imread('original.jpg')
+resized = cv2.resize(image, (224, 224))
+```
 
 This snippet resizes the image to a 224x224 pixel square, ensuring that it meets the standard dimension requirement.
 
 **Cropping Images to a Square with OpenCV**
+
 To crop an image to a square, first, calculate the dimensions of the center square, then use slicing to crop it:
 
+```ruby
+height, width = image.shape[:2]
+size = min(height, width)
+x = (width - size)//2
+y = (height - size)//2
+cropped = image[y: y + size, x: x + size]
+```
+
 This method focuses on the central part of the image, cropping it into a square based on the shortest dimension.
-Resizing and Cropping with PIL
+
+**Resizing and Cropping with PIL**
 PIL (Python Imaging Library), through its friendly fork Pillow, also supports resizing and cropping operations:
+
+```ruby
+from PIL import Image
+image = Image.open('original.jpg)
+resized = image.resize(224, 224)
+width, height, = image.size
+size = min(width, height)
+left = (width, height)
+top = (height - size)/2
+right = (width + size)/2
+bottom = (height + size)/2
+cropped = image.crop(left, top, right, bottom))
+```
 
 This process first resizes the image to the desired dimensions, then calculates the coordinates for a center square crop, and finally crops the image to these dimensions.
 Whether using PIL or OpenCV, these methods allow for the preparation of images in a uniform size and shape, a crucial step for successful machine learning model training.
