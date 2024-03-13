@@ -197,3 +197,64 @@ Use the command brew install opencv3 --with-contrib --with-python3 in your termi
 
 Enter sudo apt-get install libopencv-dev python-opencv in your terminal to get OpenCV ready for use.
 After installation, you might want to verify everything is set up correctly. To do this, open up a Python shell or your command prompt/terminal and run the command import cv2. If no errors appear, congratulations! You've successfully installed OpenCV on your workstation.
+
+**Figure 0 code:**
+
+```ruby
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+def add_salt_and_pepper_noise(image, noise_ratio=0.02):
+    """
+    Add salt and pepper noise to a grayscale image.
+    :param image: Input grayscale image.
+    :param noise_ratio: Probability of the noise.
+    :return: Noisy image.
+    """
+    output = np.copy(image)
+    
+    # Calculate the number of pixels to affect
+    num_salt = np.ceil(noise_ratio * image.size * 0.5).astype(int)
+    num_pepper = np.ceil(noise_ratio * image.size * 0.5).astype(int)
+
+    # Apply salt noise
+    coords = [np.random.randint(0, i - 1, num_salt) for i in image.shape[:2]]
+    output[coords[0], coords[1]] = 255
+
+    # Apply pepper noise
+    coords = [np.random.randint(0, i - 1, num_pepper) for i in image.shape[:2]]
+    output[coords[0], coords[1]] = 0
+
+    return output
+
+# Load the image
+image_path = r"C:\Users\abbas\OneDrive\Desktop\rose.png" # Replace with your image path
+img = cv2.imread(image_path)
+
+# Convert the image to grayscale
+img_gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# Add salt and pepper noise to the grayscale image
+noisy_img = add_salt_and_pepper_noise(img_gray, noise_ratio=0.02)
+
+# Plotting the original grayscale and noisy images side by side
+plt.figure(figsize=(10, 5))
+
+# Plot original grayscale image
+plt.subplot(1, 2, 1)
+plt.imshow(img_gray, cmap='gray')
+plt.title('Original Grayscale Image')
+plt.axis('off')
+
+# Plot noisy image
+plt.subplot(1, 2, 2)
+plt.imshow(noisy_img, cmap='gray')
+plt.title('Grayscale Image with Salt and Pepper Noise')
+plt.axis('off')
+
+plt.show()
+```
+```ruby
+
+```
