@@ -4,6 +4,8 @@ Images have a powerful way of capturing the essence of our world, telling their 
 This tutorial will guide you through image analysis with Python, ensuring your images are not just seen but truly understood. We'll walk you through image preprocessing techniques - from basic resizing and cropping to more advanced methods like noise reduction and edge detection.
 With libraries such as OpenCV and Pillow, you'll enhance images easily. It's time to roll up your sleeves and immerse yourself in a comprehensive guide to mastering image processing techniques. Welcome to a world where images are not just viewed but truly comprehended.
 
+![Figure 1](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure2.png)
+
 **What is an image?**
 
 An image is a way to capture and display visuals using pixels, tiny dots that together form a complete picture. You can think of an image as a map, where each pixel's location is determined by coordinates (x,y) in a two-dimensional space. When these pixels have specific, finite values, we're talking about a digital image, neatly organized into a grid of rows and columns.
