@@ -198,7 +198,7 @@ Use the command brew install opencv3 --with-contrib --with-python3 in your termi
 Enter sudo apt-get install libopencv-dev python-opencv in your terminal to get OpenCV ready for use.
 After installation, you might want to verify everything is set up correctly. To do this, open up a Python shell or your command prompt/terminal and run the command import cv2. If no errors appear, congratulations! You've successfully installed OpenCV on your workstation.
 
-**Figure 0 code:**
+**Figure 1  code:**
 
 ```ruby
 import cv2
@@ -229,7 +229,7 @@ def add_salt_and_pepper_noise(image, noise_ratio=0.02):
     return output
 
 # Load the image
-image_path = r"C:\Users\abbas\OneDrive\Desktop\rose.png" # Replace with your image path
+image_path = r"C:\Users\\OneDrive\\rose.png" # Replace with your image path
 img = cv2.imread(image_path)
 
 # Convert the image to grayscale
@@ -254,6 +254,251 @@ plt.title('Grayscale Image with Salt and Pepper Noise')
 plt.axis('off')
 
 plt.show()
+```
+**Figure 2  code:**
+
+```ruby
+import cv2
+from matplotlib import pyplot as plt
+
+def apply_gaussian_filter(image_path, kernel_size=(5, 5), sigmaX=0):
+    """
+    Apply Gaussian filter to an image.
+
+    :param image_path: Path to the input image.
+    :param kernel_size: Size of the kernel. Must be odd numbers.
+    :param sigmaX: Standard deviation in X direction; if 0, it is calculated from the kernel size.
+    :return: None
+    """
+    # Read the image
+    img = cv2.imread(image_path)
+
+    # Check if image is loaded properly
+    if img is None:
+        print("Error: Image could not be read.")
+        return
+
+    # Convert image to RGB (OpenCV loads images in BGR)
+    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+    # Apply Gaussian Blur
+    blurred_img = cv2.GaussianBlur(img_rgb, kernel_size, sigmaX)
+
+    # Plotting the original and blurred images side by side
+    plt.figure(figsize=(10, 5))
+
+    # Plot original image
+    plt.subplot(1, 2, 1)
+    plt.imshow(img_rgb)
+    plt.title('Salt and Pepper Noise Image')
+    plt.axis('off')
+
+    # Plot Gaussian blurred image
+    plt.subplot(1, 2, 2)
+    plt.imshow(blurred_img)
+    plt.title('Gaussian Blurred Image')
+    plt.axis('off')
+
+    plt.show()
+
+# Example usage
+image_path = r"C:\Users\\OneDrive\\noisef.png"  # Replace with your image path
+apply_gaussian_filter(image_path, kernel_size=(5, 5), sigmaX=0)
+
+```
+**Figure 3  code:**
+
+```ruby
+import cv2
+from matplotlib import pyplot as plt
+
+def apply_median_blur(image_path, kernel_size=5):
+   
+    # Read the image
+    img = cv2.imread(image_path)
+
+    # Check if image is loaded properly
+    if img is None:
+        print("Error: Image could not be read.")
+        return
+
+    # Convert image to RGB (OpenCV loads images in BGR)
+    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+    # Apply Median Blur
+    blurred_img = cv2.medianBlur(img_rgb, kernel_size)
+
+    # Plotting the original and blurred images side by side
+    plt.figure(figsize=(10, 5))
+
+    # Plot original image
+    plt.subplot(1, 2, 1)
+    plt.imshow(img_rgb)
+    plt.title('Paper and Salt Noise Image')
+    plt.axis('off')
+
+    # Plot Median blurred image
+    plt.subplot(1, 2, 2)
+    plt.imshow(blurred_img)
+    plt.title('Median Blurred Image')
+    plt.axis('off')
+
+    plt.show()
+
+# Example usage
+image_path = r"C:\Users\\OneDrive\\noisef.png" # Replace with your image path
+apply_median_blur(image_path, kernel_size=5)
+
+
+```
+**Figure 4  code:**
+
+```ruby
+import cv2
+from matplotlib import pyplot as plt
+
+def apply_laplacian_filter(image_path, ddepth=cv2.CV_64F):
+    """
+    Apply Laplacian filter to an image for edge detection.
+
+    :param image_path: Path to the input image.
+    :param ddepth: Desired depth of the destination image. cv2.CV_64F is used to handle negative numbers.
+    :return: None
+    """
+    # Read the image
+    img = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)  # Convert to grayscale upon loading
+
+    # Check if image is loaded properly
+    if img is None:
+        print("Error: Image could not be read.")
+        return
+
+    # Apply Laplacian filter
+    laplacian_img = cv2.Laplacian(img, ddepth)
+
+    # Convert the output back to uint8
+    laplacian_img = cv2.convertScaleAbs(laplacian_img)
+
+    # Plotting the original and Laplacian filtered images side by side
+    plt.figure(figsize=(10, 5))
+
+    # Plot original image
+    plt.subplot(1, 2, 1)
+    plt.imshow(img, cmap='gray')
+    plt.title('Papper and Slat noise Image')
+    plt.axis('off')
+
+    # Plot Laplacian filtered image
+    plt.subplot(1, 2, 2)
+    plt.imshow(laplacian_img, cmap='gray')
+    plt.title('Laplacian Filtered Image')
+    plt.axis('off')
+
+    plt.show()
+
+# Example usage
+image_path = r"C:\Users\\OneDrive\\noisef.png"  # Replace with your image path
+apply_laplacian_filter(image_path)
+
+```
+**Figure 5  code:**
+
+```ruby
+import cv2
+from matplotlib import pyplot as plt
+
+def convert_to_binary(image_path, threshold_value=120):
+   
+    # Read the image
+    img = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)  # Convert to grayscale upon loading
+
+    # Check if image is loaded properly
+    if img is None:
+        print("Error: Image could not be read.")
+        return
+
+    # Apply threshold to convert image to binary
+    _, binary_img = cv2.threshold(img, threshold_value, 255, cv2.THRESH_BINARY)
+
+    # Plotting the original grayscale and binary images side by side
+    plt.figure(figsize=(10, 5))
+
+    # Plot original grayscale image
+    plt.subplot(1, 2, 1)
+    plt.imshow(img, cmap='gray')
+    plt.title('Original Grayscale Image')
+    plt.axis('off')
+
+    # Plot binary image
+    plt.subplot(1, 2, 2)
+    plt.imshow(binary_img, cmap='gray')
+    plt.title('Binary Image')
+    plt.axis('off')
+
+    plt.show()
+
+# Example usage
+image_path = r"C:\Users\\OneDrive\\binaryp.png"  # Replace with your image path
+convert_to_binary(image_path, threshold_value=120)
+
+```
+**Figure 6  code:**
+
+```ruby
+import cv2
+import matplotlib.pyplot as plt
+
+def canny_edge_detection(image_path, blur_ksize=5, threshold1=100, threshold2=200):
+    """
+    Perform Canny edge detection on an image.
+
+    :param image_path: Path to the input image.
+    :param blur_ksize: Kernel size for Gaussian blur to reduce noise before edge detection.
+    :param threshold1: First threshold for the hysteresis procedure in Canny edge detection.
+    :param threshold2: Second threshold for the hysteresis procedure in Canny edge detection.
+    :return: None
+    """
+    # Read the image
+    img = cv2.imread(image_path)
+    
+    # Check if image is loaded properly
+    if img is None:
+        print("Error: Image could not be read.")
+        return
+    
+    # Convert to grayscale
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    
+    # Apply Gaussian blur
+    blurred = cv2.GaussianBlur(gray, (blur_ksize, blur_ksize), 0)
+    
+    # Perform Canny edge detection
+    edges = cv2.Canny(blurred, threshold1, threshold2)
+    
+    # Plotting the original image and the edge detected image
+    plt.figure(figsize=(12, 5))
+    
+    # Plot original image
+    plt.subplot(1, 2, 1)
+    plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))  # Convert to RGB for plotting
+    plt.title('Original Image')
+    plt.axis('off')
+    
+    # Plot edge detected image
+    plt.subplot(1, 2, 2)
+    plt.imshow(edges, cmap='gray')
+    plt.title('Edge Detection')
+    plt.axis('off')
+    
+    plt.show()
+
+# Example usage
+image_path = r"C:\Users\\OneDrive\\cat.png" # Replace with your image path
+canny_edge_detection(image_path)
+
+```
+```ruby
+
 ```
 ```ruby
 
