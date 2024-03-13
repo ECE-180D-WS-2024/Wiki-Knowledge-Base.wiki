@@ -111,7 +111,7 @@ It's common to encounter raw data that contains noise, or undesirable elements, 
 Noise in images can manifest in various forms, such as Gaussian noise, which gives a grainy appearance, or salt and pepper noise, characterized by random white and black pixels scattered across the image. We can combat these visual intruders by applying specific filters designed to either eliminate or significantly reduce their presence. The effectiveness of a filter largely depends on the type of noise it's up against, meaning that different filters excel in handling different kinds of noise.
 To illustrate, We'll start with a grayscale image of a rose and intentionally add salt and pepper noise to it. Following this, we'll apply various filters to this deliberately noised image and observe which filter performs best in clearing up the noise. You can check for the code in the appendix. 
 
-Figure1
+https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure1.png
 
 **Reducing Noise and Enhancing Image Clarity with Filters**
 
@@ -120,14 +120,14 @@ After successfully loading images into Python, the next step is to refine them f
 **Gaussian Blur**
 The Gaussian blur filter is renowned for its ability to soften images. It works by applying a Gaussian function across each pixel and its neighbors, effectively blurring the image. This process not only reduces noise and detail but also smooths out edges, making it an excellent preparatory step for subsequent image processing tasks like edge detection. 
 
-Figure2
+https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure2.png
 
 **Median Blur**
 
 Among the various filters at our disposal, the Median Blur stands out for its effectiveness in cleaning up images. This filter excels at removing the pesky "salt and pepper" noise, which is characterized by random occurrences of black and white pixels.
 The Median Blur operates by taking each pixel and setting its value to the median of the values in its surrounding neighborhood. This method is particularly adept at smoothing out the noise of isolated pixels without blurring the edges of the image, thus maintaining the clarity and integrity of its borders. 
 
-Figure3
+https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure3.png
 
 When comparing the Median Blur Filter in Figure 3 to the original grayscale version, the filtered image remarkably mirrors the initial one in both appearance and quality. The intensity and brightness levels are preserved, and even the luminous areas on the rose are distinctly emphasized. This demonstrates the Median Blur Filter's exceptional capability in mitigating the effects of salt and pepper noise, effectively restoring the image's original clarity and detail.
 
@@ -135,7 +135,7 @@ When comparing the Median Blur Filter in Figure 3 to the original grayscale vers
 
 The Laplacian filter is a powerful tool for edge detection within images. It identifies regions where there's a significant shift in intensity, effectively bringing the edges to the forefront. The result is an image where edges are prominently outlined, making it particularly useful for edge detection applications. This capability is invaluable for feature identification and extraction, enhancing the process of analyzing and interpreting images by emphasizing structural details.
 
-Figure4
+https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure4.png
 
 We can conclude that the Laplacian Filter is not a good option for salt and paper noise reduction because it enhances edges, making this random, sharp noise more pronounced instead of removing it.
 
@@ -147,13 +147,13 @@ Removing backgrounds from images is a crucial preprocessing step for many comput
 Thresholding is a simple yet powerful method for separating an image into a binary format, distinguishing between black and white pixels. This method is particularly effective for images with strong contrast and consistent lighting. By setting a specific threshold value, pixels darker than this threshold are turned black, while those lighter are turned white, resulting in a clear distinction between the subject and its background.
 In practice, thresholding transforms the image into a binary format where each pixel is assigned either a value of 0 (black) or 1 (white). For example, with a threshold (T) value of 125, pixels with values above 125 are set to 1, and those with values at or below 125 are set to 0. This can be achieved in OpenCV using the threshold() function, which allows for the precise manipulation of images to achieve the desired binary outcome. Let's explore how this is implemented in code for a clearer understanding.
 
-Figure5
+https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure5.png
 
 **Edge Detection**
 
 Edge detection focuses on identifying the boundaries of objects within an image. By pinpointing and connecting these edges, it becomes possible to distinguish the main subjects from the background. The Canny edge detector is one of the most renowned algorithms for this purpose. A common approach to edge detection is to use the Canny edge detector, which is available in OpenCV as the cv2.Canny() function. To optimize edge detection, you can adjust parameters like low_threshold and high_threshold, which fine-tune the sensitivity of the detection process. Adjusting these thresholds allows for more precise control over which edges are detected, enabling clearer separation and isolation of foreground elements.
 
-Figure6
+https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Abbas/figure6.png
 
 Here are three key steps to discuss. Firstly, it reduces noise in the image, which is a common preliminary step in image processing. Secondly, it identifies edges by finding points where the first derivative of the image intensity sharply increases, indicating a potential edge. Finally, it applies thresholding to determine the actual edges. This technique uses two thresholds - a high and a low one. Points above the high threshold are immediately marked as edges. Points between the two thresholds are only considered edges if they are adjacent to points already identified as edges. This method helps to retain true edges while reducing false positives and negatives, making edge detection more reliable.
 
@@ -173,7 +173,11 @@ Moreover, we introduced several key image processing techniques crucial for anal
 ‌[4] Mwiti, Derrick. “Essential Pil (Pillow) Image Tutorial (for Machine Learning People).” Neptune.ai, 21 July 2022, neptune.ai/blog/pil-image-tutorial-for-machine-learning. Accessed 13 Mar. 2024.
 
 
-**Appendix**
+
+
+
+
+**--Appendix--**
 
 **Installation Guide**
 
