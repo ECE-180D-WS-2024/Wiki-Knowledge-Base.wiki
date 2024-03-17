@@ -2,9 +2,9 @@
 
 # Introduction
 
-Embedded firmware development lies in a unique space between software and hardware engineering. Embedded engineers are closer to their hardware than software engineers, yet are still comfortably removed from the chaotic world of Verilog. This poses an outstanding challenge for toolchains that aim to cater to the needs of embedded engineering. On the one hand, toolchains that attempt to hide too much from the user risk frustrating those who demand flexibility. One the other, toolchains that expose too much risk overwhelming users who are used to creature comforts provided by high-level abstractions. Designing a toolchain that satsifies the needs of all users requires a fine balancing act.
+Embedded firmware development lies in a unique space between software and hardware engineering. Embedded engineers are closer to their hardware than software engineers yet are still comfortably removed from the chaotic world of Verilog. This poses an outstanding challenge for toolchains that aim to cater to the needs of embedded engineering. On the one hand, toolchains that attempt to hide too much from the user risk frustrating those who demand flexibility. On the other, toolchains that expose too much risk overwhelming users who are used to creature comforts provided by high-level abstractions. Designing a toolchain that satisfies the needs of all users requires a fine balancing act.
 
-PlatformIO [[1](https://platformio.org/)] is a toolchain for embedded C/C++ development that succeeds in this balancing act. The development team supports a VSCode extension that is the primary and most straightforward way of using the toolchain. There is also a CLI that can be used if the VSCode extension is too limited. The development environment feels familiar to an intermediate to advanced level software engineer. PlatformIO supports many common embedded platforms including Arduino and ESP32.  A list of supported embedded platforms and the corresponding libraries can be found in the PlatformIO registry [[2](https://registry.platformio.org/)], which acts as a package dependency management solution similar to tools like `pip` and `cargo`.
+PlatformIO [[1](https://platformio.org/)] is a toolchain for embedded C/C++ development that succeeds in this balancing act. The development team supports a VSCode extension that is the primary and most straightforward way of using the toolchain. A CLI that provides more flexibility than the VSCode extension is also available. The development environment feels familiar to an intermediate to advanced-level software engineer. PlatformIO supports many common embedded platforms like Arduino and ESP32.  A list of supported embedded platforms and the corresponding libraries can be found in the PlatformIO registry [[2](https://registry.platformio.org/)], which acts as a package dependency management solution similar to tools like `pip` and `cargo`.
 
 We guide the reader through writing, compiling, and flashing firmware utilizing the Arduino framework; the process will feel familiar to programmers coming from Arduino IDE. However, note that PlatformIO can take advantage of other frameworks like Espressif's IoT Development Framework [[3](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/index.html)]. For an industry example of PlatformIO being used with ESP-IDF, refer to Tidbyt's hardware development kit [[4](https://github.com/tidbyt/hdk)].
 
@@ -37,11 +37,11 @@ A new tab will appear in the same sidebar where the extension manager was found.
 
 ## udev rules for Linux users
 
-If the reader is developing on Linux, they will need to add some `udev` rules to allow PlatformIO IDE to upload firmware to connected boards. Follow PlatformIO's guide to complete this configuration [[5](https://docs.platformio.org/en/latest/core/installation/udev-rules.html)].
+If the reader is developing on Linux, they must add some `udev` rules to allow PlatformIO IDE to upload firmware to connected boards. Follow PlatformIO's guide to complete this configuration [[5](https://docs.platformio.org/en/latest/core/installation/udev-rules.html)].
 
 # Getting Started
 
-We will write and upload a simple firmware using the Arduino framework which blinks an LED on an board implementing the ESP32 platform.
+We will write and upload a simple firmware using the Arduino framework that blinks an LED on a board implementing the ESP32 platform.
 
 ## Creating your first project
 
@@ -50,23 +50,23 @@ To create a new project,
 1. Open the PlatformIO extension
 2. Select "Create New Project"
 3. In the new VSCode tab that opens, select "New Project"
-   1. Under "Name", name the project something descriptive. This guide assumes "blink" was chosen.
-   2. Under "Board", search for the physical hardware you are developing for. If you purchased the board specified by the syllabus, the corresponding board will be "SparkFun ESP32-S2 Thing Plus"
-   3. Under "Framework", use "Arduino"
+   1. Under "Name" name the project something descriptive. This guide assumes "blink" was chosen.
+   2. Under "Board" search for the physical hardware you are developing for. If you purchased the board specified by the syllabus, the corresponding board will be "SparkFun ESP32-S2 Thing Plus"
+   3. Under "Framework" use "Arduino"
    4. Change the project location if desired
    5. Select "Finish"
 
-After PlatformIO finishes initial setup, a new directory will be added to your VSCode workspace in the explorer tab. This directory contains your new project. The file structure reflects good C++ development practices. It's best practice to respect the following important locations:
+After PlatformIO finishes the initial setup, a new directory will be added to your VSCode workspace in the explorer tab. This directory contains your new project. The file structure reflects good C++ development practices. It's best practice to respect the following important locations:
 
-`lib/`: Contains the source code for libraries manually managed by the developer. One might take advantage of `git`'s submodules to automatically track changes to libraries not provided by PlatformIO's registry. **Typically this directory will be left untouched,** since for most of our use-cases we use libraries provided by PlatformIO's registry.
+`lib/`: Contains the source code for libraries manually managed by the developer. One might utilize `git`'s submodules to automatically track changes to libraries not provided by PlatformIO's registry. **Typically this directory will be left untouched.** In most use cases, libraries provided by PlatformIO's registry are used.
 
-`includes/`: To be populated by `.h` and/or `.hpp` files containing constants, function headers, etc. During the development process VSCode will by default search for function headers and constants defined here when providing auto-completion suggestions. Similarly, when building your firmware PlatformIO will automatically search for function headers and constants defined in header files located here. 
+`includes/`: To be populated by `.h` and/or `.hpp` files containing constants, function headers, etc. During the development process, VSCode will, by default, search for function headers and constants defined here when providing auto-completion suggestions. Similarly, when building your firmware, PlatformIO will automatically search for function headers and constants defined in header files located here. 
 
 `src/`: To be populated by `.c` and/or `.cpp` files containing implementations of functions defined in the header files located in `includes/`
 
-`platformio.ini`: The project configuration file. More advanced project configuration can be done in here, such as specifying different build environments, the communications protocal to be used when uploading firmware to a board, the target device file to use when uploading firmware, 
+`platformio.ini`: The project configuration file. More advanced project configuration can be done here, such as specifying different build environments, the communications protocol to be used when uploading firmware to a board, the target device file to use when uploading firmware, 
 
-> **Note:** The reader familiar with Arduino IDE might note that PlatformIO does not abstract away the more complicated nuances of project structure. If this is intimidating, the reader can simply do everything in `src/main.cpp` and everything will be as if the reader was using Arduino IDE. They still get VSCode's syntax highlighting, auto-completion, and extensions as nice additions.
+> **Note:** The reader familiar with Arduino IDE might note that PlatformIO does not abstract away the more complicated nuances of the project structure. If this is intimidating, the reader can do everything in `src/main.cpp`. Everything will be as if the reader were using Arduino IDE. They still get VSCode's syntax highlighting, auto-completion, and extensions as nice additions.
 
 ## Writing and uploading the firmware
 
@@ -89,9 +89,9 @@ void loop() {
 }
 ```
 
-Connect your Arduino to your computer using a cable wthathich supports data transfer. 
+Connect your Arduino to your computer using a cable that supports data transfer. 
 
-> **Note:** Not all USB cables are created equal. Some do not support data transfer - if the subsequent steps fail, it is likely you have a cable that can only transmit power.
+> **Note:** Not all USB cables are created equal. Some do not support data transfer - if the subsequent steps fail, you likely have a cable that can only transmit power.
 
 Open PlatformIO's VSCode controls and select "Upload and Monitor"
 
@@ -99,13 +99,13 @@ Open PlatformIO's VSCode controls and select "Upload and Monitor"
 
 *Figure 4.* Location of "Upload and Monitor" in PlatformIO's VSCode controls
 
-Wait for the firmware to build and upload. One the upload is complete, the light on your board will start to blink!
+Once the firmware build and upload is complete, the light on your board will blink!
 
 # Libraries
 
-Libraries are pieces of code written to solve a frequently encountered problem and released to a community of developers. Libraries are often used to implement communications protocals like MQTT or enable developers to interface with hardware on the board like WiFi chips. Developers use libraries written by other developers so they don't have to reinvent the wheel.
+Libraries are pieces of code written to solve a frequently encountered problem and released to a community of developers. Libraries are often used to implement communications protocols like MQTT or enable developers to interface with hardware on the board like WiFi chips. Developers use libraries written by other developers so they don't have to reinvent the wheel.
 
-PlatformIO's registry provides a plethora of libraries. In the following sections, we will add the `ArduinoJson` library as a dependency for our project and demonstrate how to use it in our firmware implementation. `ArduinoJson` provides a simple to use interface to serialize data structures in JSON format.
+PlatformIO's registry provides a plethora of libraries. In the following sections, we will add the `ArduinoJson` library as a dependency for our project and demonstrate how to use it in our firmware implementation. `ArduinoJson` provides a simple-to-use interface to serialize data structures in JSON format.
 
 ## Adding the library
 
@@ -137,7 +137,7 @@ Once finished, the library will have been added to your project. You can confirm
 
 ## Using the library
 
-The following is a toy example of using the `ArduinoJson` library in our firmware implementation. Each time we change the state of the `LED_BUILTIN` pin, we will change the state of a variable. We then serialize this variable into a JSON object and print it to the serial monitor. In an actual implementation, the serialized object can be transmitted to some other computer to be consumed by using some other communications protocol, such as MQTT.
+The following is a toy example of using the `ArduinoJson` library in our firmware implementation. Each time we change the state of the `LED_BUILTIN` pin, we will change the state of a variable. We then serialize this variable into a JSON object and print it to the serial monitor. In a real implementation, the serialized object can be transmitted to another computer using a communications protocol like Bluetooth or MQTT. 
 
 In `src/main.cpp`, use the following code:
 
@@ -181,7 +181,7 @@ A major difference is the addition of `#include <ArduinoJson.h>`. Note that `lib
 
 # Conclusion
 
-PlatformIO arms software engineers with a valuable tool if they wish to explore the world of embedded systems by providing a familiar interface to work with hardware. Although we have only scratched the surface of PlatformIO's capabilities, we already have a glimpse of the power that is offered. Below are some additional resources if the reader desires to survey additional use-cases.
+PlatformIO arms software engineers with a valuable tool if they wish to explore the world of embedded systems by providing a familiar interface to work with hardware. Although we have only scratched the surface of PlatformIO's capabilities, we already have a glimpse of the power offered. Below are additional resources if the reader wants to survey additional use cases.
 
 * [Standalone CLI Installation](https://docs.platformio.org/en/latest/core/installation/index.html)
 * [Supported Embedded Platforms](https://docs.platformio.org/en/latest/platforms/index.html): Below are a couple of popular platforms
