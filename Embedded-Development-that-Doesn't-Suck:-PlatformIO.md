@@ -1,4 +1,4 @@
-**Nicholas Nhien** - *1326 words. Excludes code snippets, HTML tags, additional resources, and sources*
+**Nicholas Nhien** - *1303 words. Excludes code snippets, HTML tags, additional resources, and sources*
 
 # Introduction
 
@@ -181,7 +181,7 @@ A major difference is the addition of `#include <ArduinoJson.h>`. Note that `lib
 
 # Conclusion
 
-PlatformIO arms software engineers with a valuable tool if they wish to explore the world of embedded systems by providing a familiar interface to work with hardware. Although we have only scratched the surface of PlatformIO's capabilities, we already have a glimpse of the power offered. Below are additional resources if the reader wants to survey additional use cases.
+PlatformIO arms software engineers with a valuable tool if they wish to explore the world of embedded systems by providing a familiar interface to work with hardware. It introduces hardware engineers to the amenities that software engineers have enjoyed for the past 20 years. Although we have only scratched the surface of PlatformIO's capabilities, we already have a glimpse of the power offered. Below are additional resources if the reader wants to survey additional use cases.
 
 * [Standalone CLI Installation](https://docs.platformio.org/en/latest/core/installation/index.html)
 * [Supported Embedded Platforms](https://docs.platformio.org/en/latest/platforms/index.html): Below are a couple of popular platforms
