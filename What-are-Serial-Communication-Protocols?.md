@@ -24,6 +24,7 @@ I2C is a synchronous, multi-master serial communication protocol designed for co
 
 ### UART (Universal Asynchronous Receiver-Transmitter)
 UART is a widely used asynchronous serial communication protocol that facilitates the transmission and reception of serial data between devices using only two wires: a transmit line (TX) for sending data and a receive line (RX) for receiving data. UART communication operates in a simplex or half-duplex mode, allowing data to flow in one direction at a time. One of the advantages of UART is its simplicity and versatility. However, UART communication may suffer from limited data transfer rates compared to synchronous protocols like SPI and I2C, making it less suitable for high-speed applications. Some components using UART are GPS modules, commonly used to interface with GPS modules in navigation systems, drones, and vehicle tracking devices, enabling the exchange of location data and navigation commands between the GPS receiver and the microcontroller. Bluetooth and Wi-Fi modules, for establishing serial communication links between devices, enabling wireless data transfer and remote control functionalities.
+
 ![image](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/69992477/fca48e82-1fa0-4530-ad34-f00a8febc1ec)
 
 # Conclusion
