@@ -1,27 +1,40 @@
 ##  Introduction
 Speech recognition technology has emerged as a cornerstone of modern smart home automation systems, exemplified by platforms like Amazon's Alexa. By enabling users to interact with their homes through voice commands, these systems are not only enhancing convenience but also redefining the user experience, energy efficiency, and security of smart homes. This article delves into the engineering principles and the impact of speech recognition technology in smart home automation, focusing on noise filtering, language processing, and real-time response capabilities. Join us as we unravel how these technologies converge to redefine the essence of smart living, offering a glimpse into a future where homes are more intuitive, responsive, and in tune with their occupants' needs.
 
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/introduction.png)
+>Figure: Engineering behind Amazon's Alexa
+
 ##  Noise Filtering
 In smart homes, noise filtering is vital to separate voice commands from background sounds using technologies like beamforming and echo cancellation. These advanced techniques ensure accurate voice command recognition amidst multiple sound sources. Amazon Alexa ensures that our voice commands are heard clearly, even in the bustling chaos of everyday life, proving essential for the seamless operation of smart home systems. 
 
 ### _Beamforming_
 Beamforming is a signal processing technique used in microphone arrays to direct the reception or transmission of signals in specific directions. Microphone array processing techniques utilize a phased array of microphones to strategically manipulate and merge the signals they capture through constructive and destructive interference [1]. The objective is to amplify a signal originating from a specific direction, enhancing the signal-to-noise ratio (SNR), while diminishing those from other directions [1]. A fundamental approach within these techniques is the delay-and-sum beamforming (DASB) [1]. This method involves adjusting the timing of signals collected by the array to account for the different times it takes for a sound to reach each microphone [1]. By aligning these signals in time and then combining them, a unified output signal is created [1]. Delay-and-sum beamforming is straightforward and effective, especially when the direction of the sound source is known and the microphones are correctly spaced and numbered [1].   Many homes enjoy having music play in the background, which could interfere with the smart device's ability to recognize voice commands by distinguishing between the audio output from the device's own speakers (the music) and the user's voice command. 
 
-For instance, Figure 1 presents the complete pressure field observed by two microphones positioned on a spherical surface, comparing analytical and simulated solutions [4]. The correspondence between the amplitude and phase responses with the analytical solution is remarkably precise [4]. Additionally, Figure 2 illustrates a case study involving the comparison of simulated and actual measured acoustic pressure for a rectangular microphone array affixed to an angled cube [4]. 
+For instance, Figure 1 presents the complete pressure field observed by two microphones positioned on a spherical surface, comparing analytical and simulated solutions [4]. The correspondence between the amplitude and phase responses with the analytical solution is remarkably precise [4]. 
 
-![](Images/deena_sadegh/beamformingfigure1.png)
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/beamformingfigure1.png)
+>Figure 1: Microphone Pressure Fields on Spherical Surfaces
+
+Additionally, Figure 2 illustrates a case study involving the comparison of simulated and actual measured acoustic pressure for a rectangular microphone array affixed to an angled cube [4]. 
+
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/beamformingfigure2.png)
+>Figure 2: Microphone Pressure Fields on rectangular Surfaces
+
 
 ### _Echo Cancellation_
 While beamforming is adept at honing in on a speaker’s voice by directing the focus of an array of microphones, echo cancellation complements this process by discerning and eliminating any audio feedback that might contaminate the clarity of the captured command. Echo cancellation technology, as utilized in devices like the Amazon Echo, operates by eliminating a familiar audio signal—the electrical signal transmitted to the device's speaker—from the signal captured by the microphones [7]. The effectiveness of this subtraction diminishes as the audio signal experiences more distortion, making it less similar to the reference signal and thereby reducing the success rate of the echo cancellation [7].
 
 The system serves two primary roles: firstly, to compress, maintaining the signal's volume within a set range between its highest and lowest points; secondly, to engage peak limiting, which truncates abrupt increases in volume that could lead to distortion or temporary signal loss, known as a brownout [7]. The application of distinct compressors and limiters across various frequency bands allows for enhanced control over the signal [7]. This control  is contingent upon the use of filters capable of achieving clean separation between frequencies [7].  
 
-Below three distinct audio waveforms are presented: at the top, the initial audio signal; in the middle, the audio signal post-treatment with a standard MBDP system, marked by erratic spikes; and at the bottom, the audio signal after undergoing processing by our innovative system, which not only reduces distortion but also more accurately retains the original shape.
+Below are three distinct audio waveforms are presented: at the top, the initial audio signal; in the middle, the audio signal post-treatment with a standard MBDP system, marked by erratic spikes; and at the bottom, the audio signal after undergoing processing by our innovative system, which not only reduces distortion but also more accurately retains the original shape.
+
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/ech0cancellation.png)
+>Figure: Waveforms on Amazon Alexa
 
 
 ## Speech Recognition
 
-Deep Learning (DL) techniques have revolutionized the field of speech recognition by offering several advantages over traditional signal processing and machine learning methods. DL models, particularly Convolutional Neural Networks (CNNs) and Recurrent Neural Networks (RNNs), have shown superior ability to model complex patterns in audio signals [8]. CNNs are effective at capturing spatial features within speech signals, such as identifying specific phonemes or sound patterns, while RNNs excel at modeling temporal sequences, capturing the context and flow of speech over time [8]. This results in higher accuracy in voice command recognition, even in noisy environments  [8].  
+Deep Learning (DL) techniques have revolutionized the field of speech recognition by offering several advantages over traditional signal processing and machine learning methods. DL models, particularly Convolutional Neural Networks (CNNs) and Recurrent Neural Networks (RNNs), have shown superior ability to model complex patterns in audio signals [8]. CNNs are effective at capturing spatial features within speech signals, such as identifying specific phonemes or sound patterns, while RNNs excel at modeling temporal sequences, capturing the context and flow of speech over time [8]. This results in higher accuracy in voice command recognition, even in noisy environments [8].  
 
 Alexa recently launched a context embedding feature, leveraging a vast neural network that has been trained across multiple tasks to generate continuous vector representations, known as embeddings, of recent dialogue interactions, encompassing both the user's input and Alexa's replies [8]. These context embeddings serve as a readily available asset for all Alexa machine learning models. Additionally, this service has the potential to be broadened to incorporate various forms of contextual data, including the type of device being used, user preferences for skills and content, among other relevant information [8].
 
@@ -50,6 +63,9 @@ Fast and efficient responses are critical for smart home automation, relying on 
 
 The Figure below depicts the structure and function of an artificial neural network. It illustrates how input data is fed through interconnected nodes, often called neurons, which are organized in layers—input, hidden, and output. The connections, representing weighted pathways, facilitate the flow and transformation of data from the input to the output layer, simulating the decision-making process similar to how a human brain operates. 
 
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/realtimeresponse.png)
+>Figure: An Artificial Neural Network
+
 ## User Experience & Energy Efficiency
 Deep neural networks enhance user experience with responsive, energy-saving smart home interactions. Speech recognition elevates smart home user experiences by enabling hands-free control, beneficial for those with mobility challenges. It allows voice command of lights, temperature, and multimedia, enhancing accessibility and convenience. From the ACM Digital Library, engineers found that integrating multimodal interaction—combining voice with gestures or visual cues—offers a more natural and intuitive user interface for smart home automation [3]. Studies suggest that such integrations can significantly improve user satisfaction by catering to diverse interaction preferences and enhancing the system's accessibility [3]. Energy efficiency is also optimized when you can  control heating, lighting, and air conditioning through voice commands. 
 
@@ -63,9 +79,12 @@ Incorporating speech recognition into smart home security offers voice biometric
 
 Voice biometrics analyzes features such as pitch, tone, modulation, and speech rhythm to create a vocal fingerprint unique to each user. When a recognized voice issues a command, the system can unlock doors, disable alarms, or grant access to secure data or areas. By utilizing voice-controlled activation of security measures, users can easily manage security settings based on their presence or absence in the home. This hands-free control can be helpful in situations where the user's mobility is limited, or their hands are full, making traditional methods of interaction inconvenient. Additionally, integrating voice recognition with AI-driven behavioral analysis could lead to systems that automatically adjust security settings based on who is home, offering a layered, intelligent security solution that seamlessly integrates into the rhythms of daily life, providing both unparalleled security and convenience. Overall, incorporating speech recognition into home security involves more than just voice biometrics; it's about creating a multi-layered defense system that understands who is speaking. 
 
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/security.png)
+>Figure: Voice Biometrics on Amazon Alexa
+
 
 ## Conclusion 
-The integration of speech recognition technology into smart home automation systems is transforming how we interact with our living environments. By leveraging noise filtering, language processing, and real-time response capabilities, these systems offer unparalleled convenience, efficiency, and security. As technology advances, we can expect even more innovative applications of speech recognition in smart homes, further enhancing the quality of life for users worldwide.
+The integration of speech recognition technology into smart home automation systems is transforming how we interact with our living environments. By leveraging noise filtering, language processing, and real-time response capabilities, these systems offer unparalleled convenience, efficiency, and security. As technology advances, we can expect even more innovative applications of speech recognition in smart homes, further enhancing the quality of life for users worldwide. 
 
 
 ### References
@@ -77,6 +96,5 @@ The integration of speech recognition technology into smart home automation syst
 6. https://ieeexplore.ieee.org/document/9945060 
 7. https://www.amazon.science/blog/signal-processor-improves-echos-bass-response-loudness-and-speech-recognition-accuracy
 8. https://www.amazon.science/latest-news/the-engineering-behind-alexas-contextual-speech-recognition
-
 
 
