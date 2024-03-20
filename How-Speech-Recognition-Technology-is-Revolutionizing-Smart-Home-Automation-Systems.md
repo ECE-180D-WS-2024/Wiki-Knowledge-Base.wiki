@@ -9,7 +9,7 @@ Beamforming is a signal processing technique used in microphone arrays to direct
 
 For instance, Figure 1 presents the complete pressure field observed by two microphones positioned on a spherical surface, comparing analytical and simulated solutions [4]. The correspondence between the amplitude and phase responses with the analytical solution is remarkably precise [4]. Additionally, Figure 2 illustrates a case study involving the comparison of simulated and actual measured acoustic pressure for a rectangular microphone array affixed to an angled cube [4]. 
 
-
+![](Images/deena_sadegh/beamformingfigure1.png)
 
 ### _Echo Cancellation_
 While beamforming is adept at honing in on a speaker’s voice by directing the focus of an array of microphones, echo cancellation complements this process by discerning and eliminating any audio feedback that might contaminate the clarity of the captured command. Echo cancellation technology, as utilized in devices like the Amazon Echo, operates by eliminating a familiar audio signal—the electrical signal transmitted to the device's speaker—from the signal captured by the microphones [7]. The effectiveness of this subtraction diminishes as the audio signal experiences more distortion, making it less similar to the reference signal and thereby reducing the success rate of the echo cancellation [7].
