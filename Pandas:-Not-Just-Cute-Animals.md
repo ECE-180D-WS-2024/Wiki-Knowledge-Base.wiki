@@ -1,18 +1,20 @@
 # Pandas: Not Just Cute Animals
 
-insert image
+![pandas logo](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/ffeabafb-c59a-412c-a7fb-67282a343607)
 
-## 1) Importance and Use Cases
-Pandas is an essential Python library designed for efficient data manipulation and analysis. Its versatility extends across various domains, including finance, healthcare, research, and especially sensor data. It is especially useful in sensor data because it allows for data cleaning, exploration, visualization, and statistical analysis. Because it excels in handling structured data, sensor data like IMU data can be easily analyzed and processed for gesture classification.
+## 1) Intro
+At the heart of the booming industry of data-science applications is one powerful library... Pandas. As the name of this article suggests, Pandas is an essential Python library designed for efficient data manipulation and analysis. Its versatility extends across various domains, especially sensor data. It triumphs in handling sensor data because it allows for data cleaning, exploration, and statistical analysis. Because it excels in handling structured data, IMU sensor data can be easily analyzed and processed for gesture classification. This tutorial will help you get familiar with Pandas and do basic gesture classification.
 
 
-## 2) Background
-Pandas is an open-source Python library that provides high-performance, easy-to-use data structures and data analysis tools. In 2008, Wes McKinney, while working at AQR Capital Management, created this tool and then later released it to the public in 2009. He chose the name "Pandas" as a short form for "Panel Data". 'Panel Data’ describes data sets that include observations over multiple time periods.
+## 2) Background and Importance
+In 2008, Wes McKinney, while working at AQR Capital Management, created Pandas, to then later release it to the public in 2009. He chose the name "Pandas" as a short form for "Panel Data". 'Panel Data' describes data sets that include observations over multiple time periods. Its DataFrame structure mirrors the familiar layout of spreadsheets, fostering an intuitive experience for users transitioning from tools like Excel. With Pandas, tasks such as data cleaning, transformation, and aggregation flow seamlessly, thanks to its extensive library of functions and methods. Furthermore, its seamless integration with other prominent Python libraries like NumPy and Matplotlib facilitates holistic data analysis workflows. In essence, Pandas streamlines intricate data operations, earning it a well-deserved reputation as the preferred choice for analysts, data scientists, and researchers alike.
+
+Many look at Pandas and question whether there are other tools better suited for sensor data. Keras and scikit-learn come to mind. Although both libraries have their own strengths, such as machine-learning tasks, there is no competition with Pandas when it comes to raw sensor data handling. Sensor data typically requires preprocessing steps such as cleaning noisy data, handling missing values, and scaling or normalizing features. Pandas offers a comprehensive suite of methods for data cleaning and transformation, enabling users to prepare the sensor data efficiently before feeding it into machine learning libraries such as Keras or scikit-learn. Not only this, but, many sensor datasets regularly involve time-series data, where readings are collected at regular intervals over time. Pandas provides robust support for time series manipulation and analysis, including functionalities for resampling, time-based indexing, and rolling window calculations, making it ideal for analyzing trends and patterns in sensor data over time.
 
 
 ### Key Features of Pandas:
 
-insert image
+![dataframe](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/e8824782-47cf-4092-912f-7120e2dfd0e6)
 
 ***DataFrame:*** The primary data structure used in Pandas is called a DataFrame. It is a two-dimensional labeled data structure with rows and columns, similar to an Excel spreadsheet.
 
@@ -27,9 +29,7 @@ Data Cleaning:  Pandas offers tools for handling missing data, removing duplicat
 
 ***Input/Output:*** Pandas supports reading and writing data from various file formats, including CSV, Excel, SQL databases, JSON, and HTML.
 
-
-Insert image
-
+![io](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/c22990bb-306d-4883-bbb2-9d6fb4acd96f)
 
 ## 2) Installation
 Installation is straightforward using pip, Python's package manager:
@@ -40,28 +40,368 @@ Installation is straightforward using pip, Python's package manager:
 ## 3) Simple Tutorial
 Let's start with a basic example to understand some of Pandas' capabilities:
 
-In this example, we will create a Dataframe, populate entries, and then visualize it in different ways.
+In this example, we will create a DataFrame, access it, and sort data in different ways. This will serve as a precursor to accessing and modifying a DataFrame object necessary for sensor data handling.
+<br>
+<br>
+<br>
+***Creating a DataFrame:*** We create a DataFrame df from dictionary data.
 
 ```python
 import pandas as pd
 
 # Create a DataFrame
-data = {'Name': ['Greg', 'Sunay', 'Kia'],
-        'Age': [20, 22, 21],
-        'Gender': ['Male', 'Male', 'Male']}
+data = {'Name': ['Greg', 'Sunay', 'Kia', None],
+        'Age': [20, None, 21, 24],
+        'Gender': ['Male', 'Male', 'Male', 'Female']}
 df = pd.DataFrame(data)
+```
+<br>
+<br>
 
-# Display the first few rows of the DataFrame
+***Displaying DataFrame information:*** We use head() to display the first few rows and info() to get basic information about the DataFrame.
+
+```python
+# Visualize the first few rows of the DataFrame
 print("DataFrame Head:")
 print(df.head())
 
 # Display basic information about the DataFrame
 print("\nDataFrame Info:")
 print(df.info())
+``` 
+<img width="363" alt="Screenshot 2024-03-21 at 10 38 08 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/d3733b95-5a75-42be-a1d1-fe11ea029eeb"> 
+<br>
+<br>
 
-# Descriptive statistics
-print("\nDescriptive Statistics:")
-print(df.describe())
+***Accessing specific columns:*** We access the 'Name' column using bracket notation. The same can be done for 'Age' and 'Gender'.
+
+```python
+# Accessing specific columns (series)
+print("\nAccessing Specific Columns:")
+print(df['Name'])
+``` 
+<img width="208" alt="Screenshot 2024-03-21 at 10 38 29 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/913f2b11-fe62-4772-b015-feb34fc5814f">
+<br>
+<br>
+
+***Sorting by a column:*** We sort the DataFrame by the 'Age' column using sort_values().
+
+```python
+# Sorting by a column
+sorted_df = df.sort_values(by='Age')
+print("\nSorted DataFrame:")
+print(sorted_df)
+``` 
+<img width="208" alt="Screenshot 2024-03-21 at 10 38 44 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/298f019a-cb48-4215-bf52-f6fafc80464a">
+<br>
+<br>
+
+***Filtering rows based on condition:*** We filter the DataFrame to include only rows where the 'Age' is greater than 20. Once filtered, the DataFrame removes the rows that don't fit the criteria.
+
+```python
+# Filtering rows based on condition
+filtered_df = df[df['Age'] > 20]
+print("\nFiltered DataFrame:")
+print(filtered_df)
+``` 
+<img width="208" alt="Screenshot 2024-03-21 at 10 39 00 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/236a9ccb-4968-4340-94f5-14e46c0a79a7">
+
+
+## 4) Advanced Tutorial
+Building upon the basics, let's explore more advanced features:
+
+In this example, we will show specifically how to clean invalid data, export data, and do statistical analysis. This will serve as a precursor to preprocessing and analyzing real sensor data.
+<br>
+<br>
+
+***Filling Missing Values:*** We can use many different statistical methods to fill data. The one used in this example was filling missing/invalid data using .fillna() with the average of all the valid data using .mean(). Other options include the mode, a singular value, or random.
+
+```python
+# Filling missing values
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+print("\nDataFrame after Filling Missing Values:")
+print(df)
+``` 
+<img width="297" alt="Screenshot 2024-03-21 at 10 42 51 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/3c3f39a2-e738-46ec-beb6-95179afe98f9">
+<br>
+<br>
+
+***Dropping Rows with Missing Values:*** If it doesn't make sense to fill the missing value, there is an option to completely remove that data point, we do so using the dropna() function.
+
+```python
+# Dropping rows with missing values
+df = df.dropna()
+print("\nDataFrame after Dropping Rest of Missing Values:")
+print(df)
+``` 
+<img width="347" alt="Screenshot 2024-03-21 at 10 42 59 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/561c02e1-70ec-40b6-953e-03733425b2d3">
+<br>
+<br>
+
+***Exporting Data:*** The versatility of Pandas allows us to export the data created, modified, and analyzed by Pandas into many different formats. In this example, we export the data to a .csv file that can be opened in Excel.
+
+```python
+# Exporting Data
+df.to_csv('geniuses.csv', index=False)  # Save DataFrame to a CSV file
+``` 
+<img width="222" alt="csv output" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/145a40a9-5725-447e-bc0d-074c0da467c4">
+<br>
+<br>
+
+***Grouping and Calculating:*** To see the total statistics of different types of data, we can group them by different features and then take the statistics of each of those groups. We can also simply find the statistics of each feature without grouping by removing .groupby().
+
+```python
+# Group by gender and calculate average age
+avg_age = df.groupby('Gender')['Age'].mean()
+print("\nAverage Age by Gender:")
+print(avg_age)
+``` 
+<img width="228" alt="Screenshot 2024-03-21 at 10 43 13 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/6f380bb9-804f-4776-9f42-7ca19791d021">
+<br>
+
+_`Full code for General Tutorial found in Appendix A.`_
+
+
+## 5) Advanced IMU Data Processing Tutorial
+Now with some basic knowledge of some Pandas functions, let's explore advanced IMU data processing techniques:
+
+In this example, we will go over populating a Pandas DataFrame with IMU data and doing simple data analysis on it such as averages, cleaning data, and sorting data. Assume we have our own IMU data stored in a dictionary called IMU:
+<br>
+<br>
+
+***Adding New Data to DataFrame:*** In this first section, we create a DataFrame object already containing some IMU sensor data and a sample IMU dictionary object that could be sent over through MQTT. We show how to add a new row of data to an existing DataFrame using loc[]. This can be used to continuously add new data to a DataFrame for time series analysis.
+
+```python
+import pandas as pd
+
+# Create DataFrame with past IMU Values (one instance of invalid gyroscope values)
+data = {"time": [0,1,2,3],
+        "ax": [0.1, None, 0.3, 0.4],
+        "ay": [0.5, 0.6, 0.7, 0.8],
+        "az": [1.0, 1.1, 1.2, 1.3],
+        "gx": [10, 20, None, 40],
+        "gy": [50, 60, None, 80],
+        "gz": [100, 110, None, 130]}
+imu_df = pd.DataFrame(data)
+
+# Sample IMU data dictionary per one message from MQTT
+IMU = { "time": 4,
+        "ax": 0.1,
+        "ay": 0.4,
+        "az": 1.4,
+        "gx": 18,
+        "gy": 60,
+        "gz": 140}
+
+#Add one row of IMU values to DataFrame
+imu_df.loc[len(imu_df)] = IMU
+```
+<br>
+<br>
+
+***Displaying Sensor Data:*** We now show what the DataFrame object looks like after updating new sensor values.
+
+```python
+# Display DataFrame
+print("IMU DataFrame:\n", imu_df)
+``` 
+<img width="300" alt="Screenshot 2024-03-21 at 10 33 05 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/01ec786c-9036-4fac-9fd3-6d1dd4f5971b">
+<br>
+<br>
+
+***Cleaning Invalid Values:*** Sensor data can contain invalid points or rows of data that can mess up gesture recognition. As such, we can either fill in the missing data or remove those rows of data entirely. In this section, we first fill in any missing values of the AX feature using the average AX across all of the data stored in the DataFrame. Then we remove any extra invalid data using dropna().
+
+```python
+# Filling in Missing Data
+imu_df["ax"].fillna(imu_df["ax"].mean(), inplace=True)
+print("Filling Missing Data:\n", imu_df)
+
+# Removing Extra Invalid Data
+imu_df.dropna(inplace=True)
+print("Removing Extra Invalid:\n", imu_df)
+``` 
+<img width="322" alt="Screenshot 2024-03-21 at 10 33 33 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/a1578af1-1cef-4bd0-915b-2841ee63c99b">
+<br>
+<br>
+
+***Preliminary Statistical Analysis:*** Once our DataFrame object is cleaned and ready to be processed, we can do some initial statistical analysis and check out what the averages and modes of each feature are. We do this through the mean() and mode() functions.
+
+```python
+# Finding Averages of Each Feature
+feature_averages = imu_df.mean()
+print("\nAverages of Each Feature:")
+print(feature_averages)
+
+# Finding Mode of Each Feature
+feature_modes = imu_df.mode()
+print("\nModes of Each Feature:")
+print(feature_modes)
+``` 
+<img width="314" alt="Screenshot 2024-03-21 at 10 33 56 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/c5d84a6d-0870-4e24-a168-e895ed7be760">
+<br>
+<br>
+
+***Sorting Data:*** Now that we know some statistics, we may want to sort the existing data based on the highest rotational movement, to see when a certain gesture may have occurred. In this section, we sort by highest gyroscopic rotation along the X, Y, and Z axes using sort_values(). The sorted DataFrames look like the following.
+
+```python
+# Sorting by Highest Gyroscopic Rotation
+sorted_df = imu_df.sort_values(by='gz', ascending=False)
+print("\nDataFrame Sorted by Highest Z-Gyroscopic Rotation:")
+print(sorted_df)
+
+sorted_df = imu_df.sort_values(by='gy', ascending=False)
+print("\nDataFrame Sorted by Highest Y-Gyroscopic Rotation:")
+print(sorted_df)
+
+sorted_df = imu_df.sort_values(by='gx', ascending=False)
+print("\nDataFrame Sorted by Highest X-Gyroscopic Rotation:")
+print(sorted_df)
+``` 
+<img width="363" alt="Screenshot 2024-03-21 at 10 34 22 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/aff085f9-d01d-4555-afee-a197ed18361d">
+<br>
+
+_`Full code for IMU Data Processing found in Appendix B.`_
+
+
+## 6) Gesture Detection from Advanced IMU Data
+Now that we have a good example of how to preprocess, clean, and find statistical data on IMU sensor data, let's proceed with gesture detection:
+
+
+In this example, we will detect a simple gesture of orienting the IMU from flat to upside down on the Z axis within a window frame of 10 IMU readings. We will also detect whether, in the last 10 IMU readings, the IMU controller has, on average, experienced a greater gyroscopic rotational change on the x-axis > +10 degrees. This will indicate a high rotational movement, and if so, tabulate when the highest rotational movement occurred to mark a gesture.
+<br>
+<br>
+
+***Initializing:*** We do the same form of initializing and adding new data to the DataFrame object as earlier. All data points are valid since we assume that all preprocessing and cleaning steps have already occurred as in the previous example.
+
+```python
+import pandas as pd
+
+# Window length
+window_len = 10
+
+# Create DataFrame with past IMU Values (one instance of invalid gyroscope values)
+data = {"time": [0,1,2,3],
+        "ax": [0.1, 0.2, 0.3, 0.4],
+        "ay": [0.5, 0.6, 0.7, 0.8],
+        "az": [.85, 1.1, 0.5, 0.2],
+        "gx": [10, 20, 60, 40],
+        "gy": [50, 60, 120, 80],
+        "gz": [100, 110, 150, 130]}
+imu_df = pd.DataFrame(data)
+
+# Sample IMU data dictionary per one message from MQTT
+IMU = { "time": 4,
+        "ax": 0.1,
+        "ay": 0.4,
+        "az": -0.95,
+        "gx": 18,
+        "gy": 60,
+        "gz": 140}
+
+imu_df.loc[len(imu_df)] = IMU
+```
+<br>
+<br>
+
+***Data Managing:*** To keep only a tab on the past 10 IMU data readings, we must use our DataFrame object as a queue. We use the .iloc[] to pop the oldest row of data once we have more than 10 readings.
+
+```python
+rotation_gestures = []
+orientation_gestures = []
+
+# Removing Data based on Window
+if imu_df.shape[0] > window_len:
+    imu_df = imu_df.iloc[1:]
+```
+<br>
+<br>
+
+***Orientation Gesture Recognition:*** Now to move on to actual gesture recognition. We define a threshold for gesture detection based on accelerometer readings along the z-axis (az). We iterate through the DataFrame using .iterrows() to detect gestures by identifying threshold crossings in the 'az' column within a certain time window. Detected gestures are represented by start and end times using the 'time' column.
+
+```python
+# Detect Gestures based on Threshold Crossing
+in_gesture = False
+start_index = None
+for index, row in imu_df.iterrows():
+    if row['az'] > 0.9 and not in_gesture:
+        in_gesture = True
+        start_index = row['time']
+    elif row['az'] < -0.9 and in_gesture:
+        in_gesture = False
+        end_index = row['time']
+        orientation_gestures.append((start_index, end_index))
+```
+<br>
+<br>
+
+***Rotation Gesture Recognition:*** To detect this gesture, we use some statistical analysis to find the average of the 'gx' feature in the past 10 IMU readings. If our average meets a threshold (10), we then do some more analysis to find the time at which the max 'gx' occurred, using idxmax(), to give us this high average. We then add the result to the gestures list to be used for further analysis.
+
+```python
+# Detect Gestures based on Statistical Analysis
+window_average = imu_df["gx"].mean()
+if window_average >= 10:
+        idx_max = imu_df["gx"].idxmax()
+        time = imu_df.loc[idx_max]['time']
+        if time not in rotation_gestures:
+                rotation_gestures.append(time)
+```
+<br>
+<br>
+
+***Displaying:*** These gestures are then printed for further analysis or processing.
+
+```python
+# Output Detected Gestures
+print("\nDetected Orientation Gestures:")
+for gesture in orientation_gestures:
+    print("Gesture from time ", gesture[0], " to ", gesture[1])
+
+print("\nDetected Rotation Gestures:")
+for time in rotation_gestures:
+    print("Gesture at time ", time)
+``` 
+<img width="233" alt="Screenshot 2024-03-21 at 10 30 39 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/e92a1d84-771a-4d9c-a227-fa517ab2fcec">
+<br>
+
+_`Full code for IMU Gesture Recognition found in Appendix C.`_
+
+
+## 7) Conclusion:
+In this tutorial, we showcase Pandas' prowess in managing IMU sensor datasets with ease. Through examples, we illustrate Pandas' efficiency in cleaning noisy sensor data and providing continuous, analysis-ready metrics. Additionally, we highlight its robust support for time-series analysis, including time-based indexing and trend analysis, making it indispensable for handling sensor data over time. Even on its own, Pandas boasts an arsenal of tools to preprocess data and implement some complex gesture recognition--perfect for multi-disciplinary projects. With in-built methods to calculate averages, maximums, and thresholds of values, Pandas is the number one choice for many applications, especially IMU sensor data.  
+
+
+## 8) References:
+[1] https://en.wikipedia.org/wiki/Pandas_(software)
+
+[2] https://pandas.pydata.org/docs/user_guide/index.html#user-guide
+
+[3] https://pypi.org/project/pandas/
+
+[4] https://www.nvidia.com/en-us/glossary/pandas-python/
+
+[5] https://fabsta.github.io/blog/python/cheat%20sheet/2020/03/23/data-science-snippets.html
+
+
+## 9) Appendices:
+
+### Appendix A
+
+```python
+import pandas as pd
+
+# Create a DataFrame
+data = {'Name': ['Greg', 'Sunay', 'Kia', None],
+        'Age': [20, None, 21, 24],
+        'Gender': ['Male', 'Male', 'Male', 'Female']}
+df = pd.DataFrame(data)
+
+# Visualize the first few rows of the DataFrame
+print("DataFrame Head:")
+print(df.head())
+
+# Display basic information about the DataFrame
+print("\nDataFrame Info:")
+print(df.info())
 
 # Accessing specific columns (series)
 print("\nAccessing Specific Columns:")
@@ -77,43 +417,6 @@ filtered_df = df[df['Age'] > 20]
 print("\nFiltered DataFrame:")
 print(filtered_df)
 
-# Dropping columns
-df.drop(columns=['Gender'], inplace=True)
-print("\nDataFrame after dropping 'Gender' column:")
-print(df)
-```
-**Explanation:** In this code block, we demonstrate several common Pandas functions:
-
-
-***Creating a DataFrame:*** We create a DataFrame df from a dictionary data.
-
-***Displaying DataFrame information:*** We use head() to display the first few rows, info() to get basic information about the DataFrame, and describe() to get descriptive statistics.
-
-***Accessing specific columns:*** We access the 'Name' column using bracket notation. The same can be done for 'Age' and 'Gender'
-
-***Sorting by a column:*** We sort the DataFrame by the 'Age' column using sort_values().
-
-***Filtering rows based on condition:*** We filter the DataFrame to include only rows where the 'Age' is greater than 20. Once filtered, the DataFrame removes the rows that don't fit criteria.
-Dropping columns: We drop the 'Gender' column from the DataFrame using drop().
-
-
-## 4) Advanced Tutorial
-Building upon the basics, let's explore more advanced features:
-
-In this example, we will show specifically how to clean invalid data, export data, do statistical analysis, and combine different DataFrames.
-
-```python
-import pandas as pd
-
-# Create a DataFrame
-data = {'Name': ['Greg', 'Sunay', 'Kia', None],
-        'Age': [20, None, 21, 24],
-        'Gender': ['Male', 'Male', 'Male', 'Female']}
-df = pd.DataFrame(data)
-print("\nDataFrame with Missing Values:")
-print(df)
-
-# Handling missing values
 # Filling missing values
 df['Age'].fillna(df['Age'].mean(), inplace=True)
 print("\nDataFrame after Filling Missing Values:")
@@ -131,39 +434,9 @@ df.to_csv('geniuses.csv', index=False)  # Save DataFrame to a CSV file
 avg_age = df.groupby('Gender')['Age'].mean()
 print("\nAverage Age by Gender:")
 print(avg_age)
-
-# Merging DataFrames
-df1 = pd.DataFrame({'Name': ['Greg', 'Sunay', 'Kia'],
-                    'Salary': [200000, 100000, 100000]})
-merged_df = pd.merge(df, df1, on='Name')
-print("\nMerged DataFrame:")
-print(merged_df)
-
 ```
 
-insert image
-
-***Explanation:*** In this code block, we demonstrate some more advanced basic functions for data usage:
-
-
-***Filling Missing Values:*** We can use many different statistical methods to fill data. The one used in this example was filling missing/invalid data with the average of all the valid data. Other options include the mode, a singular value, or random.
-
-***Dropping Rows with Missing Values:*** If it doesn't make sense to fill the missing value, there is an option to completely remove that data point, we do so using the dropna() function.
-
-***Exporting Data:*** The versatility of Pandas allow us to export the data created, modified, and analyzed by Pandas into many different formats. In this example we export the data to a .csv file that can be opened in Excel.
-
-***Grouping and Calculating:*** To see total statistics of different types of data, we can group them by different features and then take the statistics of each of those groups. We can also simply find the statistics of each feature without grouping by removing .groupby()
-
-insert image
-
-***Merging:*** Sometimes we need to merge data from two different DataFrames. This can be a result of having two different sensor datas, two different spreadsheets, or even just two sets of the same data. The example shows how to merge data that have the same columns.
-
-
-## 5) Advanced IMU Data Processing Tutorial
-Let's explore advanced IMU data processing techniques using Pandas, assuming we have our own IMU data stored in a dictionary called IMU:
-
-
-In this example we will go over populating a Pandas DataFrame with IMU data and doing simple data analysis on it such as averages, cleaning data, and sorting data.
+### Appendix B
 
 ```python
 import pandas as pd
@@ -224,16 +497,9 @@ print(sorted_df)
 sorted_df = imu_df.sort_values(by='gx', ascending=False)
 print("\nDataFrame Sorted by Highest X-Gyroscopic Rotation:")
 print(sorted_df)
-
 ```
-**Explanation:** In this code snippet, we create a Pandas DataFrame imu_df from the IMU dictionary containing IMU sensor readings. Each Series in the DataFrame represents a sensor axis (ax, ay, az, gx, gy, gz), and the corresponding values are lists of sensor readings. The DataFrame provides a structured representation of the IMU data, facilitating further analysis and processing. In this example, we preprocessed the data by first filling in the invalid AX data with an average of the AX data, then removed any other rows with invalid data. Then to initiate gesture analysis, we found some statistics (averages and modes). Once we found those values of interest, we sorted based on highest rotational movement. All of these are examples of what can be done with sensor readings from IMU to pick and choose for gesture recognition.
 
-
-## 6) Gesture Detection from Advanced IMU Data
-Now, let's proceed with gesture detection from the advanced IMU data:
-
-
-In this example we will detect a simple gesture of rotating the IMU from ~0 degrees to ~180 degrees on the Z axis within a window frame of 10 IMU readings. 
+### Appendix C
 
 ```python
 import pandas as pd
@@ -262,12 +528,14 @@ IMU = { "time": 4,
 
 imu_df.loc[len(imu_df)] = IMU
 
+rotation_gestures = []
+orientation_gestures = []
+
 # Removing Data based on Window
 if imu_df.shape[0] > window_len:
     imu_df = imu_df.iloc[1:]
 
 # Detect Gestures based on Threshold Crossing
-gestures = []
 in_gesture = False
 start_index = None
 for index, row in imu_df.iterrows():
@@ -277,30 +545,22 @@ for index, row in imu_df.iterrows():
     elif row['az'] < -0.9 and in_gesture:
         in_gesture = False
         end_index = row['time']
-        gestures.append((start_index, end_index))
+        orientation_gestures.append((start_index, end_index))
+
+# Detect Gestures based on Statistical Analysis
+window_average = imu_df["gx"].mean()
+if window_average >= 10:
+        idx_max = imu_df["gx"].idxmax()
+        time = imu_df.loc[idx_max]['time']
+        if time not in rotation_gestures:
+                rotation_gestures.append(time)
 
 # Output Detected Gestures
-print("\nDetected Gestures:")
-for gesture in gestures:
-    print("Gesture from time ", start_index, " to ", end_index)
+print("\nDetected Orientation Gestures:")
+for gesture in orientation_gestures:
+    print("Gesture from time ", gesture[0], " to ", gesture[1])
+
+print("\nDetected Rotation Gestures:")
+for time in rotation_gestures:
+    print("Gesture at time ", time)
 ```
-**Explanation:** In this segment, we define a threshold for gesture detection based on accelerometer readings along the z-axis (az). We iterate through the DataFrame to detect gestures by identifying threshold crossings within a certain time window. Detected gestures, represented by start and end indices, are then printed for further analysis or processing.
-
-
-## 7) Conclusion:
-Pandas is a spectacular data processing, cleaning, and storing library that can make it easy to manage large amounts of sensor data. With in-built methods to calculate averages, maximums, minimums, and frequencies of values, Pandas is the number one choice for sensor data combing. With a succint and easy to sort, clean, and export data, Pandas is also great for preprocessing data to be used in machine learning applications great for gesture recognition.
-
-
-## 8) References:
-https://en.wikipedia.org/wiki/Pandas_(software)
-
-https://pandas.pydata.org/docs/user_guide/index.html#user-guide
-
-https://pypi.org/project/pandas/
-
-https://www.nvidia.com/en-us/glossary/pandas-python/
-
-https://fabsta.github.io/blog/python/cheat%20sheet/2020/03/23/data-science-snippets.html
-
-
-1063 words not including code.
