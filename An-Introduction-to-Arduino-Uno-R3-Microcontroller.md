@@ -7,6 +7,7 @@ Every aspect of our lives is permeated with the presence of the Internet of Thin
 
 ## Background of Arduino
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoLogo.png" width="500">
+
 Arduino typically contains two parts: a programmable integrated circuit board and a software used for programming it, which is the Arduino IDE. The hardware part of Arduino is open-source, allowing anyone to view its circuit diagrams and BOM(Bill of Materials). Users can even modify or create their own board based on the public information. The software part of Arduino is also open-source, with many existing libraries and finished projects available for use. The open-source nature of the software means that users do not necessarily need to use Arduino's own microcontroller to utilize their IDE. The dual open-source nature of both hardware and software makes Arduino a system with diversity and flexibility, and it is also the reason why this community has millions of users.
 
 ## Why choose Arduino Uno
@@ -78,21 +79,19 @@ As you can see from the *Blink* example, in Arduino programming, the setup() and
   
 - **`pinMode(pin, mode)`**: 
   - Defines the operation mode of a pin (`INPUT`, `OUTPUT`, `INPUT_PULLUP`).
-  - `INPUT_PULLUP` activates an internal pull-up resistor, useful for button inputs without external resistors.
-  
+
 In Arduino programming, setting the mode of a digital pin is crucial for its intended operation in your projects. Here are the modes you can set using the `pinMode()` function:
+- INPUT
+    - **Description**: Configures the pin as a high-impedance input. This mode is used when you want to read the state (HIGH or LOW) from an external device like a switch.
+    - **Use case**: Reading the state of a button or switch.
 
-### INPUT
-- **Description**: Configures the pin as a high-impedance input. This mode is used when you want to read the state (HIGH or LOW) from an external device like a switch.
-- **Use case**: Reading the state of a button or switch.
+- OUTPUT
+  - **Description**: Sets the pin as an output, allowing it to source (provide) or sink (absorb) current. This mode is suitable for driving LEDs, motors, or other actuators.
+  - **Use case**: Turning on an LED or running a motor.
 
-### OUTPUT
-- **Description**: Sets the pin as an output, allowing it to source (provide) or sink (absorb) current. This mode is suitable for driving LEDs, motors, or other actuators.
-- **Use case**: Turning on an LED or running a motor.
-
-### INPUT_PULLUP
-- **Description**: Similar to `INPUT` mode, but it additionally enables the internal pull-up resistor. This effectively pulls the pin to HIGH when it is not connected to ground. This mode simplifies the circuit needed to read inputs like switches by ensuring the pin reads as HIGH until it's actively pulled LOW.
-- **Use case**: Simplifying button circuits by removing the need for an external pull-up resistor and ensuring a stable default state.
+- INPUT_PULLUP
+  - **Description**: Similar to `INPUT` mode, but it additionally enables the internal pull-up resistor. This effectively pulls the pin to HIGH when it is not connected to ground. This mode simplifies the circuit needed to read inputs like switches by ensuring the pin reads as HIGH until it's actively pulled LOW.
+  - **Use case**: Simplifying button circuits by removing the need for an external pull-up resistor and ensuring a stable default state.
 
 ```arduino
 // Example usage of pinMode() in an Arduino sketch
