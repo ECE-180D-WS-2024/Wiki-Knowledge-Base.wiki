@@ -2,21 +2,23 @@ Author: Ian Wells
 ***
 
 # Introduction
-Audio processing is an essential element of music and sound production.  Utilizing a wide range of techniques, sound engineers can filter and transform sound to achieve desired outputs.  In the sphere of music production, audio processing is instrumental in removing noise, adjusting EQ, and creating enjoyable songs or scores.  This article will explore basic sound processing by defining sound, describing the Fourier transform, and providing sample python code for sound processing techniques (frequency domain analysis and low pass filtration).  
+Audio processing is an essential element of music and sound production.  Balancing frequencies and reducing noise, sound engineers filter and transform sound to achieve desired outputs.  In the sphere of music production, audio processing is instrumental in removing noise, adjusting EQ, and creating enjoyable songs or scores.  This article will explore basic audio processing by defining sound, describing the Fourier transform, and providing sample python code for processing techniques (frequency domain analysis and low pass filtration).  
 
 ***
 
 # Understanding Sound
 
-By definition, sound is a longitudinal wave that travels through a medium (gas, liquid, or some solid).  In most practical cases, the noises humans hear propagate through air.  Created by vibrating objects, these waves can be thought of as compressions and rarefactions within a medium.  When a person hears sound, longitudinal waves vibrate the eardrum to create auditory sensations in the brain.  Sound waves can be represented in the time domain by plotting amplitude vs time on an xy plot.  Amplitude, more specifically, is defined as the amount of work required to generate the energy that sets a medium’s particles in motion [2]
+By definition, sound is a longitudinal wave that travels through a medium (gas, liquid, or some solid).  In most practical cases, the noises humans hear propagate through air.  Created by vibrating objects, these waves can be thought of as compressions and rarefactions within a medium.  When a person hears sound, longitudinal waves vibrate the eardrum to create auditory sensations in the brain.  Sound waves can be represented in the time domain by plotting amplitude vs time on an xy plot.  Amplitude, more specifically, is defined as the amount of work required to generate the energy that sets a medium’s particles in motion.  [2]
 
 <img width="400" alt="Screen Shot 2024-02-11 at 5 09 19 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/c881460f-cadb-4f21-8938-3ec8ea301b27">
 
 > Figure 1: Amplitude vs Time Plot for a Sound Wave [2]
 
-The frequency of a wave is thought of as the amount of vibrations per second.  Mathematically, the relation between wavelength and frequency is defined by the following equation: `f = 1/T`. Where frequency is the inverse of a period.  
+The frequency of a wave is thought of as the amount of vibrations per second.  Inversely, the period of a sinusoid is defined as the time it takes for a sinusoid to repeat a cycle in seconds.  Mathematically, the relation between period and frequency is defined by the following equation. `f = 1/T`. Where frequency is the inverse of a period.  
 
-The frequency components of a sound wave determine the pitch of particular noise.  For example, the note ‘A’ is a characteristic sound wave with frequency 440 Hz [1].  
+In a wave, a wavelength is the distance from trough to trough or from crest to crest in a cycle.  The relation between frequency, period, and wavelength is expressed in the following relation. `2pif = 2pi/T = w` where w is the wavelength.  
+
+The frequency components of a sound wave determine the pitch of particular noise.  For example, the note ‘A’ is a characteristic sound wave with frequency 440 Hz.  The following table is a list of the 12 western musical notes and their corresponding frequencies. [1].  
 
 <img width="400" alt="Screen Shot 2024-02-11 at 5 20 04 PM" src="https://github.com/IanCWells/AudioProjects/assets/97809757/ff3a8632-6bd8-4991-b34a-48c4f5f50772">
 
@@ -26,13 +28,15 @@ The frequency components of a sound wave determine the pitch of particular noise
 
 # Audio Storage
 
-In the real world, sound is a continuous analog signal.  Computers however, operate in the digital, discrete realm.  Thus, when sound is recorded, an Analog-to-Digital-Converter (ADC) is used to transform real sound into a stored signal.  ADCs use sampling rates to collect amplitude information about noise waves.  For audio, the standard commercial sampling rate is roughly 44.1 kHZ.  Every second, 44,100 samples of the sound’s amplitude are taken.  Increasing the sampling rate allows a computer to reconstruct an audio signal more accurately, though it takes more storage.  For the purposes of this article, sound will be stored discreetly and in the time domain.    
+In the real world, sound is a continuous analog signal.  Computers however, operate in the digital, discrete realm.  Thus, when sound is recorded, an Analog-to-Digital-Converter (ADC) is used to transform real sound into a stored signal.  ADCs use sampling rates to collect amplitude information about noise waves.  For audio, the standard commercial sampling rate is roughly 44.1 kHZ.  Every second, 44,100 samples of the sound’s amplitude are taken.  Increasing the sampling rate allows a computer to reconstruct an audio signal more accurately, though it takes more storage. In most common formats, sound is stored discreetly and in the time domain. 
 
-Two of the most common storage files for audio include WAV (Waveform Audio File Format) and MP3 (MPEG Audio Layer III).  In these digital formats, sound is represented as a sequence of numerical values that correspond to the amplitude of the sound wave at different points in time.  For the purposes of simplicity, the coding segment of this article will focus on .WAV files. [3]
+Two of the most common storage files for audio include WAV (Waveform Audio File Format) and MP3 (MPEG Audio Layer III).  In these digital formats, sound is represented as a sequence of numerical values that correspond to the amplitude of the sound wave at different points in time.  The coding segment of this article will focus on .WAV files. [3]
 
 ***
 
 # The Fourier Transform and Fast Fourier Transform
+The Fourier Transform is a mathematical operation which decomposes a signal into its constituent frequencies.  In the realm of audio processing, the Fourier Transform is a critical tool that serves as the basis for many of the technologies responsible for recording, modifying, and outputting sound. 
+
 
 The Fourier transform is a mathematical operation which decomposes a signal into its constituent frequencies.  Formally, the Fourier transform is defined as:
 
