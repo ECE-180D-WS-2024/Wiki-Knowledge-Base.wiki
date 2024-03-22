@@ -1,19 +1,22 @@
 # A tutorial to Arduino Uno R3 Microcontroller
 
 # Introduction
-Every aspect of our lives is permeated with the presence of the Internet of Things (IoT), from something as small as monitoring doorbells, to something as large as environmental monitoring and agricultural automation.  Essentially, they are just machines capable of collecting and exchanging data. Based on the data they receive, they can make appropriate responses. Arduino Uno R3 is a microcontroller that enables you to achieve a qualitative leap in the field of IoT, from zero to one. In other words, by learning to use Arduino Uno, you can start from a board and create a project capable of collecting environmental data and providing feedback in the physical world.
+Every aspect of our lives is permeated with the presence of the Internet of Things (IoT), from small monitoring doorbells, to large environmental monitoring and agricultural automation.  All devices are just machines capable of collecting and exchanging data. Based on the data they receive, they can make appropriate responses. Arduino Uno R3 is a microcontroller that represents a qualitative leap in the field of IoT, from zero to one. By learning to use Arduino Uno, you can start from a board and create a project capable of collecting environmental data and providing feedback in the physical world.
+
+<span style="color:red">Good intro at high-level, focus on clarity/concision trimming. Few examples with brackets, but apply this style of revision everywhere. </span>  
 
 ## Background of Arduino
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoLogo.png" width="500">
-When people mention Arduino, it always contains two parts: a programmable integrated circuit board and a software used for programming it, which is the Arduino IDE. The hardware part of Arduino is open-source, allowing anyone to view its circuit diagrams and BOM(Bill of Materials). Users can even modify or create their own board based on the public information. The software part of Arduino is also open-source, with many existing libraries and finished projects available for use. The open-source nature of the software means that users do not necessarily need to use Arduino's own microcontroller to utilize their IDE. The dual open-source nature of both hardware and software makes Arduino a system with diversity and flexibility, and it is also the reason why this community has millions of users.
+Arduino typically contains two parts: a programmable integrated circuit board and a software used for programming it, which is the Arduino IDE. The hardware part of Arduino is open-source, allowing anyone to view its circuit diagrams and BOM(Bill of Materials). Users can even modify or create their own board based on the public information. The software part of Arduino is also open-source, with many existing libraries and finished projects available for use. The open-source nature of the software means that users do not necessarily need to use Arduino's own microcontroller to utilize their IDE. The dual open-source nature of both hardware and software makes Arduino a system with diversity and flexibility, and it is also the reason why this community has millions of users.
 
 ## Why choose Arduino Uno
-In the Arduino ecosystem, there are many development boards, modules and shields, and this article mostly focuses on Arduino UNO R3, which is the most suitable for beginners, with complete functions and the most used development board. 
+In the Arduino ecosystem, there are many development boards, modules and shields, and this article mostly focuses on Arduino UNO R3, which is the most suitable for beginners, with complete functions. This includes numerous digital and analog I/O pins for connecting sensors and actuators, capable for data processing and command execution, integrated serial communication for interfacing with other devices, and compatibility with various Arduino shields to enhance functionalities in connectivity, power management, and beyond. It is the most frequently used development board in the Arduino family.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoPIN.jpg" width="500">
-The Arduino Uno R3 is a microcontroller board based on the ATmega328P chip and is one of the core products of the Arduino family. This board has 14 digital input/output pins, of which 3,5,6,9,10,11 can be used as PWM outputs，6 analog inputs, a 16 MHz ceramic resonator used to provide a stable clock signal to the microcontroller, a USB connection, a power jack, an ICSP header and a reset button. 
+People frequently choose Uno R3 because of its simplicity, affordability, and versatility. The Arduino Uno R3 is a microcontroller board based on the ATmega328P chip and is one of the core products of the Arduino family. This board has 14 digital input/output pins, of which 3,5,6,9,10,11 can be used as PWM outputs，6 analog inputs, a 16 MHz ceramic resonator used to provide a stable clock signal to the microcontroller, a USB connection, a power jack, an ICSP header and a reset button. 
 
 Here's why people choose the Arduino Uno R3:
+
 
 1. Flexible power supply: Users can power the board by connecting it to a computer with a USB cable or using a 12V AC-to-DC adapter or simply just use battery and connect to Vin pin to power it.
 2. Easy connection: The Arduino Uno is easily connected to the computer system via a USB port. This can be used both to power the board and to connect as a serial device.
@@ -24,7 +27,7 @@ Here's why people choose the Arduino Uno R3:
 7. Price factor:  Compared with other boards, Arduino uno R3 is cheap, and even if it is broken, it can be repaired by replacing the chip, so it has become the first development board for many new users.
 
 ## How to start using Arduino Uno R3
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoIDE.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoIDEPort.png" width="500">
 Assume that you already have an Arduino Uno R3, if this is your first experience with the Arduino, at this moment you should go to download a Arduino IDE (here is the link https://www.arduino.cc/en/software), select the appropriate installation package based on your system (Windows, macOS, or Linux), follow the installation instructions provided on the website. 
 Use the USB cable to connect your Arduino Uno R3 to your computer. Your computer should recognize the connected Arduino Uno R3 board and install any necessary drivers automatically. 
 
@@ -38,88 +41,70 @@ There are many existing test example codes in the IDE. To test if everything is 
 
 Now you can see a piece of prewritten code like this on the screen, click the *"Upload"* button (the right arrow icon on the upper left of your screen) in the Arduino IDE. This compiles the *"Blink"* sketch and upload it to your Arduino Uno R3. Once the upload is successful, you should see the onboard LED (marked as L) on the Arduino Uno R3 start to blink. This example is often used to check whether the board has successfully connected to your computer and to check your IDE setup.
 
-## Arduino Uno R3 tutorial
+<span style="color:red">I'd suggest removing the subheadings, and consolidating many of these sections (note digitalRead is here twice). You can connect related commands in a paragraph, and offer more technical details. For example, what does the PUlLUP do? </span>  
+
+## Arduino Uno R3 Programming Basics
 As you can see from the *Blink* example, in Arduino programming, the setup() and loop() functions are two basic and necessary parts that form the core framework of Arduino programs.
 
+### `setup()` and `loop()` Functions
 
-### setup() function
-The setup() function is called once only when the Arduino board is reset or powered on for the first time.
-It is mainly used for initialization settings, such as configuring pin patterns (input, output), starting communication libraries (such as serial communication), and initializing displays.
-After the setup() function executes, control is handed over to the loop() function which will take care of the rest of the time.
+- **`setup()` Function**: 
+  - Executes once upon power-on or reset.
+  - Initializes pin modes, starts serial communication, and sets up libraries.
+  - Prepares the environment for the main operation phase of the sketch.
 
-### loop() function
-The loop() function executes immediately after the setup() function, and when setup() completes its task, the loop() function begins to loop until the Arduino board is powered off or reset.
-It is the heart of the Arduino program and is used to continuously monitor inputs, control outputs, perform feedback,etc.
-The code inside the loop() function loops is necessary for most Arduino projects because they need to constantly respond to external events or changes, such as button presses, temperature changes, sensor detections, etc. It allows your project to continuously respond and perform tasks.
+- **`loop()` Function**: 
+  - Runs infinitely after `setup()` completes.
+  - Handles continuous monitoring of inputs and control of outputs.
+  - Core of the sketch, making it responsive and interactive.
 
+### Essential Commands for Pin Operations
 
-No matter how complex your project, these two functions are your foundamental building blocks.
+- **`digitalRead(pin)`**: 
+  - Reads the state (`HIGH` or `LOW`) of a digital input pin.
+  - Essential for detecting button presses or switch states to inform actions within the sketch.
+  
+- **`digitalWrite(pin, value)`**: 
+  - Controls digital outputs by setting a pin to `HIGH` (5V or 3.3V) or `LOW` (0V).
+  - Activates or deactivates connected components like LEDs or relays.
 
-### digitalWrite()
-The digitalWrite() function is used to write a HIGH (5V or 3.3V) or LOW (0V) level state to a digital pin, and is usually used to control the switching state of components such as leds, relays, etc.
-The syntax is:
+- **`analogRead(pin)`**: 
+  - Reads analog signals, converting them to a digital value between 0 and 1023.
+  - Interfaces with analog sensors to provide nuanced environmental data.
 
-`digitalWrite(pin, value);`
+- **`analogWrite(pin, value)`**: 
+  - Outputs variable voltage levels (via PWM) on digital pins.
+  - Allows fine control over actuators like LED brightness or motor speeds with values from 0 (off) to 255 (full on).
+  
+- **`pinMode(pin, mode)`**: 
+  - Defines the operation mode of a pin (`INPUT`, `OUTPUT`, `INPUT_PULLUP`).
+  - `INPUT_PULLUP` activates an internal pull-up resistor, useful for button inputs without external resistors.
+  
+In Arduino programming, setting the mode of a digital pin is crucial for its intended operation in your projects. Here are the modes you can set using the `pinMode()` function:
 
-where 
-*pin* is the numeric pin number on the Arduino board,
-*value* can be HIGH or LOW.
+### INPUT
+- **Description**: Configures the pin as a high-impedance input. This mode is used when you want to read the state (HIGH or LOW) from an external device like a switch.
+- **Use case**: Reading the state of a button or switch.
 
+### OUTPUT
+- **Description**: Sets the pin as an output, allowing it to source (provide) or sink (absorb) current. This mode is suitable for driving LEDs, motors, or other actuators.
+- **Use case**: Turning on an LED or running a motor.
 
-### digitalRead()
-The digitalRead() function is used to read the state (HIGH or LOW) of a specified digital pin. It is commonly used to detect the state of binary devices such as buttons, switches, etc.
-The syntax is:
+### INPUT_PULLUP
+- **Description**: Similar to `INPUT` mode, but it additionally enables the internal pull-up resistor. This effectively pulls the pin to HIGH when it is not connected to ground. This mode simplifies the circuit needed to read inputs like switches by ensuring the pin reads as HIGH until it's actively pulled LOW.
+- **Use case**: Simplifying button circuits by removing the need for an external pull-up resistor and ensuring a stable default state.
 
-`digitalRead(pin);`
+```arduino
+// Example usage of pinMode() in an Arduino sketch
+pinMode(2, INPUT);          // Set digital pin 2 as input
+pinMode(3, OUTPUT);         // Set digital pin 3 as output
+pinMode(4, INPUT_PULLUP);   // Set digital pin 4 as input with pull-up resistor
+```
 
-where
-*pin* is the numeric pin number on the Arduino board.
-The function returns HIGH if the voltage at the pin is high (usually 5V or 3.3V), and LOW if the voltage is low (0V).
+These foundational functions and commands enable the creation and control of a wide array of interactive projects and devices in the Arduino ecosystem.
 
-### digitalRead()
-The digitalRead() function is used to read the state (HIGH or LOW) of a specified digital pin. It is commonly used to detect the state of binary devices such as buttons or switches.
-The syntax is:
-
-`digitalRead(pin);`
-
-where
-*pin* is the numeric pin number on the Arduino board.
-The function returns HIGH if the voltage at the pin is high (usually 5V or 3.3V), and LOW if the voltage is low (0V).
-
-### pinMode()
-The pinMode() function is used to configure a specific pin on the Arduino board to behave either as an input or an output. It's essential to call this function before using digitalRead() or digitalWrite() with the pin.
-The syntax is:
-
-`pinMode(pin, mode);`
-
-where
-*pin* is the numeric pin number on the Arduino board,
-*mode* can be INPUT, OUTPUT, or INPUT_PULLUP. The INPUT_PULLUP mode enables the internal pull-up resistor.
-
-### analogRead()
-The analogRead() function is used to read the value from an analog pin. It's useful for reading continuous or analog sensors like temperature, humidity, or light sensors.
-The syntax is:
-
-`analogRead(pin);`
-
-where
-*pin* is the numeric pin number of the analog input channel on the Arduino board.
-This function returns a value between 0 and 1023 that corresponds to the voltage read on the pin (0V-5V).
-
-### analogWrite()
-The analogWrite() function is used to output a variable voltage level (via PWM - Pulse Width Modulation) on a digital pin. It's commonly used to control the brightness of an LED or the speed of a motor.
-The syntax is:
-
-`analogWrite(pin, value);`
-
-where
-*pin* is the numeric pin number on the Arduino board capable of PWM output,
-*value* can be from 0 (always off) to 255 (always on).
 
 ## Write Code for external LED
-
-
-
 With the above knowledge, you are able to write your own small projects. Let's start with write your own LED blink code. This time, we are not using the onboard LED, instead, we use an external LED which connected on the breadboard like this:
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoBlinkLED.png" width="500">
@@ -143,7 +128,32 @@ void loop() {
 }
 ```
 
-Congratulations, you have completed your first Arduino project! There are more interesting things to do with Arduino Uno R3. I hope you find this tutorial helpful.
+###Detailed Explanation of the External LED Blink Code
+
+This Arduino sketch controls an external LED, making it blink on and off every second. Below is a step-by-step explanation of how the code operates:
+
+#### Global Variable Declaration
+
+- `int ledPin = 8;` declares and initializes a global variable `ledPin` with the value `8`, indicating the external LED is connected to digital pin 8 on the Arduino board. This pin controls the LED.
+
+#### `setup()` Function
+
+- Called once upon Arduino's power-on or reset, it sets up configurations not meant to be repeated.
+- `pinMode(ledPin, OUTPUT);` configures pin 8 (connected to the LED) as an `OUTPUT`, allowing it to send signals to turn the LED on or off.
+
+#### `loop()` Function
+
+- This function runs continuously in an infinite loop, executing the code that blinks the LED.
+- `digitalWrite(ledPin, HIGH);` turns the LED on by sending a high voltage signal to pin 8, lighting up the LED.
+- `delay(1000);` pauses the execution for 1000 milliseconds (1 second), keeping the LED on.
+- `digitalWrite(ledPin, LOW);` turns the LED off by sending a low voltage signal to pin 8.
+- Another `delay(1000);` creates a 1-second pause with the LED off, producing a blinking effect.
+
+### Conclusion
+Congratulations, you have completed your first Arduino project! The LED code example highlights fundamental Arduino programming concepts such as input/output operations, device control, and timing.  By controlling an external LED, this project moves from concept to physical interaction, demonstrating digital pin control and setting the stage for more complex sensor and actuator projects. There are more interesting things to do with the Arduino Uno R3. I hope you find this tutorial helpful.
+ 
+
+
 
 ## References
 Gupta, Pooja. “What Is Arduino Uno?: Amazing 11 Features of Arduino Uno.” EDUCBA, 4 Mar. 2021, https://educba.com/what-is-arduino-uno/. Accessed 09 Feb. 2024. 
