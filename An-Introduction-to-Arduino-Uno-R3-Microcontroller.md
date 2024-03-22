@@ -14,6 +14,7 @@ Arduino typically contains two parts: a programmable integrated circuit board an
 In the Arduino ecosystem, there are many development boards, modules and shields, and this article mostly focuses on Arduino UNO R3, which is the most suitable for beginners, with complete functions. This includes numerous digital and analog I/O pins for connecting sensors and actuators, capable for data processing and command execution, integrated serial communication for interfacing with other devices, and compatibility with various Arduino shields to enhance functionalities in connectivity, power management, and beyond. It is the most frequently used development board in the Arduino family.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoPIN.jpg" width="500">
+
 People frequently choose Uno R3 because of its simplicity, affordability, and versatility. The Arduino Uno R3 is a microcontroller board based on the ATmega328P chip and is one of the core products of the Arduino family. This board has 14 digital input/output pins, of which 3,5,6,9,10,11 can be used as PWM outputs，6 analog inputs, a 16 MHz ceramic resonator used to provide a stable clock signal to the microcontroller, a USB connection, a power jack, an ICSP header and a reset button. 
 
 Here's why people choose the Arduino Uno R3:
@@ -29,6 +30,7 @@ Here's why people choose the Arduino Uno R3:
 
 ## How to start using Arduino Uno R3
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoIDEPort.png" width="500">
+
 Assume that you already have an Arduino Uno R3, if this is your first experience with the Arduino, at this moment you should go to download a Arduino IDE (here is the link https://www.arduino.cc/en/software), select the appropriate installation package based on your system (Windows, macOS, or Linux), follow the installation instructions provided on the website. 
 Use the USB cable to connect your Arduino Uno R3 to your computer. Your computer should recognize the connected Arduino Uno R3 board and install any necessary drivers automatically. 
 
@@ -107,6 +109,7 @@ These foundational functions and commands enable the creation and control of a w
 With the above knowledge, you are able to write your own small projects. Let's start with write your own LED blink code. This time, we are not using the onboard LED, instead, we use an external LED which connected on the breadboard like this:
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoBlinkLED.png" width="500">
+
 
 ```cpp
 // Define the pin where the LED is connected
