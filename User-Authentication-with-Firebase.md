@@ -1,14 +1,17 @@
 # Firebase Setup and User Authentication
 
 ## Introduction
-Firebase [[1](https://firebase.google.com/)] is a free and unified app development platform that features a suite of user-friendly tools to deploy robust and scalable applications. Most notably, Firebase supports real-time databases with built-in user authentication, web hosting, and storage that is used as a comprehensive Backend-as-a-service (BaaS) [[2](https://www.youtube.com/watch?v=vAoB4VbhRzM)]. Its wide array of Software Development Kits (SDKs) and broad cross-platform support makes Firebase the ideal choice for developers to write full-stack applications with minimal backend code.
+Say goodbye to the tedious tasks of software development because Firebase [[1](https://firebase.google.com/)]has revoluntionized web development! From seamless database integration to effortless user authentication, Firebase automates the grunt work, allowing anyone to deploy their first web application regardless of experience. Standing out as a free and versatile app development platform, Firebase offers a suite of user-friendly tools to deploy robust and scalable applications. With features like real-time databases, user authentication, and web hosting, Firebase serves as a comprehensive Backend-as-a-Service (BaaS)[[2](https://www.youtube.com/watch?v=vAoB4VbhRzM)]. What's more, Firebase's extensive Software Development Kits (SDKs) and broad cross-platform support makes Firebase the ideal choice for developers to write full-stack applications with minimal backend code. Furthermore, Firebase is backed by Google, so yo can focus on development without concerns of security or reliability.
+
+In this tutorial, we will delve into the basics of hosting a web application with user authentication. Using basic Javascript and HTML, we will create a fully functional site with a login page. From there, the possibilities are endless. Whether you wish to host a multiplayer game, communicate with hardware, or store real-time data, Firebase provides streamlines the development to bring your idea to life.
 
 ## Why Firebase?
 Firebase is most recognized for its unique cloud-hosted real-time database. Unlike traditional databases that require the user to refresh to pull new data, Firebase automatically synchronizes all clients with the latest data&mdash;an absolutely essential element of any low-latency real-time collaborative application. 
 
-Furthermore, Firebase utilizes an event-driven architechture with asynchronous requests that eliminate the need for regular polling to communicate with the server. In fact, this underlying architechture was designed to be highly scalable for a large number of concurrent users, all while remaining performant. Firebase also utilizes websockets to maximize security and leverages the local cache to provide robust offline support that allows the application to function seemlessly despite an abrput loss of connection [[3](https://firebase.google.com/docs/database#:~:text=The%20Firebase%20Realtime%20Database%20lets,end%20user%20a%20responsive%20experience.)].
+Furthermore, Firebase utilizes an event-driven architechture with asynchronous requests that eliminates the need for regular polling to communicate with the server. In fact, this underlying architechture was designed to be highly scalable for a large number of concurrent users, all while remaining performant. By leveraging the local cache, Firebase even provides robust offline support that allows applications to function seemlessly despite an abrupt loss of connection [[3](https://firebase.google.com/docs/database#:~:text=The%20Firebase%20Realtime%20Database%20lets,end%20user%20a%20responsive%20experience.)].
 
-But the benefits don't end there. Since Firebase stores all of your data as a json file, communicating with the server is as easy as sending an HTTP request [[4](https://firebase.google.com/docs/functions/http-events?gen=2nd)]. Thanks to this easy-to-use and streamlined process, developers can forego the complexities of maintaining a backend infrastructure, and instead focus on the front-end or application itself. And of course, for your average project, Firebase is completely free.
+But the benefits don't end there. Since Firebase stores all of your data as a json file, communicating with the server is as easy as sending an HTTPS request [[4](https://firebase.google.com/docs/functions/http-events?gen=2nd)], and it's fully secure. Thanks to this easy-to-use and streamlined process, developers can forego the complexities of maintaining a backend infrastructure, and instead focus on the front-end or application itself. And of course, for your average project, Firebase is completely free.
+
 
 ## Getting Started
 This tutorial leverages Firebase's user-friendly setup and detailed documentation [[5](https://firebase.google.com/docs)] to host a simple website that supports email and password user authentication. This guide assumes familiarity with Javascript and html, but should be easy to follow nonetheless.
@@ -18,36 +21,92 @@ We begin by creating a new Firebase project:
 
 1. Navigate to https://console.firebase.google.com/ and click "Create a Project"
 2. Choose a name for your project and accept the necessary conditions.
-3. Click Build -> Authentication -> Get Started and choose a sign-in provider
-4. Click Build -> Realtime Database -> Create Database
-5. Choose a desired location and choose locked mode
-6. Click project settings -> click the web app symbol and register a web app
-7. Select "use npm" and copy the script and Firebase configuration to be used later
+3. Click Settings -> Project settings -> General -> click the web app symbol under Your apps. ![](image.png)
+4. Choose an App nickname -> check the box to set up Firebase Hosting and register your app.
+5. Click Use a &lt;script&gt; tag and copy the scripts and save it for later.
+6. Click Project Overview -> Authentication -> Get started -> enable Email/Password and click save.
 
-Install Node package manager from https://nodejs.org/en/download/current 
+Now, install Node package manager (npm) from https://nodejs.org/en/download/current. Once npm is installed, we proceed with the installation of Firebase.
 
 Install Firebase using npm:
 ```sh
 npm install -g firebase-tools
 ```
-Navigate to your project directory and sign in with the same google account you used to create the Firebase project by running,
+
+Run the following command and sign in with the same google account you used to create the Firebase project.
 ```sh
 firebase login
 ```
-Run the following command and select "Use an existing project" and choose the Firebase project we created.
+Navigate to your desired project directory and run the following command. Select yes when asked to proceed followed by "Use an existing project," and choose the Firebase project we created. Choose the desired public directory, or leave it as (public). Select yes to configure as a single page-app, and do not set up automatic builds and deploys with Github.
 ```sh
 firebase init hosting
 ```
 
-Choose the desired public directory, do not configure as a single page-app, and do not set up automatic builds and deploys with Github.
-
-Run the following command and visit the url http://localhost:5002 
+Now when we run the following command and visit the url http://localhost:5002, we should see the default Firebase site.
 ```sh
 firebase serve
 ```
+
+<p align="center">
+  <img src="image-1.png" alt="Image 1">
+</p>
+
 Now, any time during our coding process, we can refresh the url to see our changes. The command firebase serve hosts our webpage locally so that we can guarantee its functionality before the final deployment.
 
-Next we edit the `index.html` as follows, pasting in the script tag from Project settings. Ensure that the urls are `app.js`, `auth.js`, and `database.js`. The `index.html` file is the file containing the code for our webpage. By adding a css style sheet, we can also do some front end work to improve the UI of the webpage.
+We're finally ready to begin the web development. For the sake of this tutorial, we will create a bare bones login page using HTML. Open the `index.html` file from the public directory and replace the default firebase HTML file with a basic HTML template. We need to create a basic container for our login and register buttons. In case you are unfamiliar with HTML, we have provided a starter `index.html` file [here](#starter-html-page) to help you get started. To stylize your web app, you can make a CSS stylesheet, but that's outside the scope of this tutorial. At this point, our site should look like this:
+<p align="center">
+  <img src="image-2.png" alt="Image 1">
+</p>
+
+Next, to connect our web app to Firebase, we edit the `index.html` file and paste the script tag from earlier into the bottom of the &lt;body&gt; tag. Make sure the script tag is above the `index.js` script tag so that all components load before the Javascript file. Now we just need to import the authentication and database functions from Firebase. Within the script tag we just pasted, copy and paste the import initializeApp line, and replace `initializeApp` with `getAuth` and also replace `firebase-app.js` with `firebase-auth.js` in the url. Repeat the previous step once more to import `getDatabase` from `firebase-database.js`. At this point, we should have the following imported functions inside the script tag:
+```javascript
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+import { getDatabase } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-database.js";
+
+...
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const database = getDatabase(app);
+```
+
+Now we create a file `index.js` in the same directory as `index.html`. The `index.js` file will contain the event handlers for the login and register buttons. When either button is clicked, we should validate the email and correctly authenticate it as a new or existing user. In order to validate an input as a proper email, we can write a function to match the user input with the regex `/^[^@]+@\w+(\.\w+)+\w$/` and return a bool as shown [here](#validate-email). It is important to note that we aren't concerned with whether or not the email actually exists. 
+
+We should also create a register function that takes the user inputs and validates the email using the function we just created. Now that we have the email and password stored as variables, we can use Firebase's built in `auth.createUserWithEmailAndPassword` function to authenticate the user. Then we can create a dictionary to store the user data and push it to Firebase using another library function `database.ref().child().set()` as shown [here](#register-function).
+
+Similarly, we can create the Login Function to handle the event where the login button is pressed. Once again, we begin by validating the email. If the email is determined to be valid, we use the library function `auth.signInWithEmailAndPassword` since the user already exists in the database. The fully implemented function is documented [here](#login-function).
+
+With all our functions in place, now we need to define the rules of our database. In the Firebase project, click Realtime Database -> Rules and paste the following:
+```javascript
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    }
+  }
+}
+```
+This ensures that users can read and write to their own user data, but no one else's. Now that our authentication is working, we are ready to deploy the webpage! 
+
+```javascript
+firebase deploy
+```
+We observe that our connection to the webpage is completely secure, without any additional code!
+
+## Conclusion
+Congratulations! You have succesfully deployed your first web application with user authentication using Firebase. As you probably experienced, Firebase greatly reduces the amount of backend development with its powerful library functions. In fact, with only basic knowledge of HTML and Javascript, we can tackle the challenge of deploying a full-stack web application!
+
+Moreover, any real-time multiplayer activity requires constant updates of data and synchronization between all clients. Firebase is an excellent choice for a secure, real-time, and highly performant database and backend to meet those needs. With only a few lines of code, you can deploy a fully functional web app with user authentication and store any data for free, which makes Firebase the ideal backend provider for most projects. 
+
+## Code Reference
+
+### Starter HTML page
 ```html
 <!DOCTYPE html>
 <html>
@@ -57,53 +116,24 @@ Next we edit the `index.html` as follows, pasting in the script tag from Project
     <link rel="stylesheet" href="index.css">
   </head>
   <body>
-      <div id="container">
-          <div id="header_container">
-              <h2 id="header"> Firebase Login </h2>
-          </div>
-          <div id="login_container">
-              <input type="email" id="email" placeholder="Email">
-              <input type="password" id="password" placeholder="Password">
-
-              <div id="button_container">
-                  <button onclick="login()">Login</button>
-                  <button onclick="register()">Register</button>
-              </div>
-          </div>
+    <div id="wrapper">
+      <div id="header_container">
+        <h2 id="header"> Firebase Login </h2>
+      </div>
+      <div id="login_container">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <div id="button_container">
+            <button onclick="login()">Login</button>
+            <button onclick="register()">Register</button>
+        </div>
+      </div>
     </div>
+    <script src="index.js" type="text/javascript"></script>
   </body>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"></script>
-  <!-- TODO: Add SDKs for Firebase products that you want to use
-        https://firebase.google.com/docs/web/setup#available-libraries -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js"></script>
-  <!-- Our script must be loaded after firebase references -->
-  <script src="index.js"></script>
 </html>
-
 ```
-Now we create a file `index.js` in the same directory as `index.html` and paste in the config from Project settings. The `index.js` file contains the firebase config as well as the event handlers for pressing the login and register buttons. When either button is clicked, the webapp should validate the email and correctly authenticate it as a new or existing user.
-```javascript
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyBd3IrlzXFiR0EbR55RJ9tOyt24nHOaqa8",
-  authDomain: "da-cf67c.firebaseapp.com",
-  databaseURL: "https://da-cf67c-default-rtdb.firebaseio.com",
-  projectId: "da-cf67c",
-  storageBucket: "da-cf67c.appspot.com",
-  messagingSenderId: "191497587079",
-  appId: "1:191497587079:web:9668d21d7a769ae30d2b22",
-  measurementId: "G-KK54Z58YL5"
-};
-
-// Initialize Firebase
-firebase.initializeApp(firebaseConfig)
-const auth = firebase.auth()
-const database = firebase.database()
-```
-
-We can easily create a function to verify that the input email is in the correct format using regex. This function does not check if the email exists, but simply checks whether the format is valid or not.
+### Validate email
 ```javascript
 // Validate Email
 function validate_email(email) {
@@ -117,7 +147,7 @@ function validate_email(email) {
     }
 }
 ```
-Now we add the register function that will be called when the register button is pressed. First we parse the email and password inputs and validate the email.
+### Register function
 ```javascript
 // Register Function
 function register () {
@@ -129,9 +159,6 @@ function register () {
         return
     }
 }
-```
-We add the following code within the register function to proceed with the authentication. The authentication is done using a built-in library function from Firebase.
-```javascript
 // User Authentication
 auth.createUserWithEmailAndPassword(email, password).then(function() {
   var user = auth.currentUser
@@ -151,8 +178,7 @@ auth.createUserWithEmailAndPassword(email, password).then(function() {
   alert(error.message)
 })
 ```
-
-Similarly, we create the Login Function to handle the event where the login button is pressed. Once again, we begin by validating the email.
+### Login function
 ```javascript
 // Login Function
 function login () {
@@ -166,12 +192,7 @@ function login () {
         return
     }
 }
-```
-
-Once again, we add the following code within the login function to proceed with the authentication. Here the authentication is done with a sign in function since the user already exists.
-```javascript
-auth.signInWithEmailAndPassword(email, password)
-.then(function() {
+auth.signInWithEmailAndPassword(email, password).then(function() {
   var user = auth.currentUser
   // Add User to Database
   var database_ref = database.ref()
@@ -188,32 +209,6 @@ auth.signInWithEmailAndPassword(email, password)
   alert(error.message)
 })
 ```
-
-Now that our authentication is working, we are ready to deploy the webpage. In the Firebase project, click Realtime Database -> Rules and paste the following:
-```javascript
-{
-  "rules": {
-    "users": {
-      "$uid": {
-        ".read": "$uid === auth.uid",
-        ".write": "$uid === auth.uid"
-      }
-    }
-  }
-}
-```
-
-Now deploy the server using the following command.
-```javascript
-firebase deploy
-```
-We observe that our connection to the webpage is completely secure, without any additional code!
-
-## Conclusion
-Congratulations! You have succesfully deployed your first webapp with user authentication using Firebase. As you probably experienced, Firebase greatly reduces the amount of backend development; as a result, with only html and javascript we can achieve a fully deployed webapp with a database. Firebase is particularly notable for its ease-of-use that allows any developer to tackle a full-stack project.
-
-Moreover, any real-time multiplayer activity requires constant updates of data and synchronization between all clients. Firebase is an excellent choice for a secure, real-time, and highly performant database and backend to meet those needs. With only a few lines of code, you can deploy a fully functional web app with user authentication and store any data for free, which makes Firebase the ideal backend provider for most projects.
-
 ## Sources
 [1] https://firebase.google.com/
 
