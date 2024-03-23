@@ -27,6 +27,7 @@ Understanding color-space conversion begins with how computers recognize images.
 * Grayscale: Each pixel's value ranges from 0 to 255, where 0 signifies total blackness and 255 represents full whiteness.
 * RGB: Pixels consist of three numbers, each between 0 and 255, indicating the levels of red, green, and blue, respectively.
 * HSV: This color space captures 'hue, saturation, and value.' OpenCV scales hue between 0 to 179 and both saturation and value from 0 to 255.
+- Different software represents color spaces using various scales, reflecting the diversity in design priorities, such as processing efficiency or compatibility with specific standards. 
 
 Image processing requires fixed sequences of operations that are performed at each pixel of an image. The image processor performs the first sequence of operations on the image, pixel by pixel. Once this is fully done, it will begin to perform the second operation, and so on. The output value of these operations can be computed at any pixel of the image.
 
@@ -40,10 +41,8 @@ To convert colors, the cv.cvtColor() function in OpenCV is used. The 'flag' para
     print( flags )
 
 ```
-Different software represents color spaces using various scales, reflecting the diversity in design priorities, such as processing efficiency or compatibility with specific standards. When comparing or integrating colors from OpenCV with those from other systems, adjusting these scales is necessary for accurate and consistent outcomes. Different scales in color spaces result from the varied objectives and uses of each software. Systems prioritize color precision for digital imaging or efficiency for real-time processing. Scale choice can also reflect the need for compatibility with digital standards or hardware. Adjusting these scales is essential for consistent color operations across various platforms.
 
 As one of the examples for application, we can try to extract a blue colored object.
-Take each frame of the video
 ```
 import cv2 as cv
 import numpy as np
@@ -51,31 +50,26 @@ import numpy as np
 cap = cv.VideoCapture(0)
 while(1):
  
- # Take each frame
+ # 1. Take each frame
  _, frame = cap.read()
- ```
-Convert from BGR to HSV color-space
-```
+
+# 2. Convert from BGR to HSV color-space
  hsv = cv.cvtColor(frame, cv.COLOR_BGR2HSV)
- ```
-Define range of blue color in HSV
-```
+
+# 3. Define range of blue color in HSV
  lower_blue = np.array([110,50,50])
  upper_blue = np.array([130,255,255])
-``` 
-Threshold the HSV image to get only blue colors 
-``` 
+
+# 4. Threshold the HSV image to get only blue colors 
  mask = cv.inRange(hsv, lower_blue, upper_blue)
- ``` 
-Extract the blue object alone, you can do whatever you want on that image
-``` 
+
+# 5. Extract the blue object alone, you can do whatever you want on that image
  res = cv.bitwise_and(frame,frame, mask= mask)
  
  cv.imshow('frame',frame)
  cv.imshow('mask',mask)
  cv.imshow('res',res)
  k = cv.waitKey(5) & 0xFF
-
  if k == 27:
  break
  
@@ -163,4 +157,9 @@ Image processing emerges as a powerful tool, allowing us to manipulate and analy
 1. Nagalakshmi, Dr & Jyothi, Singaraju. (2015). Image Acquisition, Noise removal, Edge Detection Methods in Image Processing Using Matlab for Prawn Species Identification. G Nagalakshmi, S Jyothi.
 2. https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html
 3. https://www.projectpro.io/recipes/what-are-sobel-and-scharr-derivatives-opencv
-4. https://theailearner.com/tag/scharr-operator/
+4. Atul, K. &, & Atul, K. &. (2019, May 24). Scharr operator. TheAILearner. 
+https://theailearner.com/tag/scharr-operator/ 
+5. Rosebrock, A. (2021, April 17). Finding extreme points in contours with opencv. PyImageSearch. https://pyimagesearch.com/2016/04/11/finding-extreme-points-in-contours-with-opencv/ 
+6. automaticaddison, A. (2021, February 28). How to detect and draw contours in images using opencv. Automatic Addison. https://automaticaddison.com/how-to-detect-and-draw-contours-in-images-using-opencv/ 
+7. Simplilearn. (2023, October 11). What is image processing? everything you need to know!. Simplilearn.com. https://www.simplilearn.com/image-processing-article#benefits_of_image_processing 
+
