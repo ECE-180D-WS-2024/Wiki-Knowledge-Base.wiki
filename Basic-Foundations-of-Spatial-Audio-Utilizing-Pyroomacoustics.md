@@ -147,7 +147,7 @@ Full Example Code
         sd.wait()
 ```
 
-Works Cited
+# Works Cited
 1. https://www.quora.com/Audiophiles-How-does-spatial-audio-work
 
 2. https://www.highfidelity.com/blog/what-is-spatial-audio?utm_campaign=Jan%202021%20-%20Spatial%20Audio%20API&utm_source=twitter&utm_medium=social 
