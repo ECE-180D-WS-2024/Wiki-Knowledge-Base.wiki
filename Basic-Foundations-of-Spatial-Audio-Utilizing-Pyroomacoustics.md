@@ -91,7 +91,7 @@ Finally, we can read and play our original audio signal alongside our newly modi
         sd.wait()
 ```
 
-Conclusion
+# Conclusion
 In this exploration of spatial audio foundations and practical implementation using Pyroomacoustics, we've delved into the intricate techniques behind creating immersive auditory experiences. Beginning with the fundamental concepts of Head Related Transfer Functions (HRTF) and the significance of sound quality in spatial simulations, we've highlighted the complexities involved in replicating real-world audio environments digitally.
 
 Through Pyroomacoustics, we've demonstrated how these complexities can be abstracted, allowing for streamlined creation and analysis of spatial audio scenarios. From setting up room parameters and importing audio signals to defining source and microphone locations within a virtualized space, the tutorial offers a structured approach in setting up introductory spatial audio processing. This tutorial serves as a foundational resource for exploring spatial audio processing, however for readers wanting to explore more features of Pyroomacoustics, their documentation can be explored on the official Pyroomacoustics documentation web page. 
