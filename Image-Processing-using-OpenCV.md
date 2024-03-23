@@ -4,7 +4,7 @@
 Welcome to our exploration of OpenCV, a powerful tool in the realm of image processing. In today's digital landscape, the manipulation and analysis of images are integral across diverse fields such as healthcare, surveillance, entertainment, and automotive industries. OpenCV, developed by Intel in the late 1990s and maintained by Willow Garage and Itseez, offers a comprehensive library of functions and algorithms for image and video analysis. Throughout this tutorial, we will delve into the practical applications of OpenCV, such as color space conversion, image gradients, and contour detection. With this understanding, we can harness OpenCV’s capabilities to address real-world challenges.
 
 
-## A Breif Background of Image Processing
+## A Brief Background of Image Processing
 Image processing, the application of signal processing methods to input images, can enhance an image, extract valuable information, or convert them into a more useful format. This field is divided into two main categories: analog and digital image processing. The primary difference between analog and digital image processing lies in the medium and methods of processing.
 
 Analog image processing is performed on continuous signals using physical manipulations. For example, it involves manipulating physical copies of images, such as prints or photographs. This traditional form of image processing includes techniques like airbrushing, dodging and burning in a darkroom, or even manually altering the image with tools. These methods are often hands-on and require a certain level of artistic skill and understanding of photographic materials and chemicals. 
@@ -13,21 +13,19 @@ In contrast, digital image processing is performed on discrete pixels using comp
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Image.jpg" width="700">
 
-Figure 1. How Image Processing works, Source: https://www.researchgate.net/publication/309242883_Image_Acquisition_Noise_removal_Edge_Detection_Methods_in_Image_Processing_Using_Matlab_for_Prawn_Species_Identification
 
 The flowchart illustrates a sequence of steps in digital image processing: beginning with the acquisition of an image, it undergoes noise removal to eliminate unwanted variations. The image is then converted to grayscale to simplify processing. Edge detection identifies object boundaries, followed by image segmentation to isolate distinct elements within the image. Alongside, image enhancement improves visual quality, aiding in the segmentation's effectiveness. These stages collectively transform raw image data into a format suitable for analysis and interpretation.
 
 In our tutorial, we will explore three working principles of digital image processing using OpenCV tutorials: Changing colorspaces, Image Gradient, and Contours.
 
 ## Tutorials
-### Tutorial 1: Changing colorspcaes
+### Tutorial 1: Changing color-spaces
 
 Understanding color-space conversion begins with how computers recognize images. Images are identified by their dimensions, which are measured in pixels along the width and height. For example, an image that is 500 pixels wide and 400 pixels tall has a total of 200,000 pixels. Each pixel acts as a discrete point in the image, capable of displaying a particular color or intensity. Common representations for these colors and intensities include grayscale, BGR (Blue, Green, Red), and HSV (Hue, Saturation, Value) color spaces.
 
 * Grayscale: Each pixel's value ranges from 0 to 255, where 0 signifies total blackness and 255 represents full whiteness.
 * RGB: Pixels consist of three numbers, each between 0 and 255, indicating the levels of red, green, and blue, respectively.
 * HSV: This color space captures 'hue, saturation, and value.' OpenCV scales hue between 0 to 179 and both saturation and value from 0 to 255.
-- Different software represents color spaces using various scales, reflecting the diversity in design priorities, such as processing efficiency or compatibility with specific standards. 
 
 Image processing requires fixed sequences of operations that are performed at each pixel of an image. The image processor performs the first sequence of operations on the image, pixel by pixel. Once this is fully done, it will begin to perform the second operation, and so on. The output value of these operations can be computed at any pixel of the image.
 
@@ -79,7 +77,7 @@ cv.destroyAllWindows()
 
 Below image shows tracking the blue object:
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/colorspace.jpg" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/blueobject.png" width="700">
 
 This is a simple and basic method in object tracking using color-space conversion in OpenCV. Likewise, we can apply this method for extracting more than one colored object and use image editing.
 
@@ -92,14 +90,14 @@ We will discuss how to calculate image gradients using OpenCV functions: cv.Sobe
 #### 1. Sobel and Scharr Derivatives
 The working principle of image gradient is the calculus of the derivatives in an image. The Sobel operator combines Gaussian smoothing with differentiation, making it robust against noise. It is based on the fact that in the edge area, the pixel intensity shows a “jump” or a high variation of intensity. Getting the first derivative of the intensity, we observe that an edge is characterized by a maximum and the second derivative is zero. From this, we deduce that the second derivative can be used to detect edges. Since images are “2D”, we would need to take the derivative in both dimensions. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Sobel%20Operator.png" width="600">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Sobel%20Operator.png" width="500">
 
-Figure 2. Sober operator, source: https://theailearner.com/tag/scharr-operator/
 
 #### 2. Laplacian Derivatives
 cv.Laplacian() function calculates the Laplacian of the source image by adding up the second x and y derivatives calculate using Sobel operator:
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/laplacian.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/laplacian.png" width="300">
+
 
 ```
 
@@ -126,7 +124,7 @@ plt.title('Sobel Y'), plt.xticks([]), plt.yticks([])
 plt.show()
 
 ```
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/laplacian.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/result.png" width="700">
 
 This image shows that their outputs are different, specifying the direction of derivatives (vertical or horizontal) using the 'yorder' and 'xorder' arguments, respectively. Additionally, the 'ksize' argument lets you define the kernel size. If 'ksize' equals -1, a 3x3 Scharr filter is applied, which typically yields better results than a 3x3 Sobel filter. 
 
@@ -150,6 +148,7 @@ contours, hierarchy = cv.findContours(thresh, cv.RETR_TREE, cv.CHAIN_APPROX_SIMP
 In the cv.findContours() function, the parameters are the source image, contour retrieval mode, and contour approximation method, respectively. This function outputs the contours and their hierarchy, retrieving contours from the binary image through the specified algorithm.
 
 
+
 ## Conclusion
 Image processing emerges as a powerful tool, allowing us to manipulate and analyze digital images effectively. Throughout this tutorial, we explored essential techniques using OpenCV and python, covering color space conversion, image gradients, and contour detection. Starting with color space conversion, we simplified image analysis, while image gradients informed us about intensity changes, crucial for edge detection and object boundary identification. Contour detection allowed us to segment and isolate important features. Continued application of these techniques will empower users to create engaging visualizations and glean insights, enhancing advancements in artificial intelligence, facial recognition, and complex image processing tasks.
 
@@ -163,4 +162,3 @@ https://theailearner.com/tag/scharr-operator/
 5. Rosebrock, A. (2021, April 17). Finding extreme points in contours with opencv. PyImageSearch. https://pyimagesearch.com/2016/04/11/finding-extreme-points-in-contours-with-opencv/ 
 6. automaticaddison, A. (2021, February 28). How to detect and draw contours in images using opencv. Automatic Addison. https://automaticaddison.com/how-to-detect-and-draw-contours-in-images-using-opencv/ 
 7. Simplilearn. (2023, October 11). What is image processing? everything you need to know!. Simplilearn.com. https://www.simplilearn.com/image-processing-article#benefits_of_image_processing 
-

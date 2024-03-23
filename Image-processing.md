@@ -185,7 +185,7 @@ Moreover, we introduced several key image processing techniques crucial for anal
 ‌[4] Mwiti, Derrick. “Essential Pil (Pillow) Image Tutorial (for Machine Learning People).” Neptune.ai, 21 July 2022, neptune.ai/blog/pil-image-tutorial-for-machine-learning. Accessed 13 Mar. 2024.
 
 
-
+**word count: 2231**
 
 
 
