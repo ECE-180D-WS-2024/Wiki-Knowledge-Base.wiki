@@ -5,7 +5,7 @@ Deep learning/Deep neural networks (DNN) are a subset of machine learning that a
 
 You can see that OpenCV processing speeds are comparable to PyTorch and that it is much faster than TensorFlow. 
 
-OpenCV itself doesn’t natively support training DNNs, however, it does allow you to integrate pre-trained deep-learning models. By using the ‘dnn’ module in OpenCV, users can load pre-trained deep learning models from popular frameworks like TensorFlow, Caffe, and PyTorch. Using these libraries, computers can "see" and classify images, something humans can do innately. Using these libraries, computers can "see" and classify images—a feat that comes naturally to humans, bridging the gap between visual perception and machine intelligence. 
+OpenCV itself doesn’t natively support training DNNs, however, it does allow you to integrate pre-trained deep-learning models. By using the ‘dnn’ module in OpenCV, users can load pre-trained deep learning models from popular frameworks like TensorFlow, Caffe, and PyTorch. Using these libraries, computers can "see" and classify images, something humans can do innately. Using these libraries, computers can "see" and classify images—a feat that comes naturally to humans, bridging the gap between visual perception and machine intelligence. In this tutorial, we will explore an example of using OpenCV to classify a simple image. 
 
 # Applications and Implementation of OpenCV DNN 
 The DNN module in OpenCV has an extensive list of features and applications, including but not limited to: 
