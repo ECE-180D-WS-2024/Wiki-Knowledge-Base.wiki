@@ -20,6 +20,7 @@ Figure 2. Effect of higher degree polynomial linear regression on data fitting.
 Often, the relationship between time and stock price is non-linear. By using the equation in Figure 1. we introduce higher degree polynomials to model complex patterns in the data.
 
 ![](https://github.com/lleva07/180DA-warmup/blob/main/linear.jpg)
+
 Figure 3. general multiple linear regression equation.
 
 Using the equation in Figure 3. we can establish a relationship between the dependent variable (e.g. stock price) and multiple independent variables (e.g. trading volume, market capitalization) to see a more generalized effect on the former.
@@ -33,12 +34,14 @@ The ARIMA model is a popular time series forecasting technique. This model is bu
 Diving deeper, the behavior of each component is adjusted through hyperparameter tuning. The p parameter indicates up to what extent the model considers lagged values to perform future predictions, the d parameter determines the frequency of differencing to achieve stationarity, and the q parameter determines the size of the averaging window
 
 ![](https://miro.medium.com/v2/resize:fit:1400/1*H2tmwTA1cZYQ7h4TPNdQkA.png)
+
 Figure 4. ARIMA model on stock data
 
 Overall, the ARIMA model is strongly suited for short term trades based solely off of historical market data. Consequently, it is vulnerable to market sentiment that may arise from news such as trades embargoes, resource shortages, etc.
 
 ### iii. Long Short Term Memory (LSTM) Model
 ![](https://miro.medium.com/v2/resize:fit:1400/1*7cMfenu76BZCzdKWCfBABA.png)
+
 Figure 5. LSTM architecture
 
 The LSTM falls under the realm of both time forecasting and deep learning. LSTMs are built off of recurrent neural network(RNN) 
@@ -47,6 +50,7 @@ architecture. What differentiates this model from RNNs is the presence of memory
 
 ### iv. Deep Q-Networks (DQN)
 ![](https://miro.medium.com/v2/resize:fit:1300/1*7YaeVSDiv9kg7B69GxbTWA.png)
+
 Figure 6. Deep Q-Network architecture
 
 The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind the DQN model is that it uses an agent to continuously interact within a specified environment. Furthermore, it uses the concepts of states to analyze its relative situation within the environment and a Q-function to approximate the most ideal action given a certain state. Based on this action, the agent adopts a reinforcement learning approach to either reward or penalize the model based on the action adopted. To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. As such, the DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the development of such models are computationally expensive and time consuming to implement.
@@ -73,3 +77,4 @@ In order to capitalize on these strengths, it is recommended that further invest
 
 [8] https://towardsdatascience.com/lstm-recurrent-neural-networks-how-to-teach-a-network-to-remember-the-past-55e54c2ff22e
 
+[9] https://towardsdatascience.com/deep-q-networks-theory-and-implementation-37543f60dd67
