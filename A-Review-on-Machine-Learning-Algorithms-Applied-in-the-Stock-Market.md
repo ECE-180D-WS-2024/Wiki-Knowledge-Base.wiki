@@ -30,8 +30,6 @@ The ARIMA model is a popular time series forecasting technique. This model is bu
 2. Integrated (d): converts the times series data to a stationary format through differencing each data point
 3. Moving Average (q): eliminates noise to better visualize the overall stock trend
 
-Diving deeper, the behavior of each component is adjust through hyperparameter tuning. The p-value dictates up to what extent the model considers past values, the q-value considers up to what degree we perform the differencing, and the d-value is responsible for evaluating up to what extent we average values.
-
 Diving deeper, the behavior of each component is adjusted through hyperparameter tuning. The p parameter indicates up to what extent the model considers lagged values to perform future predictions, the d parameter determines the frequency of differencing to achieve stationarity, and the q parameter determines the size of the averaging window
 
 ![](https://miro.medium.com/v2/resize:fit:1400/1*H2tmwTA1cZYQ7h4TPNdQkA.png)
@@ -44,10 +42,13 @@ Overall, the ARIMA model is strongly suited for short term trades based solely o
 Figure 5. LSTM architecture
 
 The LSTM falls under the realm of both time forecasting and deep learning. LSTMs are built off of recurrent neural network(RNN) 
-architecture. As seen in Figure 5, 
-However, what differentiates this model from RNNs is the presence of memory cells that are ideal for learning long term dependencies in market data. Consequently, LSTMs are computationally expensive arising from the fact that they require large datasets to properly learn complex trends in market data. Moreover, this model is easily overfitted depending on the architecture complexity.
+architecture. What differentiates this model from RNNs is the presence of memory cells that are ideal for learning long term dependencies in market data. As seen in Figure 5, the LSTM possesses multiple sigmoid and tanh activation functions for determining which dependencies are stored and forgotten for future forecasting. In general, deep learning algorithms require large datasets and tuning multiple hyperparameters. Moreover, poor hyperparameter tuning leads to unnecessarily higher computational costs and overfitting.
+
 
 ### iv. Deep Q-Networks (DQN)
+![](https://miro.medium.com/v2/resize:fit:1300/1*7YaeVSDiv9kg7B69GxbTWA.png)
+Figure 6. Deep Q-Network architecture
+
 The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind the DQN model is that it uses an agent to continuously interact within a specified environment. Furthermore, it uses the concepts of states to analyze its relative situation within the environment and a Q-function to approximate the most ideal action given a certain state. Based on this action, the agent adopts a reinforcement learning approach to either reward or penalize the model based on the action adopted. To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. As such, the DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the development of such models are computationally expensive and time consuming to implement.
 
 
