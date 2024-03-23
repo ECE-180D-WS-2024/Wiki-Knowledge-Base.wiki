@@ -23,7 +23,7 @@ Often, the relationship between time and stock price is non-linear. By using the
 
 Figure 3. general multiple linear regression equation.
 
-Using the equation in Figure 3. we can establish a relationship between the dependent variable (e.g. stock price) and multiple independent variables (e.g. trading volume, market capitalization) to see a more generalized effect on the former.
+Using the equation in Figure 3. we can establish a relationship between the dependent variable (e.g. stock price) and multiple independent variables (e.g. trading volume, market capitalization) to see a more generalized effect on the dependent variable.
 
 ### ii. Autoregressive Integrated Moving Average Model (ARIMA)
 The ARIMA model is a popular time series forecasting technique. This model is built on 3 key components: 
@@ -53,15 +53,15 @@ architecture. What differentiates this model from RNNs is the presence of memory
 
 Figure 6. Deep Q-Network architecture
 
-The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind a DQN model is that it trains an agent to learn an optimal policy within a specified environment. For simplicity, we model the stock market using the following data: closing prices and time. At each step, the agent receives an observation from its current environment. From there, it utilizes a neural network to approximate the q-value of different actions. Using this prediction, the model develops the most ideal policy for various cases. If the agent made a winning trade, we reward it and vice-versa. 
+The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind a DQN model is that it trains an agent to learn an optimal policy within a specified environment. For simplicity, we model the stock market using the following data: closing prices and time. At each step, the agent receives an observation from its current environment. From there, it utilizes a neural network to approximate the q-value of different actions. Using this prediction, the model develops the most ideal policy for interacting with different states. Using this optimal policy, stock traders can fully automate their trading process by integrating it with a trading account API such as Alpaca API.
 
-To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. As such, the DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the development of such models are computationally expensive and time consuming to implement.
+To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. The DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the complexness of DQN architecture requires the trader to be well-versed on machine learning algorithms. As such, the development of DQNs are computationally expensive and time consuming.
 
 
 ## III. Conclusion
-The review of the various approaches has explored the application of machine learning algorithms in the stock market. From the simplicity of linear regression to the complex and robust nature of deep q-networks, each algorithm has offered their own unique strengths and limitations towards market analysis. 
-In order to capitalize on these strengths, it is recommended that further investigation be done on the implementation of hybrid or combination models to address the weaknesses of certain models. Aside from this, research on architecture optimization arising from this hybrid model must be done in order to effectively implement these new approaches to market analysis.
+The review of the various approaches has explored the nuances of using each machine learning algorithm in the stock market. From the simplicity of linear regression to the complex and robust nature of deep q-networks, each algorithm offers their own unique strengths and limitations toward market analysis. 
 
+For traders that have a deep understanding of machine learning algorithms, deep q-networks are the most ideal due to their capability to consider multiple scenarios in the stock market. 
 ## References:
 [1] https://www.investopedia.com/terms/a/autoregressive-integrated-moving-average-arima.asp
 
