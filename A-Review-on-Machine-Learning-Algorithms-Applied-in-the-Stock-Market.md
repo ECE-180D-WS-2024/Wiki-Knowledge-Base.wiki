@@ -1,5 +1,6 @@
+word count: 823
 ## I. Introduction
-The use of historical stock market data is essential to making informed trades. Exchanges such as NASDAQ possess historical records on stock movements of various companies every since its foundation during the 1970s. This information was essential for traders reliant on charting and the use of technical indicators. 
+The use of historical stock market data is essential to making informed trades. Exchanges such as NASDAQ possess historical records on stock movements of various companies ever since its foundation during the 1970s. This information was essential for traders reliant on charting and the use of technical indicators. 
 
 In this modern age, market participants are able to execute near-instantaneous trades through online brokerage accounts. The outcomes of various trades are dictated by the participant’s ability to effectively analyze fluctuating data and execute trades in a matter of seconds. 
 
@@ -55,7 +56,7 @@ Figure 6. Deep Q-Network architecture
 
 The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind a DQN model is that it trains an agent to learn an optimal policy within a specified environment. For simplicity, we model the stock market using the following data: closing prices and time. At each step, the agent receives an observation from its current environment. From there, it utilizes a neural network to approximate the q-value of different actions. Using this prediction, the model develops the most ideal policy for interacting with different states. Using this optimal policy, stock traders can fully automate their trading process by integrating it with a trading account API such as Alpaca API.
 
-To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. The DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the complexness of DQN architecture requires the trader to be well-versed on machine learning algorithms. As such, the development of DQNs are computationally expensive and time consuming.
+To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. The DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the complexity of DQN architecture requires the trader to be well-versed in machine learning algorithms. As such, the development of DQNs is computationally expensive and time consuming.
 
 
 ## III. Conclusion
