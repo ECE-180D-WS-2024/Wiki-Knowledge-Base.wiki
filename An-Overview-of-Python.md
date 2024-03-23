@@ -1,0 +1,6 @@
+# An Overview of Python
+## Introduction:
+Python is one of the most used programming languages today, with over 17 million users across the globe. However, as large as this user base is, there are still many people who do not know the syntax, advantages, and disadvantages of using Python. As such, this article will give an overview of coding the most basic Python scripts, as well as when and why to use Python.
+
+## History:
+Python was developed by the Dutch programmer Guido Van Rossam in 1991 due to his frustrations with the programming language ABC (Munro 2024). When Python was being developed, its key features included it being an object-oriented language, a high-level language, and executable without the use of a compiler. For clarification, an object-oriented language is designed around objects, which are instances of a class that correspond to either real-world objects or abstract entities (Gillis 2021). Additionally, a high-level programming language is one that is portable, maintainable, and easier for programmers to understand and debug, in exchange for programmers having less control over memory management and efficiency (Beal 2022). These user-friendly characteristics show that Python was developed to be a language with simplicity and a good user experience.
