@@ -8,7 +8,7 @@ By utilizing machine learning algorithms such as regression-based models, time-s
 
 ## II. Machine Learning Algorithms for Stock Market Prediction
 
-# Linear Regression Model
+# i. Linear Regression Model
 The linear regression is one of the simplest machine learning algorithms used in the stock market. The fundamental points are that this algorithm uses a regression equation to establish a linear relationship between dependent and independent variables to visualize general trends. 
 
 ![](https://github.com/lleva07/180DA-warmup/blob/main/linear2.jpg)
@@ -24,19 +24,24 @@ Figure 3. general multiple linear regression equation.
 
 Using the equation in Figure 3. we can establish a relationship between the dependent variable (e.g. stock price) and multiple independent variables (e.g. trading volume, market capitalization) to see a more generalized effect on the former.
 
-# Autoregressive Integrated Moving Average Model (ARIMA)
+# ii. Autoregressive Integrated Moving Average Model (ARIMA)
 The ARIMA model is a popular time series forecasting technique. This model is built on 3 key components: 
-1. Autoregression models current values as a function of previous values
+1. Autoregression models current values as a function of its previous values
 2. Integrated converts the times series data to a stationary format through differencing each data point
 3. Moving Average eliminates noise to better visualize the overall stock trend
+
+
 ![](https://miro.medium.com/v2/resize:fit:1400/1*H2tmwTA1cZYQ7h4TPNdQkA.png)
-Figure 4. ARIMA model
+Figure 4. ARIMA model on stock data
+
 Overall, the ARIMA model is strongly suited for short term trades based solely off of historical market data. Consequently, it is vulnerable to market sentiment that may arise from news such as trades embargoes, resource shortages, etc.
-# Deep Q-Networks (DQN)
+
+# iii. Long Short Term Memory (LSTM) Model
+The “Long Short Term Memory” falls under the realm of both time forecasting and deep learning. LSTMs are built off of recurrent neural network(RNN) architecture. However, what differentiates this model from RNNs is the presence of memory cells that are ideal for learning long term dependencies in market data. Consequently, LSTMs are computationally expensive arising from the fact that they require large datasets to properly learn complex trends in market data. Moreover, this model is easily overfitted depending on the architecture complexity.
+
+# iv. Deep Q-Networks (DQN)
 The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind the DQN model is that it uses an agent to continuously interact within a specified environment. Furthermore, it uses the concepts of states to analyze its relative situation within the environment and a Q-function to approximate the most ideal action given a certain state. Based on this action, the agent adopts a reinforcement learning approach to either reward or penalize the model based on the action adopted. To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. As such, the DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the development of such models are computationally expensive and time consuming to implement.
 
-# Long Short Term Memory (LSTM) Model
-The “Long Short Term Memory” falls under the realm of both time forecasting and deep learning. LSTMs are built off of recurrent neural network(RNN) architecture. However, what differentiates this model from RNNs is the presence of memory cells that are ideal for learning long term dependencies in market data. Consequently, LSTMs are computationally expensive arising from the fact that they require large datasets to properly learn complex trends in market data. Moreover, this model is easily overfitted depending on the architecture complexity.
 
 ## III. Conclusion
 The review of the various approaches has explored the application of machine learning algorithms in the stock market. From the simplicity of linear regression to the complex and robust nature of deep q-networks, each algorithm has offered their own unique strengths and limitations towards market analysis. 
