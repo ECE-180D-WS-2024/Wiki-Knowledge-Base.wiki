@@ -77,7 +77,7 @@ cv.destroyAllWindows()
 
 Below image shows tracking the blue object:
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/blueobject.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/blueobject.png" width="700">
 
 This is a simple and basic method in object tracking using color-space conversion in OpenCV. Likewise, we can apply this method for extracting more than one colored object and use image editing.
 
@@ -90,13 +90,13 @@ We will discuss how to calculate image gradients using OpenCV functions: cv.Sobe
 #### 1. Sobel and Scharr Derivatives
 The working principle of image gradient is the calculus of the derivatives in an image. The Sobel operator combines Gaussian smoothing with differentiation, making it robust against noise. It is based on the fact that in the edge area, the pixel intensity shows a “jump” or a high variation of intensity. Getting the first derivative of the intensity, we observe that an edge is characterized by a maximum and the second derivative is zero. From this, we deduce that the second derivative can be used to detect edges. Since images are “2D”, we would need to take the derivative in both dimensions. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Sobel%20Operator.png" width="600">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Sobel%20Operator.png" width="500">
 
 
 #### 2. Laplacian Derivatives
 cv.Laplacian() function calculates the Laplacian of the source image by adding up the second x and y derivatives calculate using Sobel operator:
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/laplacian.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/laplacian.png" width="300">
 
 
 ```
@@ -124,7 +124,7 @@ plt.title('Sobel Y'), plt.xticks([]), plt.yticks([])
 plt.show()
 
 ```
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/result.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/result.png" width="700">
 
 This image shows that their outputs are different, specifying the direction of derivatives (vertical or horizontal) using the 'yorder' and 'xorder' arguments, respectively. Additionally, the 'ksize' argument lets you define the kernel size. If 'ksize' equals -1, a 3x3 Scharr filter is applied, which typically yields better results than a 3x3 Sobel filter. 
 
@@ -148,6 +148,7 @@ contours, hierarchy = cv.findContours(thresh, cv.RETR_TREE, cv.CHAIN_APPROX_SIMP
 In the cv.findContours() function, the parameters are the source image, contour retrieval mode, and contour approximation method, respectively. This function outputs the contours and their hierarchy, retrieving contours from the binary image through the specified algorithm.
 
 
+
 ## Conclusion
 Image processing emerges as a powerful tool, allowing us to manipulate and analyze digital images effectively. Throughout this tutorial, we explored essential techniques using OpenCV and python, covering color space conversion, image gradients, and contour detection. Starting with color space conversion, we simplified image analysis, while image gradients informed us about intensity changes, crucial for edge detection and object boundary identification. Contour detection allowed us to segment and isolate important features. Continued application of these techniques will empower users to create engaging visualizations and glean insights, enhancing advancements in artificial intelligence, facial recognition, and complex image processing tasks.
 
@@ -161,4 +162,3 @@ https://theailearner.com/tag/scharr-operator/
 5. Rosebrock, A. (2021, April 17). Finding extreme points in contours with opencv. PyImageSearch. https://pyimagesearch.com/2016/04/11/finding-extreme-points-in-contours-with-opencv/ 
 6. automaticaddison, A. (2021, February 28). How to detect and draw contours in images using opencv. Automatic Addison. https://automaticaddison.com/how-to-detect-and-draw-contours-in-images-using-opencv/ 
 7. Simplilearn. (2023, October 11). What is image processing? everything you need to know!. Simplilearn.com. https://www.simplilearn.com/image-processing-article#benefits_of_image_processing 
-
