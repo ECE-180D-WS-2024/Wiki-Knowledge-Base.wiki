@@ -1,15 +1,21 @@
 ## I. Introduction
-The stock market has always been highly data-driven in order to make substantial profits. Exchanges such as NASDAQ possess historical records on stock movements of various companies ever since its foundation during the 1970s. As such, this information was highly valuable for traders employing trading strategies reliant on charting and the use of technical indicators.
+The use of historical stock market data is essential to making informed trades. Exchanges such as NASDAQ possess historical records on stock movements of various companies every since its foundation during the 1970s. This information was essential for traders reliant on charting and the use of technical indicators. 
 
-In this modern age, market participants are able to execute near-instantaneous trades through online brokerage accounts. The outcomes of various trades may very well be dictated by the participant’s ability to effectively analyze fluctuating data and execute trades in a matter of seconds. Therefore, the development of quick, robust, and technically advanced approaches to stock market trading are needed. As such, the application of machine learning algorithms is exactly what is needed to execute high frequency trades.
+In this modern age, market participants are able to execute near-instantaneous trades through online brokerage accounts. The outcomes of various trades are dictated by the participant’s ability to effectively analyze fluctuating data and execute trades in a matter of seconds. 
 
-This article aims to evaluate the application of various machine learning algorithms in the stock market such as regression-based models, time series forecasting models, and deep learning models.
+By utilizing machine learning algorithms such as regression-based models, time-series forecasting models, and deep learning models, traders are better equipped to execute highly profitable trades.
 
 
 ## II. Machine Learning Algorithms for Stock Market Prediction
 
 # Linear Regression Model
-The “Linear Regression” is one of the simplest machine learning algorithms used in the stock market. The fundamental points are that this algorithm uses a regression equation to establish a linear relationship between dependent and independent variables to visualize general trends. Depending on the type of analysis being performed, the introduction of multiple independent variables(e.g. Trading volume, market capitalization) to see a more generalized effect towards the dependent variable(e.g stock price). Despite this, the downside of this model is that it may be harder to model complex patterns that may arise from non-linear trends within the dataset.
+The linear regression is one of the simplest machine learning algorithms used in the stock market. The fundamental points are that this algorithm uses a regression equation to establish a linear relationship between dependent and independent variables to visualize general trends. 
+
+$$
+y = a_{0} + a_{1}x_{1} + a_{2}x_{1}^{2} + \ldots + a_{n}x_{1}^{n}
+$$
+
+Figure 1. general polynomial linear regression equation for n degrees
 
 # Autoregressive Integrated Moving Average Model (ARIMA)
 The ARIMA model is a popular time series forecasting technique. This model is built on 3 key components: Autoregression which models how current values are dependent on past values, Integrated converts the time series data to a stationary format to better understand underlying trends, Moving Average which eliminates noise from outliers to better visualize a stock trend. Overall, the ARIMA model is strongly suited for short term trades based solely off of historical market data. Consequently, it is vulnerable to market sentiment that may arise from news such as trade embargoes, resource shortages, etc.
