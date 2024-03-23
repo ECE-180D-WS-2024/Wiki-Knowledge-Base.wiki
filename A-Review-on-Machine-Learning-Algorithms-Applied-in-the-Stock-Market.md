@@ -11,7 +11,7 @@ By utilizing machine learning algorithms such as regression-based models, time-s
 # Linear Regression Model
 The linear regression is one of the simplest machine learning algorithms used in the stock market. The fundamental points are that this algorithm uses a regression equation to establish a linear relationship between dependent and independent variables to visualize general trends. 
 
-<p>This is an example equation: \( y = a_{0} + a_{1}x_{1} + a_{2}x_{1}^{2} + \ldots + a_{n}x_{1}^{n} \)</p>
+
 Figure 1. general polynomial linear regression equation for n degrees
 
 ![](https://miro.medium.com/v2/resize:fit:1400/1*zOl_ztYqnzyWRkBffeOsRQ.png)
@@ -27,8 +27,13 @@ Figure 3. general multiple linear regression equation.
 Using the equation in Figure 3. we can establish a relationship between the dependent variable (e.g. stock price) and multiple independent variables (e.g. trading volume, market capitalization) to see a more generalized effect on the former.
 
 # Autoregressive Integrated Moving Average Model (ARIMA)
-The ARIMA model is a popular time series forecasting technique. This model is built on 3 key components: Autoregression which models how current values are dependent on past values, Integrated converts the time series data to a stationary format to better understand underlying trends, Moving Average which eliminates noise from outliers to better visualize a stock trend. Overall, the ARIMA model is strongly suited for short term trades based solely off of historical market data. Consequently, it is vulnerable to market sentiment that may arise from news such as trade embargoes, resource shortages, etc.
-
+The ARIMA model is a popular time series forecasting technique. This model is built on 3 key components: 
+1. Autoregression models current values as a function of previous values
+2. Integrated converts the times series data to a stationary format through differencing each data point
+3. Moving Average eliminates noise to better visualize the overall stock trend
+![](https://miro.medium.com/v2/resize:fit:1400/1*H2tmwTA1cZYQ7h4TPNdQkA.png)
+Figure 4. ARIMA model
+Overall, the ARIMA model is strongly suited for short term trades based solely off of historical market data. Consequently, it is vulnerable to market sentiment that may arise from news such as trades embargoes, resource shortages, etc.
 # Deep Q-Networks (DQN)
 The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind the DQN model is that it uses an agent to continuously interact within a specified environment. Furthermore, it uses the concepts of states to analyze its relative situation within the environment and a Q-function to approximate the most ideal action given a certain state. Based on this action, the agent adopts a reinforcement learning approach to either reward or penalize the model based on the action adopted. To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. As such, the DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the development of such models are computationally expensive and time consuming to implement.
 
