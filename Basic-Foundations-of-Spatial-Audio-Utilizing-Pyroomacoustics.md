@@ -145,6 +145,7 @@ Full Example Code
         fs, audio = wavfile.read(audio)
         sd.play(audio, fs)
         sd.wait()
+```
 
 Works Cited
 1. https://www.quora.com/Audiophiles-How-does-spatial-audio-work
