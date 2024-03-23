@@ -3,14 +3,16 @@
 Have you ever wished that you could refer back to every past version of a file you are working on? Or have you wished that you and your collaborators had an easy way to merge your respective edits into one file? If so, what you are wishing for is a version control system. A version control system tracks and manages changes to files over time, and it is commonly used by software developers to refer back to past versions of the same files and to collaborate on projects. In this article, we will introduce the concept of version control, the version control system Git, and a major hosting platform of Git repositories, GitHub. This article will also explain some useful commands to help you get started with using Git and GitHub. 
 
 ## Idea Behind Git: Version Control
-Version control is the practice of logging and managing changes made to a file or a set of files, either by one person or by multiple people. Oftentimes in software development, it is useful to look at previous versions, keep track of reasons of changes, potentially roll back to a previous version if desired, and much more. We will discuss how version control and Git is useful for project collaboration later in this article. For now, we will focus on local version control: managing changes on a single computer.  
-When only looked at locally, Git has a rather simple model: it maintains a database of every version a file has had. Each version in this database is called a "commit", which contains a snapshot of the file at the time the commit was made. Looking back at each commit allows the user to see the entire state of the file at the time the commit was created, as opposed to only seeing what changed between the last commit and this one.  
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/local_vc.png" width="500">
+Version control is the practice of logging and managing changes made to a file or a set of files, either by one person or by multiple people. Oftentimes in software development, it is useful to look at previous versions, keep track of reasons for changes, potentially roll back to a previous version if desired, and much more [1]. First, we will focus on local version control: managing changes on a single computer.  
+When only looked at locally, Git has a rather simple model: it maintains a database of every version a file has had [2]. Each version in this database is called a "commit", which contains a snapshot of the file at the time the commit was made. Looking back at each commit allows the user to see the entire state of the file at the time the commit was created, as opposed to only seeing what changed between the last commit and this one.  
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/local_vc.png" width="500">  
+*Figure 1. Local version control*
 
 There are several steps necessary to creating a commit in Git. When a file is newly added or modified, it is added to the working directory, or the working tree. For Git to track the changes made to the file, the user needs to explicitly tell it to. To do this, we add the file to the staging area, which contains only the changes that the we want to have in our next commit. The changes in the staging area can then be committed and permanently stored as a snapshot in the Git repository. They become another version history that we can visit later.  
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/three_states.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/three_states.png" width="500">  
+*Figure 2. The three areas that a change can live in*
 
-An advantage of this design is the flexibility of controlling what is in each commit. Since a commit only includes what is added to the staging area, the user can group their changes into many different commits, allowing more freedom to organize commit history in a logical way. 
+An advantage of this design is the flexibility of controlling what is in each commit. Since a commit only includes what is added to the staging area, the user can group their changes into many different commits, allowing more freedom to organize commit history in a logical way [3]. 
 
 ## Scenario 1: Using Git Locally
 Suppose that after hearing about the amazing capabilities of Git, you decide to create a Git repository on your computer to track the changes you make to a project. Here are a few steps that would help you get started.  
@@ -34,18 +36,19 @@ If you want to learn the state of your working tree at any time, you can run
 
     git status
 
-to see what files are modified and what files are staged. 
+to see what files are modified and what files are staged [4]. 
 
 
 ## GitHub and Git Repository Collaboration 
-So far, we have covered how to use Git to track changes made on one computer. In fact, Git is much more powerful than just local version control. When there are multiple collaborators involved in the same project, they can leverage the Git's distributed version control system. 
+So far, we have covered how to use Git to track changes made on one computer. Git is much more powerful than just local version control. When there are multiple collaborators involved in the same project, they can leverage the Git's distributed version control system. 
 In the distributed version control model, multiple machines have the full repository and its version history locally. This allows many people to work on the same repository on their own machines while having access to the changes everyone made. Under this model, copies of the project still exist in case any machine fails and loses its local copy.  
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/distributed_vc.png" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/distributed_vc.png" width="500">  
+*Figure 3. Distributed version control*
 
 GitHub is a popular platform that hosts Git repositories. It is a web-based platform where developers can upload their repositories and also view or contribute to other people's repositories. 
 
 ## Scenario 2: Collaborating Using GitHub
-Suppose your friend likes the project you were tracking using Git in Scenario 1, and they would like to work on it with you and host the project on GitHub. After you both create a GitHub account, you would need to first push your repository from Scenario 1 to a GitHub repository. To do this, you need to specify a GitHub path for you remote repository: 
+Suppose your friend likes the project you were tracking using Git in Scenario 1, and they would like to work on it with you and host the project on GitHub. After you both [create a GitHub account](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github), you would need to first push your repository from Scenario 1 to a GitHub repository. To do this, you need to specify a GitHub path for you remote repository: 
 
     git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY-NAME.git
 
@@ -64,17 +67,18 @@ After your friend is ready to share their edits with you, they can make their ch
     git pull
 
 This command updates your local repository with the new changes that is on the remote repository.  
-It is usually good practice to always run `git pull` before making changes to your local repository. This is to make sure you are editing on the latest version of your project and to avoid conflicts when merging your edits with your friends'. 
+It is usually good practice to run `git pull` before making changes to your local repository. This is to make sure you are editing on the latest version of your project and to avoid conflicts when merging your edits with your friends'. 
 
 ## Conclusion 
-In this article, we covered the concepts of local and distributed version control, basics of Git and GitHub, and some simple commands to use them. Some key takeaways of this article include: 
-- Git is a distributed version control system that allows developers to track the history of a project made by multiple collaborators
-- Git repositories can be hosted on platforms like GitHub to allow remote storage and collaboration 
-- There are numerous Git commands on the command line that allow users to fully access the various functionalities of Git. 
+In this article, we covered the concepts of local and distributed version control, basics of Git and GitHub, and some simple commands to use them. We learned that Git is a distributed version control system that allows developers to track the history of a project made by multiple collaborators. In addition to existing in individual computers, Git repositories can be hosted on platforms like GitHub to allow remote storage and collaboration. We also introduced some basic commands that allow you and your collaborators to start using Git.  
+Git has much more functionalities, and this article only serves as the beginning of your Git-learning process. To fully access the powers of Git, there remain numerous commands and design goals to discover. If you are interested in learning more, we recommend checking out the additional resources below. 
+
+## Additional Resources
+- [Pro Git Book](https://git-scm.com/book/en/v2): This book details almost everything you can learn about Git, from the commands to use it efficiently to the underlying internals that allow Git to happen.
+- [Git Documentation](https://git-scm.com/docs/git): This is the documentation of Git on the command line. Almost every Git command that exists and the ways to use them can be found on this page. 
 
 ## References 
 [1] “Version control (GIT),” Version Control (Git), https://missing.csail.mit.edu/2020/version-control/ (accessed Feb. 9, 2024).  
-[2] “About git,” GitHub Docs, https://docs.github.com/en/get-started/using-git/about-git (accessed Feb. 9, 2024).  
-[3] S.  Chacon and B. Straub, “Pro Git Book,” Git, https://git-scm.com/book/en/v2 (accessed Feb. 9, 2024).  
-[4] “About,” Git, https://git-scm.com/about/ (accessed Feb. 9, 2024).  
-[5] “Git documentation,” Git, https://git-scm.com/docs/git (accessed Feb. 9, 2024).  
+[2] “1.1 Getting Started - About Version Control,” Git, https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control (accessed Mar. 21, 2024). 
+[3] “About,” Git, https://git-scm.com/about/staging-area (accessed Mar. 21, 2024). 
+[4] “About git,” GitHub Docs, https://docs.github.com/en/get-started/using-git/about-git (accessed Feb. 9, 2024). 
