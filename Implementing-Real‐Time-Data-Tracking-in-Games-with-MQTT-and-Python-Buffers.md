@@ -1,137 +1,17 @@
 # Introduction
-Have you ever poured hours into a game, only to lose all your progress when the power goes out?  Unfortunately, this was a frequent occurrence in the past. But fear not, intrepid gamer! With advancements like Python and MQTT, we can now create games that remember your every move, ensuring your victories (and defeats) are never lost. In this article, we'll explore how to use data buffers and MQTT to make sure your game remembers you, even if your dog accidentally pulls the plug! Buckle up, and let's dive into the world of persistent player data with Python!
+Have you ever poured hours into a game, only to lose all your progress when the power goes out?  Unfortunately, this was a frequent occurrence in the past. But fear not, intrepid gamer! With advancements like Python and MQTT, we can now create games that remember your every move, ensuring your victories (and defeats) are never lost. In this article, we'll explore how to use data buffers and MQTT to make sure your game remembers you, even if your dog accidentally pulls the plug! Data buffers will be the way to save our game in the form of python data structures and MQTT will be the avenue to which we save it to a local server for peristent memory. MQTT is our lightweight protovol desinged for efficient communication betwee devices, such as a computer playing a game and a local server. Buckle up, and let's dive into the world of persistent player data with Python!
 
 ## On MQTT
-Before diving into data buffers, let's talk briefly about MQTT (Message Queuing Telemetry Transport). [MQTT](https://mqtt.org/) is a lightweight messaging protocol commonly used in internet of things (IoT) applications and game development. In our game, MQTT will act as a communication bridge between players and a central server. Players' data which is buffered temporarily on their devices will be published to MQTT topics, allowing real-time updates and efficient data exchange between players and the server. This is where our Python code and carefully chosen data structures come in - they'll handle the temporary storage and management of data before it's published through MQTT or saved to a persistent storage. If the players system involuntarely disconnects, their game data can be saved through MQTT's on_disconnect() function. This allows the game state to be saved avoiding unwanted headaches. MQTT has many more applications and those details might bog down our use of it here. So, if you are interested in those fine details, please refer to references at the bottom of this wiki page. To recap, MQTT will be the bridge that connects our players and their data and acts as a barrier to save player data. This data will be our player attributes, accolades, scores, and settings.
+[MQTT](https://mqtt.org/) is a lightweight messaging protocol commonly used in internet of things (IoT) applications and game development. In our game, MQTT will act as a communication bridge between players and a central server. Players' data which is buffered temporarily on their devices will be published to MQTT topics, allowing real-time updates and efficient data exchange between players and the server. This is where our Python code and carefully chosen data structures come in - they'll handle the temporary storage and management of data before it's published through MQTT or saved to a persistent storage. If the players system involuntarely disconnects, their game data can be saved through MQTT's on_disconnect() function. This allows the game state to be saved avoiding unwanted headaches. MQTT will be the bridge that connects our players and their data acting as a barrier to protect our player's attributes, accolades, scores, and settings. To reiterate, MQTT serves as the crucial communication bridge between players and the central server in our game. Leveraging Python alongside MQTT ensures efficient data exchange and seamless storage of player progress, safeguarding against interruptions like power outages or network instability. Through MQTT's on_disconnect() function, player data is securely saved, guaranteeing a hassle-free gaming experience.
 
 ## What are Data Buffers?
 In our Python game, we'll use software-based data structures as temporary buffers to store player data before sending it to a persistent storage or broadcasting it with MQTT. Key structures include lists to hold individual player scores and queues to manage data flow for processing or transmission. These buffers allow us to collect and manage data before permanently saving it or sharing it with other players, ensuring smooth gameplay even if network issues or other events occur. To illustrate how this would be implemented, its best to use a simple game we all know: Rock, Paper, Scissors: 
 
 ## Example Code
-The following code will be a simplified example which tracks the lifetime wins of a player against the computer. When the player disconnects, the lifetime wins will be saved to a local file which will be opened every time the game is played. The next sections will go into detail analyzing the code.
+To demonstrate the effectiveness of MQTT any pyton data sturctures. We will analyze a simplified coding example which tracks the lifetime wins of a player against the computer. When the player disconnects, the lifetime wins will be saved to a local file which will be opened every time the game is played. The next sections will go into detail analyzing the code.
 
-```python
-# 1. Import necessary libraries
-import paho.mqtt.client as mqtt
-import json
-import random
-import time
-
-# 2. Define data structure to store game data in memory (buffer)
-game_data_buffer = {'human_score': 0, 'AI_score': 0}
-
-# 3. Load existing game data from file
-def load_game_data_from_file():
-    try:
-        with open("game_data.json", "r") as file:
-            return json.load(file)
-    except FileNotFoundError:
-        return {'human_score': 0, 'AI_score': 0}
-
-game_data_buffer = load_game_data_from_file()
-
-# 4. MQTT callbacks
-def on_connect(client, userdata, flags, rc):
-    print("Connected with result code " + str(rc))
-    client.subscribe("game/player_choices")
-
-    # Load existing game data
-    load_game_data_from_file()
-    
-    #display the recovered data
-    recover_game_data()
-
-
-def on_disconnect(client, userdata, rc):
-    if rc != 0:
-        print('Unexpected Disconnect')
-    else:
-        print('Expected Disconnect')
-        # Save game data to file when the client disconnects
-        save_game_data_to_file()
-
-def on_message(client, userdata, msg):
-    player_choices = json.loads(msg.payload.decode())
-    user_choice = player_choices['user_choice']
-    AI_choice = player_choices['AI_choice']
-
-    # Determine the winner and update scores
-    user_score, AI_score = determine_winner(user_choice, AI_choice)
-
-    game_data_buffer['human_score'] += user_score
-    game_data_buffer['AI_score'] += AI_score
-
-    # Display the tally after each round
-    print(f"Human: {user_score} | AI: {AI_score}")
-    print("Lifetime Wins Tally:")
-    print(f"Human: {game_data_buffer['human_score']} | AI: {game_data_buffer['AI_score']}")
-
-    # Update the persistent game data in the file
-    save_game_data_to_file()
-
-# 5. Define functions to handle file writing and reading 
-def save_game_data_to_file():
-    # Save game data to a file (game_data.json)
-    with open("game_data.json", "w") as file:
-        json.dump(game_data_buffer, file)
-
-def recover_game_data():
-    # Display the tally at the start of each round
-    print("Lifetime Wins Tally:")
-    print(f"Human: {game_data_buffer['human_score']} | AI: {game_data_buffer['AI_score']}")
-
-# 6. Function for game logic
-def determine_winner(user_choice, AI_choice):
-    if user_choice == AI_choice:
-        print("It's a tie!")
-        return 0, 0
-    elif (user_choice == 'R' and AI_choice == 'S') or \
-         (user_choice == 'P' and AI_choice == 'R') or \
-         (user_choice == 'S' and AI_choice == 'P'):
-        print("You win!")
-        return 1, 0
-    else:
-        print("AI wins!")
-        return 0, 1
-
-#--------------------------------------------------
-# 7. Create client and begin comms with MQTT
-# Create an MQTT client
-client = mqtt.Client()
-client.on_connect = on_connect
-client.on_disconnect = on_disconnect
-client.on_message = on_message
-
-# Connect to the MQTT broker
-client.connect("mqtt.eclipseprojects.io", 1883, 60)
-
-# 8. Start the MQTT client loop
-client.loop_start()
-
-try:
-    while True:
-        # In a real game, you would have logic to receive player choices and publish them to "game/player_choices" topic
-        # For simplicity, let's assume choices are received from another part of your code
-        user_choice = random.choice(['R', 'P', 'S'])
-        AI_choice = random.choice(['R', 'P', 'S'])
-
-        # Publish player choices to the MQTT topic
-        player_choices = {'user_choice': user_choice, 'AI_choice': AI_choice}
-        client.publish("game/player_choices", json.dumps(player_choices))
-
-        time.sleep(5)  # Sleep for 5 seconds between games
-
-except KeyboardInterrupt:
-    pass
-finally:
-    # Disconnect the MQTT client when the program is interrupted
-    client.loop_stop()
-    client.disconnect()
-
-
-```
 ## Implementing the Code
-The following sub-sections are labeled with a number which corresponds to a section in the code which is shared above. Please refer to the provided code sections as needed. 
+The following sub-sections are labeled with a number which corresponds to a section in the code which is shared in the appendix. Please refer to the provided code sections as needed. 
 
 ### **1. Including Libraries**
 
@@ -198,13 +78,10 @@ MQTT callbacks are specific functions that run under specific circumsatances whe
 
 * on_message(): This function is called anytime a new new message is received through MQTT. In our case, this is called whenever our user inputs their choice for rock, paper, or scissors. Once the input is received, we publish it and then this function is called. The function will read both the players and computers moves, and afterwards call the determine_winner() function which handles the game logic. The important thing to notice is that afterwards, we update our data buffer, print the results to the screen, and then directly save the new data to the file. With each round the file will be overwritten to reflect the new history. This keeps a current scoreboard directly after the results are determined. 
 
-### **5. Reading and Writing data functions**
-These functions are simply used to write and display the data from the files
-
-### **6. Game Logic**
+### **5. Game Logic**
 This function is what handles the game logic. Depending on your application, this may be more complex or simple. For rock paper scissors, this function simply compares the choices of the human user and the computer and determines the winner based off the standard rock, paper, scissors rules. Once the results are determined, it returns the results. 
 
-### **7. Creating a client with MQTT**
+### **6. Creating a client with MQTT**
 ```python
 # Create MQTT Client
 client = mqtt.Client()
@@ -230,9 +107,9 @@ client.connect("mqtt.eclipseprojects.io", 1883, 60)
       - `1883`: The port number on which the MQTT broker is listening.
       - `60`: The keep-alive interval in seconds. It defines the maximum time interval between communications with the broker. If no communication happens within this interval, the broker considers the client disconnected.
 
-In summary, this code initializes an MQTT client, assigns callback functions to handle connection, disconnection, and message events, and then connects the client to an MQTT broker. Once connected, the client will start listening for incoming messages and trigger the appropriate callback functions when events occur.
+This code initializes an MQTT client, assigns callback functions to handle connection, disconnection, and message events, and then connects the client to an MQTT broker. Once connected, the client will start listening for incoming messages and trigger the appropriate callback functions when events occur.
 
-### **8. Starting MQTT client loop**
+### **7. Starting MQTT client loop**
 * Start MQTT Client Loop:
    - `client.loop_start()`: This line starts a background thread that handles the MQTT client's communication loop. The loop allows the client to efficiently process incoming and outgoing messages without blocking the main thread.
 
@@ -242,17 +119,136 @@ In summary, this code initializes an MQTT client, assigns callback functions to 
 * Publish Player Choices to MQTT Topic:
    - Inside the loop, random choices for the player and AI are generated, and a dictionary (`player_choices`) is created. This dictionary is then converted to JSON format and published to the "game/player_choices" topic on the MQTT broker.
 
-* Sleep Between Games:
-   - `time.sleep(5)`: This line pauses the execution of the program for 5 seconds between games. It simulates a delay between rounds.
-
-* Handling KeyboardInterrupt:
-   - `except KeyboardInterrupt:`: This part catches a `KeyboardInterrupt` exception, typically triggered by pressing Ctrl+C. It allows the program to exit gracefully.
-
 * Stop MQTT Client Loop and Disconnect:
    - `client.loop_stop()`: This stops the background thread responsible for the MQTT client's loop.
    - `client.disconnect()`: This disconnects the client from the MQTT broker when the program is interrupted or terminated. 
+
 ## Conclusion
-In the world of gaming, where losing progress can be a frustrating setback, the combination of Python, MQTT, and data buffers proves to be a game-changer. This setup ensures that player data is safeguarded, allowing for uninterrupted gaming experiences. MQTT acts as a reliable communication link, facilitating real-time updates and efficient data exchange between players and a central server. The use of data buffers, illustrated through Python dictionaries, becomes essential for temporarily storing player information before it's transmitted or saved persistently. This, coupled with file operations for loading and saving game data, provides a safety net, ensuring that player progress is preserved, even in the face of unexpected disruptions. Essentially, the incorporation of data buffers not only enhances the reliability of player data but empowers developers to craft games that resiliently withstand unforeseen interruptions, offering players a seamless and enjoyable gaming journey.
+In the world of gaming, where losing progress can be a frustrating setback, the combination of Python, MQTT, and data buffers proves to be a game-changer. This setup ensures that player data is safeguarded, allowing for uninterrupted gaming experiences. MQTT acts as a reliable communication link, facilitating real-time updates and efficient data exchange between players and a central server. The use of data buffers, illustrated through Python dictionaries, becomes essential for temporarily storing player information before it's transmitted or saved persistently. This, coupled with file operations for loading and saving game data, provides a safety net, ensuring that player progress is preserved, even in the face of unexpected disruptions. The incorporation of data buffers not only enhances the reliability of player data but empowers developers to craft games that withstand unforeseen interruptions, offering players a seamless and enjoyable gaming journey. MQTT has many more applications and those details might bog down our use of it here. So, if you are interested in those fine details, please refer to references at the bottom of this wiki page.
+
+## Appendix
+####
+```python
+# 1. Import necessary libraries
+import paho.mqtt.client as mqtt
+import json
+import random
+import time
+
+# 2. Define data structure to store game data in memory (buffer)
+game_data_buffer = {'human_score': 0, 'AI_score': 0}
+
+# 3. Load existing game data from file
+def load_game_data_from_file():
+    try:
+        with open("game_data.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return {'human_score': 0, 'AI_score': 0}
+
+game_data_buffer = load_game_data_from_file()
+
+# 4. MQTT callbacks
+def on_connect(client, userdata, flags, rc):
+    print("Connected with result code " + str(rc))
+    client.subscribe("game/player_choices")
+
+    # Load existing game data
+    load_game_data_from_file()
+    
+    #display the recovered data
+    recover_game_data()
+
+
+def on_disconnect(client, userdata, rc):
+    if rc != 0:
+        print('Unexpected Disconnect')
+    else:
+        print('Expected Disconnect')
+        # Save game data to file when the client disconnects
+        save_game_data_to_file()
+
+def on_message(client, userdata, msg):
+    player_choices = json.loads(msg.payload.decode())
+    user_choice = player_choices['user_choice']
+    AI_choice = player_choices['AI_choice']
+
+    # Determine the winner and update scores
+    user_score, AI_score = determine_winner(user_choice, AI_choice)
+
+    game_data_buffer['human_score'] += user_score
+    game_data_buffer['AI_score'] += AI_score
+
+    # Display the tally after each round
+    print(f"Human: {user_score} | AI: {AI_score}")
+    print("Lifetime Wins Tally:")
+    print(f"Human: {game_data_buffer['human_score']} | AI: {game_data_buffer['AI_score']}")
+
+    # Update the persistent game data in the file
+    save_game_data_to_file()
+
+#. Define functions to handle file writing and reading 
+def save_game_data_to_file():
+    # Save game data to a file (game_data.json)
+    with open("game_data.json", "w") as file:
+        json.dump(game_data_buffer, file)
+
+def recover_game_data():
+    # Display the tally at the start of each round
+    print("Lifetime Wins Tally:")
+    print(f"Human: {game_data_buffer['human_score']} | AI: {game_data_buffer['AI_score']}")
+
+# 5. Function for game logic
+def determine_winner(user_choice, AI_choice):
+    if user_choice == AI_choice:
+        print("It's a tie!")
+        return 0, 0
+    elif (user_choice == 'R' and AI_choice == 'S') or \
+         (user_choice == 'P' and AI_choice == 'R') or \
+         (user_choice == 'S' and AI_choice == 'P'):
+        print("You win!")
+        return 1, 0
+    else:
+        print("AI wins!")
+        return 0, 1
+
+#--------------------------------------------------
+# 6. Create client and begin comms with MQTT
+# Create an MQTT client
+client = mqtt.Client()
+client.on_connect = on_connect
+client.on_disconnect = on_disconnect
+client.on_message = on_message
+
+# Connect to the MQTT broker
+client.connect("mqtt.eclipseprojects.io", 1883, 60)
+
+# 7. Start the MQTT client loop
+client.loop_start()
+
+try:
+    while True:
+        # In a real game, you would have logic to receive player choices and publish them to "game/player_choices" topic
+        # For simplicity, let's assume choices are received from another part of your code
+        user_choice = random.choice(['R', 'P', 'S'])
+        AI_choice = random.choice(['R', 'P', 'S'])
+
+        # Publish player choices to the MQTT topic
+        player_choices = {'user_choice': user_choice, 'AI_choice': AI_choice}
+        client.publish("game/player_choices", json.dumps(player_choices))
+
+        time.sleep(5)  # Sleep for 5 seconds between games
+
+except KeyboardInterrupt:
+    pass
+finally:
+    # Disconnect the MQTT client when the program is interrupted
+    client.loop_stop()
+    client.disconnect()
+
+
+```
+
 ## References
 ####
 1.	https://mqtt.org/
