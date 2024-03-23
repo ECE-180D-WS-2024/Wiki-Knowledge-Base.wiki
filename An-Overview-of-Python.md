@@ -68,3 +68,23 @@ elif a == b:
 else:
   print("a is greater than b")
 ```
+
+As for loops, Python loops continue to execute code repeatedly while a conditional statement is True.
+
+Ex.
+```
+count = 0
+while (count < 3):
+    count = count + 1
+    print(count)
+```
+This is just one type of loop. There are others such as for loops and do while loops that follow the same principle.
+
+## Functions:
+Python functions are reusable pieces of code that can take in arguments, run operations on said arguments, and then return a value (W3Schools 2024). It’s important to note that there are different syntaxes for declaring and running a function, both of which are shown below:
+
+Declaring ex:
+```
+```
+
+```
