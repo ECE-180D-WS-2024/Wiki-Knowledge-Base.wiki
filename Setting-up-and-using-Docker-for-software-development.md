@@ -30,9 +30,9 @@ Containers are often compared to virtual machines (VMs), but they operate differ
 
 For Windows and MacOS, Docker provides Docker Desktop, an easy-to-install application that includes Docker Engine, Docker CLI client, Docker Compose, Docker Content Trust, Kubernetes, and Credential Helper.
 
-- **Windows:** Download the installer from the [Docker Hub](https://hub.docker.com/editions/community/docker-ce-desktop-windows) and follow the installation wizard. Docker Desktop for Windows requires Microsoft Windows 10 Professional or Enterprise 64-bit.
+- **Windows:** Download the installer from the [Docker Hub](https://hub.docker.com/editions/community/docker-ce-desktop-windows) and follow the installation wizard. Docker Desktop for Windows requires Microsoft Windows 10 Professional or Enterprise 64-bit. After installation, you might need to adjust your system's BIOS settings to enable virtualization.
 
-- **MacOS:** Download the installer from the [Docker Hub](https://hub.docker.com/editions/community/docker-ce-desktop-mac) and follow the installation guide. Docker Desktop for Mac requires macOS El Capitan 10.11 or newer.
+- **MacOS:** Download the installer from the [Docker Hub](https://hub.docker.com/editions/community/docker-ce-desktop-mac) and follow the installation guide. Docker Desktop for Mac requires macOS El Capitan 10.11 or newer. Post-installation, Docker will request permission to access your system's resources, like the file system and network.
 
 ### Linux
 
@@ -43,7 +43,7 @@ sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
 
-After installation, you can verify that Docker is installed correctly by running the **`docker --version`** command.
+After installation, you can verify that Docker is installed correctly by running **`docker --version`**.
 
 ## Setting Up Your First Docker Environment
 
@@ -62,6 +62,14 @@ COPY . /app
 RUN pip install flask
 CMD ["python", "app.py"]
 ```
+
+Let's delve deeper into the Dockerfile above:
+
+- **`FROM python:3.8-slim`**: This line specifies the base image. Here, we're using a slim version of Python 3.8, which is lightweight and suitable for our Flask application.
+- **`WORKDIR /app`**: Sets the working directory inside your container. Your application's directory structure will be replicated starting from this location.
+- **`COPY . /app`**: Copies your application code into the container, at the location specified by WORKDIR.
+- **`RUN pip install flask`**: Installs Flask inside the container. You can include a requirements.txt file for more complex applications and use RUN pip install -r requirements.txt.
+- **`CMD ["python", "app.py"]`**: The default command to run when the container starts. Here, it's starting your Flask application.
 
 3. **Build Your Docker Image:** In the directory containing your Dockerfile, run:
 
@@ -93,6 +101,10 @@ services:
   redis:
     image: "redis:alpine"
 ```
+
+The **`docker-compose.yml`** file above defines two services: **`web`** and **`redis`**.
+
+The **`web`** service builds the Dockerfile in the current directory and maps port 5000 on the host to port 5000 in the container, allowing you to access the Flask app via **`http://localhost:5000`**. The **`redis`** service uses a pre-built Redis image from Docker Hub, illustrating how easy it is to integrate third-party services into your application.
 
 To start your application, run **`docker-compose up`** in the same directory as your **`docker-compose.yml`** file.
 
