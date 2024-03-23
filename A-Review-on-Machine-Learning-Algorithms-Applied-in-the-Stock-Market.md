@@ -11,9 +11,7 @@ By utilizing machine learning algorithms such as regression-based models, time-s
 # Linear Regression Model
 The linear regression is one of the simplest machine learning algorithms used in the stock market. The fundamental points are that this algorithm uses a regression equation to establish a linear relationship between dependent and independent variables to visualize general trends. 
 
-$$
-y = a_{0} + a_{1}x_{1} + a_{2}x_{1}^{2} + \ldots + a_{n}x_{1}^{n}
-$$
+<p>This is an example equation: \( y = a_{0} + a_{1}x_{1} + a_{2}x_{1}^{2} + \ldots + a_{n}x_{1}^{n} \)</p>
 Figure 1. general polynomial linear regression equation for n degrees
 
 ![](https://miro.medium.com/v2/resize:fit:1400/1*zOl_ztYqnzyWRkBffeOsRQ.png)
