@@ -48,7 +48,7 @@ firebase serve
 ```
 
 <p align="center">
-  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Joon/image-1.png)" alt="Image 1">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Joon/image-1.png" alt="Image 1">
 </p>
 
 Now, any time during our coding process, we can refresh the url to see our changes. The command firebase serve hosts our webpage locally so that we can guarantee its functionality before the final deployment.
