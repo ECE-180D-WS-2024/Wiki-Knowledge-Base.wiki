@@ -40,6 +40,9 @@ Figure 4. ARIMA model on stock data
 Overall, the ARIMA model is strongly suited for short term trades based solely off of historical market data. Consequently, it is vulnerable to market sentiment that may arise from news such as trades embargoes, resource shortages, etc.
 
 ### iii. Long Short Term Memory (LSTM) Model
+![](https://miro.medium.com/v2/resize:fit:1400/1*7cMfenu76BZCzdKWCfBABA.png)
+Figure 5. LSTM architecture
+
 The “Long Short Term Memory” falls under the realm of both time forecasting and deep learning. LSTMs are built off of recurrent neural network(RNN) architecture. However, what differentiates this model from RNNs is the presence of memory cells that are ideal for learning long term dependencies in market data. Consequently, LSTMs are computationally expensive arising from the fact that they require large datasets to properly learn complex trends in market data. Moreover, this model is easily overfitted depending on the architecture complexity.
 
 ### iv. Deep Q-Networks (DQN)
