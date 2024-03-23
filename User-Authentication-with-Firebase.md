@@ -21,7 +21,7 @@ We begin by creating a new Firebase project:
 
 1. Navigate to https://console.firebase.google.com/ and click "Create a Project"
 2. Choose a name for your project and accept the necessary conditions.
-3. Click Settings -> Project settings -> General -> click the web app symbol under Your apps. ![](Images/Joon)
+3. Click Settings -> Project settings -> General -> click the web app symbol under Your apps. ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Joon/image.png)
 4. Choose an App nickname -> check the box to set up Firebase Hosting and register your app.
 5. Click Use a &lt;script&gt; tag and copy the scripts and save it for later.
 6. Click Project Overview -> Authentication -> Get started -> enable Email/Password and click save.
