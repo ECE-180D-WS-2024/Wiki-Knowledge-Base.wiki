@@ -26,10 +26,13 @@ Using the equation in Figure 3. we can establish a relationship between the depe
 
 ### ii. Autoregressive Integrated Moving Average Model (ARIMA)
 The ARIMA model is a popular time series forecasting technique. This model is built on 3 key components: 
-1. Autoregression models current values as a function of its previous values
-2. Integrated converts the times series data to a stationary format through differencing each data point
-3. Moving Average eliminates noise to better visualize the overall stock trend
+1. Autoregression (p): models current values as a function of its previous values
+2. Integrated (d): converts the times series data to a stationary format through differencing each data point
+3. Moving Average (q): eliminates noise to better visualize the overall stock trend
 
+Diving deeper, the behavior of each component is adjust through hyperparameter tuning. The p-value dictates up to what extent the model considers past values, the q-value considers up to what degree we perform the differencing, and the d-value is responsible for evaluating up to what extent we average values.
+
+Diving deeper, the behavior of each component is adjusted through hyperparameter tuning. The p parameter indicates up to what extent the model considers lagged values to perform future predictions, the d parameter determines the frequency of differencing to achieve stationarity, and the q parameter determines the size of the averaging window
 
 ![](https://miro.medium.com/v2/resize:fit:1400/1*H2tmwTA1cZYQ7h4TPNdQkA.png)
 Figure 4. ARIMA model on stock data
@@ -52,7 +55,7 @@ In order to capitalize on these strengths, it is recommended that further invest
 
 [2] https://www.tensorflow.org/agents/tutorials/0_intro_rl
 
-[3] https://www.investopedia.com/terms/m/movingaverage.asp#:~:text=The%20Bottom%20Line-,A%20moving%20average%20(MA)%20is%20a%20stock%20indicator%20commonly%20used,moving%20average%20indicates%20a%20downtrend
+[3] https://www.investopedia.com/terms/m/movingaverage.asp
 
 [4] https://medium.com/@anishnama20/understanding-lstm-architecture-pros-and-cons-and-implementation-3e0cca194094
 
@@ -62,4 +65,3 @@ In order to capitalize on these strengths, it is recommended that further invest
 
 [7] https://seralouk.medium.com/time-series-forecasting-predicting-stock-prices-using-an-arima-model-627db94590e6
 
-[8] https://www.investopedia.com/terms/m/movingaverage.asp
