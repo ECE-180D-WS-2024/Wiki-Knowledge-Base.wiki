@@ -11,7 +11,8 @@ Analog image processing is performed on continuous signals using physical manipu
 
 In contrast, digital image processing is performed on discrete pixels using computational algorithms. It relies on digital software to manipulate image data. The process involves three key phases: preprocessing, where images are prepared for analysis(like noise reduction or contract enhancement); augmentation and display, which might include adjusting brightness or applying filters; and information extraction, which involves analyzing the image to identify patterns, edges, or specific features. 
 
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Image.jpg" width="500">
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Image.jpg" width="700">
+
 Figure 1. How Image Processing works, Source: https://www.researchgate.net/publication/309242883_Image_Acquisition_Noise_removal_Edge_Detection_Methods_in_Image_Processing_Using_Matlab_for_Prawn_Species_Identification
 
 The flowchart illustrates a sequence of steps in digital image processing: beginning with the acquisition of an image, it undergoes noise removal to eliminate unwanted variations. The image is then converted to grayscale to simplify processing. Edge detection identifies object boundaries, followed by image segmentation to isolate distinct elements within the image. Alongside, image enhancement improves visual quality, aiding in the segmentation's effectiveness. These stages collectively transform raw image data into a format suitable for analysis and interpretation.
