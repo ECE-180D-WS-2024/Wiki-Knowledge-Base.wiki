@@ -49,9 +49,15 @@ In order to capitalize on these strengths, it is recommended that further invest
 
 ## References:
 [1] https://www.investopedia.com/terms/a/autoregressive-integrated-moving-average-arima.asp
+
 [2] https://www.tensorflow.org/agents/tutorials/0_intro_rl
+
 [3] https://www.investopedia.com/terms/m/movingaverage.asp#:~:text=The%20Bottom%20Line-,A%20moving%20average%20(MA)%20is%20a%20stock%20indicator%20commonly%20used,moving%20average%20indicates%20a%20downtrend.
+
 [4] https://medium.com/@anishnama20/understanding-lstm-architecture-pros-and-cons-and-implementation-3e0cca194094
+
 [5] https://www.investopedia.com/terms/m/movingaverage.asp
+
 [6] https://towardsdatascience.com/polynomial-regression-bbe8b9d97491
+
 [7] https://seralouk.medium.com/time-series-forecasting-predicting-stock-prices-using-an-arima-model-627db94590e6
