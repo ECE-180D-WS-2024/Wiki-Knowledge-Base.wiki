@@ -18,7 +18,7 @@ Figure 2: Example Reverberation Time of a Sound
 
 In light of the traditional methods via manual signal processing, many modern day software packages, such as Pyroomacoustics, abstract the heavy computational process and provide intuitive tools to simulate and analyze spatial audio. At its core,  Pyroomacoustics works to expedite the HRTF process by acting as a room impulse response generator based on an image source model that works with 2D/3D rooms of any type. This is done by first creating a virtualized room. The module then initializes artificial room impulse responses (RIR) between the audio source and microphone of the listener, simulating the real world physics of a generic HRTF as well as utilizing Sabine’s Equation to modulate sound quality. Once the impulse responses have been created, the source audio sample is convolved with the RIRs respective to the location of the listener in the virtualized room. Up next, we will be introducing the basic features of Pyromacoustics by providing an example for setting up different audio locations within a room.
 
-Pyroomacoustics Basic Tutorial
+# Pyroomacoustics Basic Tutorial
 The first step in setting up our program would be to install the Pyroomacoustics python module alongside some of the other modules that we will be using to read and play the audio signals. To do this we can run:
 ```{python}
     pip install numpy pyroomacoustics scipy sounddevice
