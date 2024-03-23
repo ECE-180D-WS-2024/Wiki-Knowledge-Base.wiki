@@ -14,8 +14,19 @@ The linear regression is one of the simplest machine learning algorithms used in
 $$
 y = a_{0} + a_{1}x_{1} + a_{2}x_{1}^{2} + \ldots + a_{n}x_{1}^{n}
 $$
-
 Figure 1. general polynomial linear regression equation for n degrees
+
+![](https://miro.medium.com/v2/resize:fit:1400/1*zOl_ztYqnzyWRkBffeOsRQ.png)
+Figure 2. Effect of higher degree polynomial linear regression on data fitting.
+
+Often, the relationship between time and stock price is non-linear. By using the equation in Figure 1. we introduce higher degree polynomials to model complex patterns in the data.
+
+$$
+y = a_{0} + a_{1}x_{1} + a_{2}x_{2}^{2} + \ldots + a_{n}x_{n}^{n}
+$$
+Figure 3. general multiple linear regression equation.
+
+Using the equation in Figure 3. we can establish a relationship between the dependent variable (e.g. stock price) and multiple independent variables (e.g. trading volume, market capitalization) to see a more generalized effect on the former.
 
 # Autoregressive Integrated Moving Average Model (ARIMA)
 The ARIMA model is a popular time series forecasting technique. This model is built on 3 key components: Autoregression which models how current values are dependent on past values, Integrated converts the time series data to a stationary format to better understand underlying trends, Moving Average which eliminates noise from outliers to better visualize a stock trend. Overall, the ARIMA model is strongly suited for short term trades based solely off of historical market data. Consequently, it is vulnerable to market sentiment that may arise from news such as trade embargoes, resource shortages, etc.
