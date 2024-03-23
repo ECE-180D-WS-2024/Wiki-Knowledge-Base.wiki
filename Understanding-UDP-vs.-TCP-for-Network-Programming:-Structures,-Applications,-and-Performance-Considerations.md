@@ -13,12 +13,16 @@ The TCP/IP model is part of every network domain to oversee efficient and error 
 The application layer is responsible for understanding the type of data being used as they are the programs that use network services. Application types include Domain Name Service (DNS), File Transfer Protocol (FTP) and Hypertext Transfer Protocol (HTTP), among many others. The transport layer is responsible for establishing the end-to-end connection between the sender and the receiver while also deciding how to divide the data from the application to send in packets. The internet layer routes this packetized data based on Internet Protocol (the reason IP addresses assigned to each device) and ensures there is a path for the transmission. The network access layer is responsible for the actual transfer of the data through raw binary over the physical communication paths in the network channel [2]
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img1.png">
+
 (Figure 1: Application Layer of TCP/IP Model [2])
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img2.png">
+
 (Figure 2: Transport Layer of TCP/IP Model [2])
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img3.png">
+
 (Figure 3: Internet Layer of TCP/IP Model [2])
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img4.png">
+
 (Figure 4: Network Access Layer of TCP/IP Model [2])
 
 The TCP/IP model involves communication between two parties, the client and the server. A client (often the user machine) is provided a service, like access to a file by a server in the network (another computer). When you type an address to a website (i.e https://www.youtube.com/) the browser first goes to the DNS server where it finds the IP address the website is, then the browser sends HTTP request message to the server to send a copy of the website to your device. After this, if the server approves the message it will send the client back an approval notice and then start to send small packets of data that your browser begins to assemble and display for you [3]. All of this is accomplished over the internet connection established by TCP/IP.
@@ -32,6 +36,7 @@ TCP is a connection oriented protocol that provides reliable transmission of dat
 
 To establish a connection, there is a three way handshake (Figure 5):
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img5.png">
+
 (Figure 5: Steps For Connection in TCP [5])
 
   1. Host A must send a synchronize (SYN) message to Host B
@@ -43,6 +48,7 @@ From this point there is a bidirectional state of communication between the two 
 The process of sending and acknowledging is a continuous process that ensures that both the client and server are on the same page. As illustrated below (Figure 6), the sequence number corresponds with the acknowledgement number based on the size of the receivers (Host B) TCP window. This easily allows the sender and receiver to know which bytes are expected next[5].
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img6.png">
+
 (Figure 6: Sequence and Acknoledgement Windowing [5])
 
 In contrast, UDP is a simpler connectionless oriented protocol that does not require three way handshakes, sequence numbering and or acknowledgments confirming data received. Essentially, UDP packages and transmits the data without without concern for the ensuing outcomes. While UDP has methods to check whether data is corrupted or not, there is no protocol to solve for lost or incorrectly ordered packets.
@@ -54,8 +60,10 @@ Because there are countless applications that can be used on a given client, bot
 Each packet in a TCP or UDP connection is led by a header that contains all information that allows the protocol to govern. The TCP Header includes the source and destination ports, sequence number, acknowledgement number, window size and many more fields (Figure 8). Because UDP is more lenient with its protocol, its header is solely the source and destination ports, length of data packet and an error checking variable.
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img7.png">
+
 (Figure 7: UDP Header Fields [5])
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img8.png">
+
 (Figure 8: TCP Header Fields [5])
 
 ## Case Examples for TCP vs. UDP
