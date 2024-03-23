@@ -85,6 +85,66 @@ Python functions are reusable pieces of code that can take in arguments, run ope
 
 Declaring ex:
 ```
+def my_function(name):
+  print("Hello from " + name)
+```
+Running ex:
+```
+my_function(“Nicholas”)
+```
+Functions can be created both with and without arguments. Additionally, there is no limit on the number of arguments that are inserted into a function. Functions also do not necessarily need to have a return value, as shown by the example provided.
+
+## Classes:
+Another key aspect of Python is its ability to instantiate classes. These classes are key to the object-oriented functionality of Python code (Ramos 2023). To instantiate a class, one should follow the syntax:
+```
+class Animal:
+  def __init__(self, species, name):
+    	self.species = species
+	self.name = name
+```
+Again, there are a couple of important key points to take note of. For one, the __init__ function occurs every time a class is instantiated. Additionally, the “self” variable that is passed into __init__ represents an instance of the object itself. While other languages would hide this method, Python does not do that.
+
+A variety of functionality can occur within the __init__ statement, but the most common is to instantiate class variables that will be used later. It’s also important to note that Python does not have private variables like other languages do. However, if one were to unofficially declare that a variable is private, they would lead its name with an underscore “_”.
+
+Additionally, Python classes can have methods in addition to variables. To define a new method in Python, do the following:
+```
+class Animal:
+  def __init__(self, species, name):
+    	self.species = species
+	self.name = name
+  def get_name(self):
+    print("This animal’s name is: " + self.name)
+```
+In order to access these methods and variables, one would follow a syntax like so:
+```
+cat = Animal(“cat”, 36)
+print(cat.species)
+cat.get_name()
 ```
 
+## Data Structures:
+Next, we will cover some common data structures in Python: lists, tuples, dictionaries, and sets. These data structures are great ways to organize and address data in an efficient manner (Python Software Foundation 2024). Below is a table with the syntax, benefits, and drawbacks of each data type:
+
+| Data Type   | Syntax                                                 | Benefits/Drawing                                    |
+|-------------|--------------------------------------------------------|-----------------------------------------------------|
+| List        | `my_list = []`                                         | **Benefits:**<br>- Dynamic size<br>- Ease of use<br>- Mutability<br><br>**Drawbacks:**<br>- Potentially slower adding and removing operations |
+| Tuple       | `my_tuple = (1, 2, 3)`                                 | **Benefits:**<br>- Uses less memory due to immutability<br><br>**Drawbacks:**<br>- Cannot add or remove elements from tuple after instantiation |
+| Dictionary  | `my_dict = {}`                                         | **Benefits:**<br>- Quick lookup times<br>- Improves code readability<br><br>**Drawbacks:**<br>- Data is unordered<br>- Takes up more space than other data structures |
+| Set         | `my_set = {}`                                          | **Benefits:**<br>- Relatively fast search time<br>- Preserve unique values by avoiding duplication<br><br>**Drawbacks:**<br>- Data is unordered<br>- Can use more memory than other data types |
+
+Please note that there are ways to manipulate these data types beyond what was described here. If curious, one can view these methods at python.org.
+
+## Running Python code:
+
+To run Python code, one can either execute the Python commands listed above directly in the command line, or by creating a .py file and running that file in the command line. If one were to create a .py file, the syntax would look like:
 ```
+C:\path python myfile.py
+```
+
+## Conclusion:
+This brief tutorial covered Python syntax, data types, variable assignments, operations, control flow, functions, data structures, and running Python programs. While there are other features of Python that were not covered such as file handling, error handling, and lambda functions, the fundamentals provided in this article will allow for users to easily transition into  more advanced topics once they get some practice. If users would like to improve their Python skills, there is a large community of Python users on the internet. Additionally, nothing beats getting some practice by building some simple Python applications.
+
+## Sources:
+https://www.webopedia.com/definitions/high-level-language/
+
+https://www.developer.com/languages/visual-studio-code-review/
