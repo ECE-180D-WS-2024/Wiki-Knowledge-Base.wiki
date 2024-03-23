@@ -79,6 +79,6 @@ Git has much more functionalities, and this article only serves as the beginning
 
 ## References 
 [1] “Version control (GIT),” Version Control (Git), https://missing.csail.mit.edu/2020/version-control/ (accessed Feb. 9, 2024).  
-[2] “1.1 Getting Started - About Version Control,” Git, https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control (accessed Mar. 21, 2024). 
-[3] “About,” Git, https://git-scm.com/about/staging-area (accessed Mar. 21, 2024). 
+[2] “1.1 Getting Started - About Version Control,” Git, https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control (accessed Mar. 21, 2024).  
+[3] “About,” Git, https://git-scm.com/about/staging-area (accessed Mar. 21, 2024).  
 [4] “About git,” GitHub Docs, https://docs.github.com/en/get-started/using-git/about-git (accessed Feb. 9, 2024). 
