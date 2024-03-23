@@ -148,3 +148,20 @@ This brief tutorial covered Python syntax, data types, variable assignments, ope
 https://www.webopedia.com/definitions/high-level-language/
 
 https://www.developer.com/languages/visual-studio-code-review/
+
+https://www.geeksforgeeks.org/python-operators
+
+https://www.techtarget.com/searchapparchitecture/definition/object-oriented-programming-OOP
+
+https://www.britannica.com/technology/Python-computer-language
+
+https://docs.python.org/3/tutorial/controlflow.html
+
+https://docs.python.org/3/tutorial/datastructures.html
+
+https://realpython.com/python-classes/
+
+https://www.w3schools.com/python/python_functions.asp
+
+https://www.w3schools.com/python/python_syntax.asp
+
