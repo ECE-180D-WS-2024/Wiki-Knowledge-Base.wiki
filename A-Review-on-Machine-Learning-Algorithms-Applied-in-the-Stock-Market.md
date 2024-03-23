@@ -47,6 +47,7 @@ architecture. What differentiates this model from RNNs is the presence of memory
 
 ### iv. Deep Q-Networks (DQN)
 ![](https://miro.medium.com/v2/resize:fit:1300/1*7YaeVSDiv9kg7B69GxbTWA.png)
+
 Figure 6. Deep Q-Network architecture
 
 The DQN model is a combination of both deep learning and reinforcement learning. The general idea behind the DQN model is that it uses an agent to continuously interact within a specified environment. Furthermore, it uses the concepts of states to analyze its relative situation within the environment and a Q-function to approximate the most ideal action given a certain state. Based on this action, the agent adopts a reinforcement learning approach to either reward or penalize the model based on the action adopted. To further optimize a DQN, raw data may be preprocessed such that the agent is able to adopt various technical indicators and market sentiment. As such, the DQN is highly suitable for short and long term analysis of stocks considering that it can learn various trading strategies faster. Despite its highly robust nature, the development of such models are computationally expensive and time consuming to implement.
