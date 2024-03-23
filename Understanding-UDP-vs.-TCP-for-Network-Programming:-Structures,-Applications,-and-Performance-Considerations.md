@@ -7,7 +7,8 @@ When exploring online you may think that every website you visit or email you se
 
 ## Background on TCP/IP Model
 
-The TCP/IP model is part of every network domain to oversee transmission of data so that it is both efficient and potentially error free. This Internet Protocol Suite was first developed as a way to connect computers within the same network across different countries. The TCP/IP model consists of four “layers” that performs a specific function on the data transmission from start to finish. These layers are divided into Application, Transport, Internet and Network Interface. 
+
+The TCP/IP model is part of every network domain to oversee efficient and error free transmission. This Internet Protocol Suite was first developed as a way to connect computers within the same network across different countries. The TCP/IP model consists of four “layers” that performs a specific function on the data transmission from start to finish. These layers are divided into Application, Transport, Internet and Network Interface. 
 
 The application layer is responsible for understanding the type of data being used as they are the programs that use network services. Application types include Domain Name Service (DNS), File Transfer Protocol (FTP) and Hypertext Transfer Protocol (HTTP), among many others. The transport layer is responsible for establishing the end-to-end connection between the sender and the receiver while also deciding how to divide the data from the application to send in packets. The internet layer routes this packetized data based on Internet Protocol (the reason IP addresses assigned to each device) and ensures there is a path for the transmission. The network access layer is responsible for the actual transfer of the data through raw binary over the physical communication paths in the network channel [2]
 
