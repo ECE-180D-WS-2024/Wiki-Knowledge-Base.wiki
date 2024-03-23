@@ -55,7 +55,7 @@ Now, any time during our coding process, we can refresh the url to see our chang
 
 We're finally ready to begin the web development. For the sake of this tutorial, we will create a bare bones login page using HTML. Open the `index.html` file from the public directory and replace the default firebase HTML file with a basic HTML template. We need to create a basic container for our login and register buttons. In case you are unfamiliar with HTML, we have provided a starter `index.html` file [here](#starter-html-page) to help you get started. To stylize your web app, you can make a CSS stylesheet, but that's outside the scope of this tutorial. At this point, our site should look like this:
 <p align="center">
-  <img src="[image-2.png](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Joon/image-2.png)" alt="Image 1">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Joon/image-2.png" alt="Image 1">
 </p>
 
 Next, to connect our web app to Firebase, we edit the `index.html` file and paste the script tag from earlier into the bottom of the &lt;body&gt; tag. Make sure the script tag is above the `index.js` script tag so that all components load before the Javascript file. Now we just need to import the authentication and database functions from Firebase. Within the script tag we just pasted, copy and paste the import initializeApp line, and replace `initializeApp` with `getAuth` and also replace `firebase-app.js` with `firebase-auth.js` in the url. Repeat the previous step once more to import `getDatabase` from `firebase-database.js`. At this point, we should have the following imported functions inside the script tag:
