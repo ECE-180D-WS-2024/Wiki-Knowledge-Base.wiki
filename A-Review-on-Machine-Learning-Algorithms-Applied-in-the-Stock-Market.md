@@ -61,7 +61,8 @@ To further optimize a DQN, raw data may be preprocessed such that the agent is a
 ## III. Conclusion
 The review of the various approaches has explored the nuances of using each machine learning algorithm in the stock market. From the simplicity of linear regression to the complex and robust nature of deep q-networks, each algorithm offers their own unique strengths and limitations toward market analysis. 
 
-For traders that have a deep understanding of machine learning algorithms, deep q-networks are the most ideal due to their capability to consider multiple scenarios in the stock market. 
+For traders that have a deep understanding of machine learning algorithms, deep q-networks are the most ideal due to their capability to consider multiple scenarios in the stock market. For beginners, linear regression is one of the simplest yet most effective tools to gauge the general trend of a stock. Overall, the implementation of multiple algorithms in a trading system will lead to better informed decisions and profits in the stock market.
+
 ## References:
 [1] https://www.investopedia.com/terms/a/autoregressive-integrated-moving-average-arima.asp
 
