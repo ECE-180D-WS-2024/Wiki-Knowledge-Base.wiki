@@ -32,20 +32,34 @@ The Discrete Time Fourier Series (DTFS) and the Discrete Time Fourier Transform 
 ### 2. Mathematical Representation of DTFS and DTFT
 DTFS is designed for periodic signals, while DTFT is designed more for both non-periodic and periodic signals.
 - **DTFS**:  For a discrete-time periodic signal $x[n]$ with period $N$, the DTFS coefficients $c_k$ are calculated using the formula, or DTFS Analysis Equation:
+
 $$ c_k = \frac{1}{N} \sum_{n=0}^{N-1} x[n] \cdot e^{-j\frac{2\pi}{N}kn}, \quad k = 0, 1, 2, ..., N-1 $$
+
   The signal $x[n]$ can then be reconstructed from its DTFS coefficients using this formula, or the DTFS Synthesis Equation, or inverse DTFS (IDTFS):
+
   $$x[n] = \sum_{k=0}^{N-1} c_k \cdot e^{j\frac{2\pi}{N}kn}$$
+
   The DTFS Analysis and Synthesis Equations can alternatively be expressed in terms of $X(k)$, or simply the magnitude of the frequencies.  
+
   $$X(k) = N \cdot c_k$$
+
   Then, the new DTFS Analysis Equation is:   
-  $$ X(k) = \sum_{n=0}^{N-1} x[n] \cdot e^{-j\frac{2\pi}{N}kn}, \quad k = 0, 1, 2, ..., N-1 $$ And the new DTFS Synthesis Equation is: 
-    $$x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X(k) \cdot e^{j\frac{2\pi}{N}kn}$$
+
+  $$ X(k) = \sum_{n=0}^{N-1} x[n] \cdot e^{-j\frac{2\pi}{N}kn}, \quad k = 0, 1, 2, ..., N-1 $$ 
+
+And the new DTFS Synthesis Equation is: 
+
+$$x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X(k) \cdot e^{j\frac{2\pi}{N}kn}$$
+
 - **DTFT**: For a discrete-time signal $x[n]$, the DTFT  is given by the following DTFT Analysis Equation. Note that the DTFT is a modification of the 2nd DTFS Analysis equation. The range changed from 0 to N-1 to $[-\infty, +\infty]$ and $\frac{2\pi}{N}k$ was replaced with $\omega$ due to the aperiodicity.
+
 $$ X(\omega) = \sum_{n=-\infty}^{\infty} x[n] \cdot e^{-j\omega n}, \quad \omega = \frac{2\pi}{N}k$$
 
   The inverse DTFT, or IDTFT, used to reconstruct $x[n]$ from $X(\omega)$, is the DTFT Synthesis Equation.  We can use the IDTFS to derive the IDTFT. The bounds always have the difference of $2\pi$.
-$$ x[n] = \lim_{N \to \infty}\frac{1}{N} \sum_{k=0}^{N-1} X(k) \cdot e^{j\frac{2\pi}{N}kn}=\frac{1}{2\pi} \int_{0}^{2\pi} X(\omega) \cdot e^{j\omega n} d\omega = \frac{1}{2\pi} \int_{\omega_A}^{\omega_B} X(\omega) \cdot e^{j\omega n} d\omega \;\;$$
-$$; \;\; (\omega_B-\omega_A)=2\pi$$
+
+$$ x[n] = \lim_{N \to \infty}\frac{1}{N} \sum_{k=0}^{N-1} X(k) \cdot e^{j\frac{2\pi}{N}kn}=\frac{1}{2\pi} \int_{0}^{2\pi} X(\omega) \cdot e^{j\omega n} d\omega = \frac{1}{2\pi} \int_{\omega_A}^{\omega_B} X(\omega) \cdot e^{j\omega n} d\omega $$
+
+$$ (\omega_B-\omega_A)=2\pi$$
 ### 3. Comparison of DTFS, DTFT, and FFT
 There is no one superior method. The applications of each method depends on the context. 
 1. **DTFS**: Because DTFS designed for periodic signals, DTFS is particularly useful analayzing music. Most musical instruments have periodic signals, such as the human voice. An exception is percussive sound such as cymbals. DTFS is also widely used in telecommunications, audio signal processing, and other areas where signal periodicity is a key factor.
@@ -60,7 +74,9 @@ FFT was first discovered in 1805 when Carl Gauss was studying the newly discover
 In 1965, John Tukey and James Cooley published the radix-2 FFT in the paper "An Algorithm for the Machine Calculation of Complex Fourier Series". Between 1961 and 1963, Tukey came up with the general idea of radix-2 FFT during a US Science Advisory Committee meeting where top scientists discussed methods for nuclear detonations. Richard Garwin, a scientist from IBM, recognized the idea's potential to end the nuclear arms race and paired Cooley with Tukey to further develop the idea. The rest is history. 
 ### 2. Starting Definitions
 We first define the N-point DFT, $X(k)$, and N-point IDFT, $x(n)$. They are nothing but the new DTFS/IDTFS equations we derived before getting the DTFT/IDTFT equations. In this tutorial, we only find the forward FFT. 
-$$ X(k) = \sum_{n=0}^{N-1} x[n] \cdot e^{-j\frac{2\pi}{N}kn}, \quad k = 0, 1, 2, ..., N-1 $$$$x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X(k) \cdot e^{j\frac{2\pi}{N}kn}$$
+
+$$ X(k) = \sum_{n=0}^{N-1} x[n] \cdot e^{-j\frac{2\pi}{N}kn}, \quad k = 0, 1, 2, ..., N-1 $$
+$$x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X(k) \cdot e^{j\frac{2\pi}{N}kn}$$
 
 ### 3. Zero-pad x(n) to 2^P
 Radix-2 FFT only works when the length of x(n) is $2^P$, where P is a positive integer. So next, we zero pad x(n) to be of length $2^P$. For example, if x(n) is of length 15, we will add 1 zero to the end so that the length is 16, or $2^4$. If the length is 33, we will add zeros to the end until the length is 64, or $2^6$. 
@@ -76,7 +92,9 @@ $W_{q+N/2}=e^{-j\frac{2\pi}{N}(q+\frac{N}{2})} =e^{-j\frac{2\pi}{N}q}\cdot e^{-j
 Proof: 
 $(W_N)^{q\cdot \frac{N}{2}}=e^{-j\frac{2\pi}{N}(q\cdot \frac{N}{2})}=(e^{-j\pi})^q=(-1)^q$
 ## 4. Get the N/2 point DFT
-$$ X(k) = \sum_{n=even}^{}x(n)(W_N)^{k\cdot 2m} + \sum_{n=odd}^{} x(n)W^{k\cdot (2m+1)} $$
+First, we find the N/2 point DFT. 
+
+$$X(k) = \sum_{n=even}^{}x(n)(W_N)^{k\cdot 2m} + \sum_{n=odd}^{} x(n)W^{k\cdot (2m+1)} $$
 $$= \sum_{n=even}^{\frac{N}{2}-1}x(2m)(W_N)^{k\cdot 2m} + \sum_{n=odd}^{\frac{N}{2}-1} x(2m+1)(W_N)^{k\cdot (2m+1)} $$
 $$= \sum_{n=even}^{\frac{N}{2}-1}  x(2m)(W_{N/2})^{k\cdot m} + (W_N)^{k}\sum_{n=odd}^{\frac{N}{2}-1} x(2m+1)(W_{N/2})^{km} $$
 $$X(k) = X_e(k) + (W_N)^{k}\cdot X_o(k)$$
