@@ -118,7 +118,7 @@ We repeat the process until we we get to 2-length samples.
 Then, we can combine the DFTs to obtain the x(k)'s. 
 Here is a pictorial example of an FFT with length 8. 
 
-![[Obsidian_q22FsqxM56.png]]
+**![FFT](https://i.imgur.com/ODol3vE.png)**
 
 Mathematically, the result will be the following: 
 $$X(0) = X_{e}(0)+X_{o}(0) $$
