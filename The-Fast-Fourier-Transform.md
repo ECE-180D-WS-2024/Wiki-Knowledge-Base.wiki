@@ -131,7 +131,7 @@ $$X(6) = X_e(2) - W_8^2 * X_o(2)$$
 $$X(7) = X_e(3) - W_8^3 * X_o(3)$$
 
 The total cost of radix-2 FFT is $O(N\cdot logN)$ vs. $O(N^2)$ for DFT.
-## Conclusion: Demystifying Signals
+## Conclusion
 
 This exploration of the Fourier Transform has unveiled a powerful lens for dissecting signals. We've seen how the seemingly complex can be understood through its fundamental building blocks. From analyzing medical scans to unlocking the secrets of sound and image compression, the applications of the Fourier Transform are far-reaching and ever-expanding.
 
