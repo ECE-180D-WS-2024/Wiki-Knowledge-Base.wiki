@@ -91,7 +91,7 @@ $W_{q+N/2}=e^{-j\frac{2\pi}{N}(q+\frac{N}{2})} =e^{-j\frac{2\pi}{N}q}\cdot e^{-j
 3. $(W_N)^{q\cdot N/2} = (-1)^q$
 Proof: 
 $(W_N)^{q\cdot \frac{N}{2}}=e^{-j\frac{2\pi}{N}(q\cdot \frac{N}{2})}=(e^{-j\pi})^q=(-1)^q$
-## 4. Get the N/2 point DFT
+### 5. Get the N/2 point DFT
 First, we find the N/2 point DFT. 
 
 $$X(k) = \sum_{n=even}^{}x(n)(W_N)^{k\cdot 2m} + \sum_{n=odd}^{} x(n)W^{k\cdot (2m+1)} $$
@@ -110,7 +110,7 @@ Hence, we have now have $\frac{N}{2}$-point DFT's. The total cost is determined 
 2. N/2 multiplications of $W_N$ with the odd function
 3. 2*(N/2) additions for both $X(k)$ and $X(k-N/2)$
 The total cost is about $O(\frac{N^2}{2})$ for N/2 point DFT. The lower order terms are negligible for large samples.
-### 5. Find the N/4, N/16,..., until the 2-point DFT
+### 6. Find the N/4, N/16,..., until the 2-point DFT
 Repeat the same steps to get the N/4 point DFT by decomposing the even function into its even and odds and the odd function into its even and odds (2 -> 4) 
 The total length of each even and odd functions will be N/4. 
 So, the total complexity will be approximately $O(4*(\frac{N}{4})^2)$ = $O(\frac{N^2}{16})$. 
