@@ -10,7 +10,9 @@ It's all thanks to the magic of math, using special functions called "sines" and
 
 Fun Example: Line Drawing of Joseph Fourier
 
-https://www.youtube.com/shorts/nXIHYB0Gp70
+[![](https://img.youtube.com/vi/nXIHYB0Gp70/0.jpg)](https://www.youtube.com/watch?v=nXIHYB0Gp70)
+
+Press the thumbnail to see the video.
 
 ## A Brief Introduction:
 
