@@ -3,8 +3,6 @@
 # Introduction
 Every aspect of our lives is permeated with the presence of the Internet of Things (IoT), from small monitoring doorbells, to large environmental monitoring and agricultural automation.  All devices are just machines capable of collecting and exchanging data. Based on the data they receive, they can make appropriate responses. Arduino Uno R3 is a microcontroller that represents a qualitative leap in the field of IoT, from zero to one. By learning to use Arduino Uno, you can start from a board and create a project capable of collecting environmental data and providing feedback in the physical world.
 
-<span style="color:red">Good intro at high-level, focus on clarity/concision trimming. Few examples with brackets, but apply this style of revision everywhere. </span>  
-
 ## Background of Arduino
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoLogo.png" width="500">
 
@@ -43,8 +41,6 @@ There are many existing test example codes in the IDE. To test if everything is 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZBlink.png" width="500">
 
 Now you can see a piece of prewritten code like this on the screen, click the *"Upload"* button (the right arrow icon on the upper left of your screen) in the Arduino IDE. This compiles the *"Blink"* sketch and upload it to your Arduino Uno R3. Once the upload is successful, you should see the onboard LED (marked as L) on the Arduino Uno R3 start to blink. This example is often used to check whether the board has successfully connected to your computer and to check your IDE setup.
-
-<span style="color:red">I'd suggest removing the subheadings, and consolidating many of these sections (note digitalRead is here twice). You can connect related commands in a paragraph, and offer more technical details. For example, what does the PUlLUP do? </span>  
 
 ## Arduino Uno R3 Programming Basics
 As you can see from the *Blink* example, in Arduino programming, the setup() and loop() functions are two basic and necessary parts that form the core framework of Arduino programs.
