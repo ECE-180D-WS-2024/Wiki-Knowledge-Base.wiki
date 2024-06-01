@@ -37,14 +37,21 @@ In summary, datasets get iterated through four steps for the K-means algorithm: 
 ## Idea behind a Least-Square Problem
 
 From a mathematical perspective, K-means clustering is essentially a practice of the Least Square problems which also known as a parameter estimation method in regression analysis based on minimizing the sum of the squares of the residuals (in this case the difference is between the samples of each pre-classified clusters and our input samples) made in the results of each individual equation. Based on the outcome we get by solving a least square problem, we would be able to tell whether the classification of our clusters in its optimal status or not. A least squares problem is generally called a Gauss–Newton algorithm, which has the following form
+
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/E_3.jpg" width="550">\
-[2c] K-Means Final Convergence [Fig. 6]
+Least Square Problem 
+
 In a general least square problem, given a matrix A and vector b, find a vector X such that minimizes the error of their norm. If we plug this equation into a K-mean cluster problem, here matrix A represents the collected input samples, X represents the orders of the optimal solution of clusters and b represents the group of clusters. Given the condition we can safely assume that this is going to be a linear problem as each observation are linearly classified by a linear regression model and this implies that each column of A is linearly independent of each of its adjacent columns. Guided by this fact, the solution of a linear least squares problem is given as the following
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/E_2.jpg" width="550">\
+Least Square Problem solution
 
 In this equation, our solution vector x is factored into the product of inverse of R, transpose of Q and b, this factorization is called the QR factorization and it is a typical matrix operation used in order to optimize its computational complexity in a software program. When the size of our classification grows, as more clusters and samples are introduced to this data fitting problem. We are prompted to use a more robust and more tolerated model to help us achieve this goal. Since our classification can no longer fit a linear regression model, our least squares problem has now become an nonlinear problem which requires an iterative procedure to solve for a solution. However, this could possibly cause irreversible offsets during the classification process and resulting in sequential divergence of classification. Motivated by the issue of divergence, a damping factor (Lambda, λ) is included in the original Least Square Equation to guarantee local convergence of its solution. This modification is called the Levenberg-Marquardt algorithm and its equation looks like the following.
 
-where D here measures the gradient of the original Least Square Equation with the fidelity term included here changes accordingly with respect to the error in each iteration to avoid overfitting or underfitting.
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/E_1.jpg" width="550">\
+Levenberg–Marquardt algorithm
 
+where D here measures the gradient of the original Least Square Equation with the fidelity term included here changes accordingly with respect to the error in each iteration to avoid overfitting or underfitting.
 In mathematics and computing, the LMA is used in many software applications for solving generic curve-fitting problems, not just for solving classification problems. Nonetheless, in some cases, using the Gauss–Newton algorithm (K-mean algorithm) it often converges faster than first-order methods, the LMA is more robust than the GNA, which means that in many cases it finds a solution even if it starts very far off the final minimum. For well-behaved functions and reasonable starting parameters, the LMA tends to be slower than the GNA.
 
 
