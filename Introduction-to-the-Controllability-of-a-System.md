@@ -73,6 +73,8 @@ Finally, to design an input (controller) such that it’s going to stabilize the
 
 The controllability matrix is constructed by the concatenation of eigenvectors which are the product of the knot B and the characteristics function A derived based on the state of the system. The determinant of the controllability matrix tells us that if it is not equal to 0, the system is going to be controllable.
 
+Now we know how to determine whether a system is controllable or not, the next step is then to design a controller K such that it can take an arbitrary initial state of the state to any destination state we want. The way to design it is fairly simple: u shown below represents the state feedback, which is often the form of u = x1 + x2 + x3 + ... + xn where the x's are the states. Therefore, we could introduce a controller K into u to control the system as the following: u = x1*k1 + x2*k2 + x3*k3 + ... + xn*kn. After that, we can then find the characteristic polynomial by computing the determinant of M – λIn where M = A + BK. Once we have the characteristic polynomial, we can then find the constraints on K by using the Routh-Hurwitz stability criterion. Finally, any values of K that meet the constraints is a valid controller for the given system.
+
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure%208.jpg" width= "500" height = "400">
 
 # Application of the controllability theories to a system
