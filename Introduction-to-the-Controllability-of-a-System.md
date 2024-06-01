@@ -36,6 +36,8 @@ The Laplace transform, inspired by the complexity of time-domain convolution, ca
 
 By applying Laplace’s Transform, we simplify the procedure of signal processing and also engineers are benefited from filtering out the random noise in the time domain and get a more intuitive sense by analyzing a signal in the frequency domain.
 
+Moreover, the reason why we prefer working in the frequency domain instead of the time domain is that the calculations in the frequency domain are much simpler than the calculations in the time domain. For instance, when solving a 2-degree system of equations, we need to do lots of integrations and calculations in the time domain; However, we can take the same system of equations and apply the Laplace transform. We can then avoid integrations and only need to to some algebra calculations to get the same result, which is much faster than doing it in the time domain. Besides that, convolution calculations are often very complicated as they require an integration of two functions multiplied together; however, due to the duality between the domains, convolution in the time domain is equivalent to multiplication in the frequency domain. Furthermore, block diagrams are easier to draw in the frequency domain as shown in the diagram above.
+
 # Stability 
 Due to all the irreducible errors brought by the external factors (Noise; Temperature; etc…) , when our system interacts with our input controlling signal, there might be an issue of instability in the stage of signal processing. To stabilize our system, we would introduce the first controllability theory which is known as the Routh-Hurwitz stability criterion.
 
