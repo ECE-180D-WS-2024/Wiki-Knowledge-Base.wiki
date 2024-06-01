@@ -34,7 +34,7 @@ In summary, datasets get iterated through four steps for the K-means algorithm: 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/HanaKim/Iteration%20C.png" width="550">\
 [2c] K-Means Final Convergence [Fig. 6]
 
-## Idea behind a Least-Square Problem
+## Ideas behind a Least-Square Problem
 
 From a mathematical perspective, K-means clustering is essentially a practice of the Least Square problems which also known as a parameter estimation method in regression analysis based on minimizing the sum of the squares of the residuals (in this case the difference is between the samples of each pre-classified clusters and our input samples) made in the results of each individual equation. Based on the outcome we get by solving a least square problem, we would be able to tell whether the classification of our clusters in its optimal status or not. A least squares problem is generally called a Gauss–Newton algorithm, which has the following form
 
