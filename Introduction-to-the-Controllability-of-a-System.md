@@ -4,6 +4,9 @@ Automation, as a hallmark to the modern industries, promotes the evolution of de
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/Figure 1.png" width="600">
 
+# Motivation of Controllability Theory
+The controllability theory aims to model any physical system using a "dynamical" model. Here the word "dynamical" means changes over time or the evolution of states. Examples of physical systems include the mechanical system's motion (spring-damper cart), dynamics of current in a circuit, and dynamics of heat flows. However, controllability theory isn't limited to modeling physical systems but systems like opinion dynamics in a social network or the evolution of an epidemic in a population. Some might wonder why it is so important to model physical systems using a dynamic model; Well, the answer is quite obvious: without controllability theory, we couldn't do many things we do today. For example, if we are given a motor that spins and thus moves the wheel of the car. If we don't use controllability to design a controller to control the input to the motor, the behavior of the motor will be unpredictable. Say we give it some input voltage, the motor might spin very fast or very slow, but there is no way we would tell how it is going to operate without modeling it with controllability theory. Once we apply the controllability theory, we can design a controller that we use to control the input voltage to produce any desired speed of the motor. Hence, the motivation or the goal of controllability theory is to model any system using a "dynamical" model, design a controller, and produce desired outputs.
+
 # Open-Loop and Closed-Loop Control Systems
 Control Systems can be classified as open loop control systems and closed loop control systems based on the feedback path.
 
@@ -16,6 +19,7 @@ Likewise, In closed loop control systems, output is fed back to the input, where
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Alexwu02/figure 10.png" width="600">
 
 In this tutorial, we will start from the beginning of controllability theories and concentrate on the key aspects of a control system which are stability, tracking, regulation, and controllability.
+
 
 # From Time domain to Frequency domain
 The above introduction wipes off the dust of the structure of a control system. Generally, in a signal processing task, engineers usually study a control signal (Open-loop or Closed-Loop) from the two pivotal domains: time domain and frequency domain. 
