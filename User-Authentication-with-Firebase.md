@@ -1,14 +1,14 @@
 # Firebase Setup and User Authentication
 
 ## Introduction
-Say goodbye to the tedious tasks of software development because Firebase [[1](https://firebase.google.com/)]has revoluntionized web development! From seamless database integration to effortless user authentication, Firebase automates the grunt work, allowing anyone to deploy their first web application regardless of experience. Standing out as a free and versatile app development platform, Firebase offers a suite of user-friendly tools to deploy robust and scalable applications. With features like real-time databases, user authentication, and web hosting, Firebase serves as a comprehensive Backend-as-a-Service (BaaS)[[2](https://www.youtube.com/watch?v=vAoB4VbhRzM)]. What's more, Firebase's extensive Software Development Kits (SDKs) and broad cross-platform support makes Firebase the ideal choice for developers to write full-stack applications with minimal backend code. Furthermore, Firebase is backed by Google, so yo can focus on development without concerns of security or reliability.
+Say goodbye to the tedious tasks of software development because Firebase [[1](https://firebase.google.com/)]has revolutionized web development! From seamless database integration to effortless user authentication, Firebase automates the grunt work, allowing anyone to deploy their first web application regardless of experience. Standing out as a free and versatile app development platform, Firebase offers a suite of user-friendly tools to deploy robust and scalable applications. With features like real-time databases, user authentication, and web hosting, Firebase serves as a comprehensive Backend-as-a-Service (BaaS)[[2](https://www.youtube.com/watch?v=vAoB4VbhRzM)]. What's more, Firebase's extensive Software Development Kits (SDKs) and broad cross-platform support makes Firebase the ideal choice for developers to write full-stack applications with minimal backend code. Furthermore, Firebase is backed by Google, so you can focus on development without concerns of security or reliability.
 
 In this tutorial, we will delve into the basics of hosting a web application with user authentication. Using basic Javascript and HTML, we will create a fully functional site with a login page. From there, the possibilities are endless. Whether you wish to host a multiplayer game, communicate with hardware, or store real-time data, Firebase provides streamlines the development to bring your idea to life.
 
 ## Why Firebase?
 Firebase is most recognized for its unique cloud-hosted real-time database. Unlike traditional databases that require the user to refresh to pull new data, Firebase automatically synchronizes all clients with the latest data&mdash;an absolutely essential element of any low-latency real-time collaborative application. 
 
-Furthermore, Firebase utilizes an event-driven architechture with asynchronous requests that eliminates the need for regular polling to communicate with the server. In fact, this underlying architechture was designed to be highly scalable for a large number of concurrent users, all while remaining performant. By leveraging the local cache, Firebase even provides robust offline support that allows applications to function seemlessly despite an abrupt loss of connection [[3](https://firebase.google.com/docs/database#:~:text=The%20Firebase%20Realtime%20Database%20lets,end%20user%20a%20responsive%20experience.)].
+Furthermore, Firebase utilizes an event-driven architecture with asynchronous requests that eliminates the need for regular polling to communicate with the server. In fact, this underlying architecture was designed to be highly scalable for a large number of concurrent users, all while remaining performant. By leveraging the local cache, Firebase even provides robust offline support that allows applications to function seamlessly despite an abrupt loss of connection [[3](https://firebase.google.com/docs/database#:~:text=The%20Firebase%20Realtime%20Database%20lets,end%20user%20a%20responsive%20experience.)].
 
 But the benefits don't end there. Since Firebase stores all of your data as a json file, communicating with the server is as easy as sending an HTTPS request [[4](https://firebase.google.com/docs/functions/http-events?gen=2nd)], and it's fully secure. Thanks to this easy-to-use and streamlined process, developers can forego the complexities of maintaining a backend infrastructure, and instead focus on the front-end or application itself. And of course, for your average project, Firebase is completely free.
 
@@ -33,7 +33,7 @@ Install Firebase using npm:
 npm install -g firebase-tools
 ```
 
-Run the following command and sign in with the same google account you used to create the Firebase project.
+Run the following command and sign in with the same Google account you used to create the Firebase project.
 ```sh
 firebase login
 ```
@@ -53,7 +53,7 @@ firebase serve
 
 Now, any time during our coding process, we can refresh the url to see our changes. The command firebase serve hosts our webpage locally so that we can guarantee its functionality before the final deployment.
 
-We're finally ready to begin the web development. For the sake of this tutorial, we will create a bare bones login page using HTML. Open the `index.html` file from the public directory and replace the default firebase HTML file with a basic HTML template. We need to create a basic container for our login and register buttons. In case you are unfamiliar with HTML, we have provided a starter `index.html` file [here](#starter-html-page) to help you get started. To stylize your web app, you can make a CSS stylesheet, but that's outside the scope of this tutorial. At this point, our site should look like this:
+We're finally ready to begin the web development. For the sake of this tutorial, we will create a bare bones login page using HTML. Open the `index.html` file from the public directory and replace the default Firebase HTML file with a basic HTML template. We need to create a basic container for our login and register buttons. In case you are unfamiliar with HTML, we have provided a starter `index.html` file [here](#starter-html-page) to help you get started. To stylize your web app, you can make a CSS stylesheet, but that's outside the scope of this tutorial. At this point, our site should look like this:
 <p align="center">
   <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Joon/image-2.png" alt="Image 1">
 </p>
@@ -99,8 +99,19 @@ firebase deploy
 ```
 We observe that our connection to the webpage is completely secure, without any additional code!
 
+## Firebase Alternatives
+Google Firebase provides an easy-to-use, well-documented software development kit that is simple to set up for user authentication tasks. It integrates with many other Firebase services like Firebase analytics, Firebase real-time database, and Google Cloud functions. However, it may fall short in its fixed user authentication workflows when compared to alternative user authentication services. Firebase is not well suited for applications that require highly customized authentication mechanisms and refined user data control. Since Firebase is built through Google infrastructure, it can also be difficult to migrate your application from the Google environment to a different platform. Here are some Firebase alternatives to consider when building an application that requires user authentication.
+
+1. **Auth0** supports login through popular socials (e.g. Facebook, Github) and is comparable to Firebase in its scalability and user data security. However, it is much more flexible than Firebase as it allows for custom authentication workflows and detailed control over user data. This additional flexibility comes with a steeper learning curve.
+2. **Amazon Cognito** Integrates with Amazon Web Services and provides fine control over user management, but not at the same level as Auth0. It has a significant learning curve in learning how to utilize all the functionalities offered in the AWS ecosystem
+3. **Okta** is an enterprise-focused user authentication system that is best suited for use in large organizations and existing enterprise user management systems. Its services are extremely expensive as it is really only designed for professional use.
+4. **Keycloak** is a free, open-source user authentication service that is highly customizable like Auth0. It can also be self-hosted, which allows for full control over the authentication infrastructure. However, this requires management and maintenance of the authentication infrastructure, which may be complex and resource-intensive.
+5. **Microsoft Azure Active Directory B2C** Integrates with the Microsoft ecosystem and is highly scalable. Similar to Amazon Cognito, it has a significant learning curve in learning how to take advantage of all available functionalities in the Microsoft Azure ecosystem.
+
+Altogether, Firebase is a great choice for implementing your first user authentication system and understanding how user data is stored and updated. But when developing a full-fledged application, it is important to consider whether the application will integrate with a particular ecosystem (e.g. Google, AWS, or Microsoft Azure) or require a certain level of control over the user authentication workflow. Different authentication services will also have a cost and learning curve associated with the additional functionalities they provide.
+
 ## Conclusion
-Congratulations! You have succesfully deployed your first web application with user authentication using Firebase. As you probably experienced, Firebase greatly reduces the amount of backend development with its powerful library functions. In fact, with only basic knowledge of HTML and Javascript, we can tackle the challenge of deploying a full-stack web application!
+Congratulations! You have successfully deployed your first web application with user authentication using Firebase. As you probably experienced, Firebase greatly reduces the amount of backend development with its powerful library functions. In fact, with only basic knowledge of HTML and Javascript, we can tackle the challenge of deploying a full-stack web application!
 
 Moreover, any real-time multiplayer activity requires constant updates of data and synchronization between all clients. Firebase is an excellent choice for a secure, real-time, and highly performant database and backend to meet those needs. With only a few lines of code, you can deploy a fully functional web app with user authentication and store any data for free, which makes Firebase the ideal backend provider for most projects. 
 
