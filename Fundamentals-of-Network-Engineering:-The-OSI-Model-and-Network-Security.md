@@ -51,26 +51,26 @@ At this layer, security measures focus on protecting our local network (LAN) aga
 MAC address filtering and port security features on switches help prevent unauthorized devices from connecting to the network. Even when a hacker gains access, the layer can utilize encryption methods, such as Wi-Fi Protected Access 3, to prevent eavesdropping. Employing Virtual Local Area Networks can also segment networks to minimze the effect of a hack on the whole network. 
 
 #### Network Layer Security
-Security at this layer involves ensuring packets are routed properly even in the event of an attack. Common attacks include routing attacks like Border Gateway Protocol hijacking and attacks that provide unauthorized access like IP spoofing and DDoS (Distributed Denial of Service) attacks. 
+Network layer security involves ensuring packets are routed properly even in the event of an attack. Common attacks include routing attacks like Border Gateway Protocol hijacking and attacks that provide unauthorized access like IP spoofing and DDoS (Distributed Denial of Service) attacks. 
 
 Firewalls filter traffic based on IP addresses and protocols, providing a critical line of defense against unauthorized access and routing attacks. Moreover, Intrusion Detection Systems (IDS) and Intrusion Prevention Systems (IPS) monitor network traffic for suspicious activities and potential threats.
 
 However, IP spoofing can bypass these measures because the attacker is imitating an authorized user. We can combat this by implementing IPsec (Internet Protocol Security), which authenticates and encrypts each IP packet in a data stream, to ensure secure IP communications.
 
 #### Transport Layer Security
-This layer is vulnerable to attacks involving malicious end-to-end connections and unauthorized access to data. Common attacks include TCP (Transmission Control Protocol) SYN flooding, which can overwhelm a network with connection requests and MITM (man-in-the-middle) attacks, where malicious users can alter the data in a conversaion. 
+The transport layer is vulnerable to attacks involving malicious end-to-end connections and unauthorized access to data. Common attacks include TCP SYN (Transmission Control Protocol Synchronize) flooding, which can overwhelm a network with connection requests, and MITM (man-in-the-middle) attacks, where malicious users can alter the data in a conversation. 
 
 The most commonly used security measure is TLS (Transport Layer Security) to encrypt data in transit and ensure secure communications between applications. TLS prevents the TCP SYN floods by filtering malicious users and MITM attacks through data encryption. Thus, ensuring proper configuration of TLS, including using up-to-date certificates and strong cipher suites, is essential for maintaining secure communications.
 
 #### Session Layer Security
-Security at this layer involves ensuring that sessions are properly authenticated and encrypted and protecting against session hijacking. Implementing strong authentication mechanisms, such as multi-factor authentication (MFA) and secure tokens help verify the identity of users and devices initiating sessions. Regularly monitoring and logging session activities also aids in detecting and responding to suspicious behavior like logins from a different location. Timeouts prevent session hijacking by reducing the time of open sessions.
+We must ensure that sessions are properly authenticated, encrypted and protected against session hijacking at the session layer level. Implementing strong authentication mechanisms, such as multi-factor authentication (MFA) and secure tokens helps verify the identity of users and devices initiating sessions. Regularly monitoring and logging session activities also aids in detecting and responding to suspicious behavior like logins from a different location. Timeouts prevent session hijacking by reducing the time of open sessions.
 
 #### Presentation Layer Security
-Security measures at this layer involve ensuring that data is properly encrypted and decrypted  to present reliable, accurate data. Employing robust encryption standards, such as AES (Advanced Encryption Standard), protects data from being intercepted and altered by unauthorized parties. Data integrity checks and digital signatures ensure that data has not been tampered with during transmission like in a MITM attack that could alter texts between users.
+The presentation layer security involves proper encryption and decryption to present reliable, accurate data. Employing robust encryption standards, such as AES (Advanced Encryption Standard), protects data from being intercepted and altered by unauthorized parties. Data integrity checks and digital signatures ensure that data has not been tampered with during transmission like in a MITM attack that could alter texts between users.
 
 #### Application Layer Security
 
-The Application Layer interacts directly with end-user applications, making it a common target for attacks. Security at this layer is more difficult because a human is involved in making the decisions and requires measures to combat human error. Common attacks such as SQL injection, cross-site scripting (XSS), and malware. These attacks are all used to gain data about an end-user through malicious methods to trick a user.
+The Application Layer interacts directly with end-user applications, making it a common target for attacks. Maintaining a secure network is especially difficult at the application layer because a human is involved in making the decisions and requires measures to combat human error. Common attacks include SQL injection, cross-site scripting (XSS), and malware. These attacks are all used to gain data about an end-user through malicious methods to trick a user.
 
 Web Application Firewalls (WAF) provide a vital defense by filtering and monitoring HTTP requests to and from web applications preventing the leakage of private data. Secure coding practices and the use of security frameworks are vital in enhancing the protection of applications. In addition, regular application security assessments, including code reviews and vulnerability scanning, help catch mistakes that could be made in the process of application creation.
 
