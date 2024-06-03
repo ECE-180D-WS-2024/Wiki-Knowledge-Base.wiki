@@ -1,5 +1,5 @@
 ## Introduction
-Network engineering is a cornerstone of information technology. It merges hardware and software to build and manage networks, ensuring their efficiency, reliability, and scalability. Network engineering involves the application of engineering principles to the network design process, aiming to optimize network performance and security. Specifically, network engineers are responsible for designing network infrastructure, configuring and troubleshooting devices, and safeguarding systems. Many different models try to break down network engineering into a theoretical framework, however the OSI model is the most pivotal. The OSI model is renowned for clarifying network functions, enhancing interoperability across diverse systems, and enabling a secure network making it a foundational element in network design and problem-solving.
+Network engineering is a cornerstone of information technology. It merges hardware and software to build and manage networks, ensuring their efficiency, reliability, and scalability. Network engineering involves the application of engineering principles to the network design process, aiming to optimize network performance and security. Specifically, network engineers are responsible for designing network infrastructure, configuring and troubleshooting devices, and safeguarding systems. Many different models try to break down network engineering into a theoretical framework, however the OSI model is the most pivotal. The OSI model is renowned for clarifying network functions, enhancing interoperability across diverse systems, and enabling a secure network making it a foundational element in network design and problem-solving. In this article, we deeply explore one powerful use of the OSI model, its ability to improve a network's security due to its layered framework. Security is a top priority because we rely so heavily on networks to communicate with each other reliably and safely to make important decisions around the world and in our daily lives.  
 
 ## The OSI Model
 The Open Systems Interconnection (OSI) model, was proposed by the International Organization for Standardization (ISO) in 1978 as a way to create a framework that technology companies could use as the basis of their networking technologies. The model splits network architecture into seven distinct layers, each serving unique functions. This standardization ensures interoperability across diverse network technologies.
@@ -24,7 +24,7 @@ The OSI model's clear delineation of networking functions into seven distinct la
 
 _**Enabling Technological Abstraction**_
 
-Abstraction, a key feature enabled by the OSI model, allows network engineers to focus on specific functionality of layers without getting entangled in the overall complexity of the network. This layer-by-layer decomposition has catalyzed innovation, as improvements or changes in one layer can occur independently of others, facilitating rapid technological advancements and troubleshooting without necessitating a complete system overhaul.
+Abstraction, a key feature enabled by the OSI model, allows network engineers to focus on the specific functionality of layers without getting entangled in the overall complexity of the network. This layer-by-layer decomposition has catalyzed innovation, as improvements or changes in one layer can occur independently of others, facilitating rapid technological advancements and troubleshooting without necessitating a complete system overhaul.
 
 **_Spurring Innovation_**
 
@@ -37,7 +37,7 @@ The OSI model's structured approach to network design has not only standardized 
 
 ### Security Implications of the OSI Model
 
-The OSI model’s layered framework not only guides the way for modern networking, but provides a structured framework for implementing security measures to protect our information, which is a top priority. This section addresses the unique security challenges at each layer and current security measures that allow network engineers to build resilient networks that protect against a wide range of threats, ensuring the integrity, confidentiality, and availability of networks and our data.
+The OSI model’s layered framework not only guides the way for modern networking but also provides a structured framework for network engineers to implement security measures at multiple points in our system instead of just one holistic systems approach, greatly enhancing our network security. However, it is still important to address security at a system-wide level and from different models because of the ever-evolving nature of threats that could undermine the OSI model. This section addresses the unique security challenges at each layer and current security measures that allow network engineers to build resilient networks that protect against a wide range of threats, ensuring the integrity, confidentiality, and availability of networks and our data.
 
 #### Physical Layer Security
 
@@ -48,7 +48,7 @@ Physical security measures include controlling access to network hardware, using
 #### Data Link Layer Security
 At this layer, security measures focus on protecting our local network (LAN) against malicious individuals from gaining access. Common attacks include MAC address spoofing and Address Resolution Protocol poisoning. 
 
-MAC address filtering and port security features on switches help prevent unauthorized devices from connecting to the network. Even when a hacker gains access, the layer can utilize encryption methods, such as Wi-Fi Protected Access 3, to prevent eavesdropping. Employing Virtual Local Area Networks can also segment networks to minimze the effect of a hack on the whole network. 
+MAC address filtering and port security features on switches help prevent unauthorized devices from connecting to the network. Even when a hacker gains access, the layer can utilize encryption methods, such as Wi-Fi Protected Access 3, to prevent eavesdropping. Employing Virtual Local Area Networks can also segment networks to minimize the effect of a hack on the whole network. 
 
 #### Network Layer Security
 Network layer security involves ensuring packets are routed properly even in the event of an attack. Common attacks include routing attacks like Border Gateway Protocol hijacking and attacks that provide unauthorized access like IP spoofing and DDoS (Distributed Denial of Service) attacks. 
