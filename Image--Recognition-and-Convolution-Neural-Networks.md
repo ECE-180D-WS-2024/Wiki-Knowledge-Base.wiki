@@ -54,7 +54,7 @@ In healthcare, CNNs are revolutionizing medical imaging by aiding in the early d
 
 The use of CNNs in image recognition also brings forth ethical dilemmas. One major concern is the bias inherent in many AI systems. If the training data for a CNN is not diverse enough, the model may produce biased results, leading to unfair treatment of certain groups. Facial recognition systems have been criticized for their higher error rates when identifying individuals from minority groups [9]. In a notable case, an MIT Media Lab study found that commercial facial recognition systems from IBM, Microsoft, and Amazon had significantly higher error rates for darker-skinned and female faces compared to lighter-skinned and male faces [10]. Addressing these biases requires careful selection and augmentation of training data, as well as ongoing audits to detect and mitigate bias in AI models. The transparency and accountability of AI systems are vital. Users and stakeholders really should understand how decisions are made by these systems. The "black box" nature of many AI models, including CNNs, makes it challenging to interpret their decision-making processes. While CNNs process images in layers to discern patterns, the specifics of these decisions are often unclear. Efforts to develop explainable AI aim to address this issue, providing insights into how models arrive at their conclusions, thereby increasing trust and facilitating better oversight
 
-![] 
+![](Images/deena_sadegh/amazon-robot-sparrow.png)
 
 Figure 5:  Ai Robot used in Amazon Warehouse
 
@@ -63,7 +63,7 @@ Figure 5:  Ai Robot used in Amazon Warehouse
 Economically, the deployment of CNNs in image recognition is reshaping industries. Automation of tasks such as quality control in manufacturing and sorting in logistics is enhancing efficiency and reducing operational costs. Amazon uses CNNs in its warehouses to sort and package items with high precision and speed, significantly reducing the need for manual labor in these tasks [11]. This technological shift also raises concerns about job displacement; as machines take over repetitive and labor-intensive tasks, there is a pressing need to reskill and upskill the workforce to prepare them for new roles that emerge in an AI-driven economy [11].
 Otherwise, the proliferation of image recognition technology is also creating new opportunities and markets. The demand for AI specialists, data scientists, and engineers is growing, driving innovation and economic growth. According to the World Economic Forum's Future of Jobs Report 2023, the demand for AI and machine learning specialists is expected to grow by 40%, or 1 million jobs, as AI continues to transform industries [12]. 
 
-![]
+![](Images/deena_sadegh/ainewdemand.png)
 
 Figure 6:  Data on Demand for AI/ML skills growing
 
