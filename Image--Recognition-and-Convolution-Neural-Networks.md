@@ -40,7 +40,7 @@ Figure 4:  Example of pooling in which maximum RGB values are extracted [6]
 ## Fully-connected Layer 
 The fully-connected layer, the final stage of CNNs, evaluates the output from the preceding layers to predict appropriate labels for the various features of an image. Since this layer requires vector inputs, the learned features from the previous convolution and pooling layers are transformed from a 2D format to a 1D format through a flattening process [7]. Artificial neural analysis occurs by connecting each neuron in this layer to every flattened input, enabling the network to capture complex relationships and patterns across the entire image. In this layer, there are as many neurons as there are classes, with each neuron offering a predictive value specific to its assigned class. Through weighted connections and nonlinear functions, the fully-connected layer facilitates the extraction of high-level features crucial for accurate predictions. 
 
-## CNNs: A Broader Perspective & Impact 
+# CNNs: A Broader Perspective & Impact 
 
 While the technical capabilities of CNNs in image recognition are groundbreaking, their impact extends far beyond the realm of engineering. It is essential to explore how this technology influences society, ethics, and the economy, shaping the modern world in many ways.
 
