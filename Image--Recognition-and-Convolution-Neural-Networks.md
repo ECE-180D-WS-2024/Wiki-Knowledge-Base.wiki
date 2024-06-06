@@ -1,7 +1,7 @@
 ## Introduction 
 Image recognition technology, a cornerstone of modern signal processing, revolutionizes how we interpret and analyze visual data. By employing digital image or video processing, this field enables machines to identify and detect objects or features, automating tasks that once solely depended on human visual assessment. From enhancing security through surveillance to facilitating disease diagnosis and recognizing license plates, the impact of image recognition spans numerous industries and applications [1].
 
-Unlike humans, who intuitively recognize patterns and features, machines rely on pixel-by-pixel analysis through advanced algorithms. Convolutional Neural Networks (CNNs), for instance, emulate human neural connections, processing images in layers to discern simple to complex patterns [1]. The CNN architecture consists of multiple layers that efficiently process and interpret images in accordance with the user's preferences.  
+Unlike humans, who intuitively recognize patterns and features, machines rely on pixel-by-pixel analysis through advanced algorithms. Convolutional Neural Networks (CNNs), for instance, emulate human neural connections, processing images in layers to discern simple to complex patterns [1]. The CNN architecture consists of multiple layers that efficiently process and interpret images in accordance with the user's preferences. Beyond the engineering marvels, it's crucial to consider the societal, ethical, and economic implications of this transformative technology.  
 
 
 ## Pixel Analysis and the Risk of Overfitting
@@ -40,8 +40,15 @@ Figure 4:  Example of pooling in which maximum RGB values are extracted [6]
 ## Fully-connected Layer 
 The fully-connected layer, the final stage of CNNs, evaluates the output from the preceding layers to predict appropriate labels for the various features of an image. Since this layer requires vector inputs, the learned features from the previous convolution and pooling layers are transformed from a 2D format to a 1D format through a flattening process [7]. Artificial neural analysis occurs by connecting each neuron in this layer to every flattened input, enabling the network to capture complex relationships and patterns across the entire image. In this layer, there are as many neurons as there are classes, with each neuron offering a predictive value specific to its assigned class. Through weighted connections and nonlinear functions, the fully-connected layer facilitates the extraction of high-level features crucial for accurate predictions. 
 
+## CNNs: A Broader Perspective & Impact 
+
+While the technical capabilities of CNNs in image recognition are groundbreaking, their impact extends far beyond the realm of engineering. It is essential to explore how this technology influences society, ethics, and the economy, shaping the modern world in many ways.
+
+
+
 ## Conclusion
-Image recognition technology, powered by CNNs, has transformed the landscape of visual data analysis and interpretation. Through pixel-by-pixel analysis and the hierarchical processing of features, CNNs excel in identifying intricate patterns and objects within images, automating tasks that were once reliant on human visual assessment. The fundamental layers of CNNs—convolution, pooling, and fully-connected layers—work together to process, condense, and evaluate image elements, culminating in accurate predictions and classifications. 
+Image recognition technology, powered by CNNs, has transformed the landscape of visual data analysis and interpretation. Through pixel-by-pixel analysis and the hierarchical processing of features, CNNs excel in identifying intricate patterns and objects within images, automating tasks that were once reliant on human visual assessment. The fundamental layers of CNNs—convolution, pooling, and fully-connected layers—work together to process, condense, and evaluate image elements, culminating in accurate predictions and classifications. While the technical marvels of CNNs and image recognition are evident, understanding their broader implications is essential for responsible and equitable deployment.
+
 
 
 ## References
@@ -58,3 +65,13 @@ Image recognition technology, powered by CNNs, has transformed the landscape of 
 [6] Lang, Niklas. “Breaking down Convolutional Neural Networks: Understanding the Magic behind Image Recognition.” Medium, Towards Data Science, 13 May 2023, towardsdatascience.com/using-convolutional-neural-network-for-image-classification-599
 
 [7] “Image Recognition with Machine Learning: How and Why?” Kili, kili-technology.com/data-labeling/computer-vision/image-annotation/image-recognition-with-machine-learning-how-and-why.
+
+[8] Ross, C., & Swetlitz, I. (2018). IBM’s Watson recommended ‘unsafe and incorrect’ cancer treatments - internal documents. Stat News. Retrieved from statnews.com.
+
+[9] MIT Media Lab. "Study finds gender and skin-type bias in commercial artificial-intelligence systems. Retrieved from https://news.mit.edu/2018/study-finds-gender-skin-type-bias-artificial-intelligence-systems-0212​. 
+
+[10]  Singer, Natasha. "Amazon is pushing facial technology that a study says could be biased. Retrieved from https://www.media.mit.edu/articles/amazon-is-pushing-facial-technology-that-a-study-says-could-be-biased/​ .
+
+[11] "Amazon’s Robotics Fleet Grows: Latest Robot Uses AI to Sort Items." Innovation & Tech Today​. Retrieved from https://innotechtoday.com/amazons-robotics-fleet-grows-latest-robot-uses-ai-to-sort-items/.
+
+[12] World Economic Forum. (2023). 3 Considerations for Leaders as LLMs Transform Business. Retrieved from https://www.weforum.org/publications/jobs-of-tomorrow-large-language-models-and-jobs-a-business-toolkit/​. 
