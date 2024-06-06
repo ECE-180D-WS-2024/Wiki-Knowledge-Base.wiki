@@ -66,7 +66,7 @@ Otherwise, the proliferation of image recognition technology is also creating ne
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/ainewdemand.png)
 
-Figure 6:  Data on Demand for AI/ML skills growing
+Figure 6:  Data on Demand for AI/ML Skills 
 
 These developments in CNNs explore the dual impact of both enhancing economic efficiency and creating a dynamic job market that requires continuous adaptation and learning.
 
