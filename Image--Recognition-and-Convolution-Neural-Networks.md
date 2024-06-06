@@ -56,11 +56,12 @@ The use of CNNs in image recognition also brings forth ethical dilemmas. One maj
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/amazon-robot-sparrow.png)
 
-Figure 5:  Ai Robot used in Amazon Warehouse
+Figure 5:  AI Robot used in Amazon Warehouse
 
 ### Economic Implications
 
-Economically, the deployment of CNNs in image recognition is reshaping industries. Automation of tasks such as quality control in manufacturing and sorting in logistics is enhancing efficiency and reducing operational costs. Amazon uses CNNs in its warehouses to sort and package items with high precision and speed, significantly reducing the need for manual labor in these tasks [11]. This technological shift also raises concerns about job displacement; as machines take over repetitive and labor-intensive tasks, there is a pressing need to reskill and upskill the workforce to prepare them for new roles that emerge in an AI-driven economy [11].
+Economically, the deployment of CNNs in image recognition is reshaping industries. Automation of tasks such as quality control in manufacturing and sorting in logistics is enhancing efficiency and reducing operational costs. Amazon uses CNNs in its warehouses to sort and package items with high precision and speed, significantly reducing the need for manual labor in these tasks [11]. This technological shift also raises concerns about job displacement; as machines take over repetitive and labor-intensive tasks, there is a pressing need to reskill and up-skill the workforce to prepare them for new roles that emerge in an AI-driven economy [11].
+
 Otherwise, the proliferation of image recognition technology is also creating new opportunities and markets. The demand for AI specialists, data scientists, and engineers is growing, driving innovation and economic growth. According to the World Economic Forum's Future of Jobs Report 2023, the demand for AI and machine learning specialists is expected to grow by 40%, or 1 million jobs, as AI continues to transform industries [12]. 
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/ainewdemand.png)
@@ -68,7 +69,6 @@ Otherwise, the proliferation of image recognition technology is also creating ne
 Figure 6:  Data on Demand for AI/ML skills growing
 
 These developments in CNNs explore the dual impact of both enhancing economic efficiency and creating a dynamic job market that requires continuous adaptation and learning.
-
 
 
 ## Conclusion
