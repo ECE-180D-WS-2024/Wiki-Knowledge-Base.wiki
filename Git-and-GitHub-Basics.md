@@ -73,8 +73,9 @@ It is usually good practice to run `git pull` before making changes to your loca
 A branch in Git refers to a new version of the main repository. It is often used in projects completed by multiple people, allowing them to work on different parts simultaneously. Branches enable you to create separate lines of development within a project. This is useful for developing new features, fixing bugs, or conducting experiments without affecting the main codebase. Each branch can be developed, tested, and reviewed independently before being merged back into the main branch, ensuring that the work on one branch does not interfere with others.
 
 If you want to check the branches list you created:
-    git branch
-
+```
+git branch
+```
 To create a new branch, use the git branch command followed by the branch name:
     git branch yourBranchName
 
