@@ -76,11 +76,16 @@ If you want to check the branches list you created:
 ```
 git branch
 ```
+
 To create a new branch, use the git branch command followed by the branch name:
-    git branch yourBranchName
+```
+git branch yourBranchName
+```
 
 To switch to the other branch that you already created, use the git checkout command followed by the branch name:
-    git checkout yourBranchName
+```
+git checkout yourBranchName
+```
 
 If you are familiar to git command, you can also choose the shortcut method which combines creating and switching to that branch together:
     git checkout -b yourBranchName
@@ -91,17 +96,24 @@ If you are familiar to git command, you can also choose the shortcut method whic
 Merging allows multiple developers to work on different features or parts of a project simultaneously. Merging in Git involves integrating changes from one branch into another. This is essential for collaborative work, because each developer can create their own branch, work on their tasks independently, and then merge their changes back into the main branch which the whole group shares. This facilitates parallel development and ensures that everyone's contributions are integrated into the project. There are two main types of merges: fast-forward and three-way merges.
 
 A fast-forward merge occurs when there is no divergence between branches, simply moving the target branch pointer forward. This often happens when one person works on the whole project, or when there is no other people merging their changes to the main branch. To do the fast-forward merging, we use the following command.
-    git checkout main
-    git merge yourBranchName
+```
+git checkout main
+git merge yourBranchName
+```
 
 A three-way merge happens when branches have diverged or conflicts. It means that there are other changes happened besides the modification you want to merge to the branch. This situation always happens when multiple people work on the same project. It requires Git to create a new commit that combines the changes. If conflicts happens, they must be resolved manually.
 
 Here's the workflow for three-way merge:
-    git checkout main
-    git merge yourBranchName
+```
+git checkout main
+git merge yourBranchName
+```
+
 Then you need to manually edit the files to resolve conflicts. Basically you need to choose which version you want to keep in the conflict situation. After you chose the version you want for the main branch, stage the changes and commit the changes:
-    git add <resolved-file>    
-    git commit
+```
+git add <resolved-file>    
+git commit
+```
 
 ## Conclusion 
 In this article, we covered the concepts of local and distributed version control, basics of Git and GitHub, and some simple commands to use them. We learned that Git is a distributed version control system that allows developers to track the history of a project made by multiple collaborators. In addition to existing in individual computers, Git repositories can be hosted on platforms like GitHub to allow remote storage and collaboration. We also introduced some basic commands that allow you and your collaborators to start using Git.  
