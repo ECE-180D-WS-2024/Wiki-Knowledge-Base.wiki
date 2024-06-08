@@ -80,7 +80,14 @@ Even simpler than running scripts/programs, the RasPi can be used as a generic f
 ### Personal Website[[5](https://www.instructables.com/Host-your-website-on-Raspberry-pi/)]:
 The RasPi can be used to host a website via various web server packages (e.g. Apache, Nginx). There are many tutorials on how to instantiate the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. This website can be used as an interface for your home automation control hub, file server, or other applications. You can also make your website accessible on the public internet by configuring your WiFi router to forward external requests to the RasPi’s local IP address. Doing this would allow you to send commands to your RasPi through the website even when your device is not on the same local network.
 ### Introduction to Docker on Raspberry Pi [[6](https://docs.docker.com/get-started/overview/)]:
-While the Raspberry Pi is already a powerful tool for hosting servers and managing IoT devices, you can enhance its capabilities even further by using Docker. Docker is a platform that allows you to package applications into containers—lightweight, standalone, and executable packages that include everything needed to run the software. By using Docker, you can run multiple applications on your Raspberry Pi, each in its own isolated environment.
+While the Raspberry Pi is already a powerful tool for hosting servers and managing IoT devices, you can enhance its capabilities even further by using Docker. Docker is a platform that allows you to package applications into containers—lightweight, standalone, and executable packages that include everything needed to run the software. By using Docker, you can run multiple applications on your Raspberry Pi, each in its own isolated environment. 
+
+Benefits of Using Docker on Raspberry Pi:
+    - Isolation: Each application runs in its own container, ensuring that it doesn’t interfere with other applications.
+    - Portability: Docker containers can be easily moved between different environments, making deployment and scaling straightforward.
+    - Efficiency: Containers are lightweight and start quickly, using less memory and resources than virtual machines.
+
+Using Docker on your Raspberry Pi opens up a world of possibilities, allowing you to run and manage multiple applications efficiently. Whether you're setting up a web server, a database, or any other service, Docker provides a robust and flexible solution.
 
 # Setup Continued
 ### Setting Up Docker on Your Raspberry Pi
@@ -101,8 +108,30 @@ While the Raspberry Pi is already a powerful tool for hosting servers and managi
     ```
     docker --version
     ```
+### Running a Web Server in a Docker Container
+1. Pull a Docker Image. For this example, we will use the nginx web server. Pull the official Nginx image from Docker Hub:
+    ```
+    docker pull nginx
+    ```
+2. Run the Nginx Container. Start a container using the Nginx image:
+    ```
+    docker run --name my-nginx -p 80:80 -d nginx
+    ```
+3. Access the Web Server. Open a web browser and navigate to your Raspberry Pi's IP address. You should see the Nginx welcome page.
 
-
+### Managing Docker Containers
+1. List Running Containers. To see a list of all running containers, use:
+    ```
+    docker ps
+    ```
+2. Stop a Container. To stop the Nginx container:
+    ```
+    docker stop my-nginx
+    ```
+3. Remove a Container. To remove the stopped Nginx container:
+    ```
+    docker rm my-nginx
+    ```
 
 # Conclusion
 Altogether, the Raspberry Pi is a compact, powerful solution for server-based projects. It is also easily scalable with other RaspPis/IOT devices, which greatly expands its potential uses and capabilities. People have performed advanced projects, such as daisy-chaining RasPi servers to extend WiFi coverage or distributing control tasks between a network of RasPis. The possibilities are truly endless, which is what makes developing RasPi server applications so exciting.
@@ -117,3 +146,5 @@ Altogether, the Raspberry Pi is a compact, powerful solution for server-based pr
 [4] https://raspberrytips.com/raspberry-pi-file-server/
 
 [5] https://www.instructables.com/Host-your-website-on-Raspberry-pi/
+
+[6] https://docs.docker.com/get-started/overview/
