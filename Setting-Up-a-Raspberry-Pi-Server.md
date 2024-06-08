@@ -123,6 +123,7 @@ For reference you can find the official Nginx image on Docker Hub [[7](https://h
 <p align="center">
   <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/DavidArthurianNGiNXlogo.png" width="200">
 </p>
+
 ### Managing Docker Containers
 1. List Running Containers. To see a list of all running containers, use:
     ```
