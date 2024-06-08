@@ -119,6 +119,13 @@ Using Docker on your Raspberry Pi opens up a world of possibilities, allowing yo
     ```
 3. Access the Web Server. Open a web browser and navigate to your Raspberry Pi's IP address. You should see the Nginx welcome page.
 
+For reference you can find the official Nginx image on Docker Hub [[7](https://hub.docker.com/_/nginx)]
+<p align="center">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/DavidArthurianNGiNXlogo.png" width="500">
+</p>
+
+
+
 ### Managing Docker Containers
 1. List Running Containers. To see a list of all running containers, use:
     ```
@@ -148,3 +155,5 @@ Altogether, the Raspberry Pi is a compact, powerful solution for server-based pr
 [5] https://www.instructables.com/Host-your-website-on-Raspberry-pi/
 
 [6] https://docs.docker.com/get-started/overview/
+
+[7] https://docs.docker.com/get-started/overview/
