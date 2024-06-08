@@ -72,14 +72,6 @@ Ok, now we can run scripts remotely on the RasPi terminal from our personal devi
 
 3. Now you are able to transfer files from your device to the RasPi remotely! After transferring the necessary files, click “Disconnect” on WinSCP and SSH into the RasPi using a terminal window. We can now run the transferred files in the Raspi terminal.
 
-### Setting Up Docker on Your Raspberry Pi
-1. Prepare Your Raspberry Pi:
-Ensure your Raspberry Pi is updated:
-    ```
-    sudo apt update
-    sudo apt upgrade
-    ```
-
 # Use Cases
 ### Home automation[[3](https://www.electromaker.io/blog/article/9-best-raspberry-pi-smart-home-software-options/)]:
 If you have many IOT devices on the same WiFi network as the RasPi, they can be managed via a RasPi server. You can write a script in Python that uses terminal commands to send instructions or gather data from each IOT device (using their IP addresses). Some devices that can be managed by the RasPi include smart lights, home thermostats, sound systems, and door locks. Using the RasPi as a control hub allows us to interface with all these devices from a single location. Running this script on the RasPi also means that our control system will always be online, and we don’t have to worry about keeping the script running on our personal computer.
@@ -89,6 +81,28 @@ Even simpler than running scripts/programs, the RasPi can be used as a generic f
 The RasPi can be used to host a website via various web server packages (e.g. Apache, Nginx). There are many tutorials on how to instantiate the web server, move relevant HTML/CSS/JS files into the web server directory, then access the website on your local network. This website can be used as an interface for your home automation control hub, file server, or other applications. You can also make your website accessible on the public internet by configuring your WiFi router to forward external requests to the RasPi’s local IP address. Doing this would allow you to send commands to your RasPi through the website even when your device is not on the same local network.
 ### Introduction to Docker on Raspberry Pi [[6](https://docs.docker.com/get-started/overview/)]:
 While the Raspberry Pi is already a powerful tool for hosting servers and managing IoT devices, you can enhance its capabilities even further by using Docker. Docker is a platform that allows you to package applications into containers—lightweight, standalone, and executable packages that include everything needed to run the software. By using Docker, you can run multiple applications on your Raspberry Pi, each in its own isolated environment.
+
+# Setup Continued
+### Setting Up Docker on Your Raspberry Pi
+1. Prepare Your Raspberry Pi, first ensure your Raspberry Pi is updated:
+    ```
+    sudo apt update
+    sudo apt upgrade
+    ```
+2. Now install docker by running the following command:
+    ```
+    curl -sSL https://get.docker.com | sh
+    ```
+3. Add Your User to the Docker Group, this allows you to run Docker commands without using sudo:
+    ```
+    sudo usermod -aG docker pi
+    ```
+4. Verify Docker Installation. Log out and back in, then verify the installation by running:
+    ```
+    docker --version
+    ```
+
+
 
 # Conclusion
 Altogether, the Raspberry Pi is a compact, powerful solution for server-based projects. It is also easily scalable with other RaspPis/IOT devices, which greatly expands its potential uses and capabilities. People have performed advanced projects, such as daisy-chaining RasPi servers to extend WiFi coverage or distributing control tasks between a network of RasPis. The possibilities are truly endless, which is what makes developing RasPi server applications so exciting.
