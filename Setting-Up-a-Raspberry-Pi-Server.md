@@ -121,7 +121,7 @@ Using Docker on your Raspberry Pi opens up a world of possibilities, allowing yo
 
 For reference you can find the official Nginx image on Docker Hub [[7](https://hub.docker.com/_/nginx)]
 <p align="center">
-  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/DavidArthurianNGiNXlogo.png" width="500">
+  <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/DavidArthurianNGiNXlogo.png" width="200">
 </p>
 
 ### Managing Docker Containers
