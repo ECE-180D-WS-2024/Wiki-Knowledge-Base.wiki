@@ -83,9 +83,9 @@ The RasPi can be used to host a website via various web server packages (e.g. Ap
 While the Raspberry Pi is already a powerful tool for hosting servers and managing IoT devices, you can enhance its capabilities even further by using Docker. Docker is a platform that allows you to package applications into containers—lightweight, standalone, and executable packages that include everything needed to run the software. By using Docker, you can run multiple applications on your Raspberry Pi, each in its own isolated environment. 
 
 Benefits of Using Docker on Raspberry Pi:
-    - Isolation: Each application runs in its own container, ensuring that it doesn’t interfere with other applications.
-    - Portability: Docker containers can be easily moved between different environments, making deployment and scaling straightforward.
-    - Efficiency: Containers are lightweight and start quickly, using less memory and resources than virtual machines.
+   - Isolation: Each application runs in its own container, ensuring that it doesn’t interfere with other applications.
+   - Portability: Docker containers can be easily moved between different environments, making deployment and scaling straightforward.
+   - Efficiency: Containers are lightweight and start quickly, using less memory and resources than virtual machines.
 
 Using Docker on your Raspberry Pi opens up a world of possibilities, allowing you to run and manage multiple applications efficiently. Whether you're setting up a web server, a database, or any other service, Docker provides a robust and flexible solution.
 
