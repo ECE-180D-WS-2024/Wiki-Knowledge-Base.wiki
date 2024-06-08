@@ -89,7 +89,7 @@ Benefits of Using Docker on Raspberry Pi:
 
 Using Docker on your Raspberry Pi opens up a world of possibilities, allowing you to run and manage multiple applications efficiently. Whether you're setting up a web server, a database, or any other service, Docker provides a robust and flexible solution.
 
-# Setup Continued
+# Docker Setup
 ### Setting Up Docker on Your Raspberry Pi
 1. Prepare Your Raspberry Pi, first ensure your Raspberry Pi is updated:
     ```
