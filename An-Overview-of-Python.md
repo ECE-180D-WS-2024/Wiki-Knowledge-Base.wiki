@@ -1,9 +1,13 @@
 # An Overview of Python
 ## Introduction:
-Python is one of the most used programming languages today, with over 17 million users across the globe. However, as large as this user base is, there are still many people who do not know the syntax, advantages, and disadvantages of using Python. As such, this article will give an overview of coding the most basic Python scripts, as well as when and why to use Python.
+Python powers everything from simple scripts to complex machine learning algorithms, making it a favorite among programmers worldwide. With over 17 million users across the globe, it’s one of the most popular programming languages today. Despite its wide adoption, many people are still unfamiliar with its syntax, benefits, and drawbacks. This tutorial will provide a clear overview of how to write basic Python scripts, along with insights into when and why you should use Python.
 
 ## History:
-Python was developed by the Dutch programmer Guido Van Rossam in 1991 due to his frustrations with the programming language ABC (Munro 2024). When Python was being developed, its key features included it being an object-oriented language, a high-level language, and executable without the use of a compiler. For clarification, an object-oriented language is designed around objects, which are instances of a class that correspond to either real-world objects or abstract entities (Gillis 2021). Additionally, a high-level programming language is one that is portable, maintainable, and easier for programmers to understand and debug, in exchange for programmers having less control over memory management and efficiency (Beal 2022). These user-friendly characteristics show that Python was developed to be a language with simplicity and a good user experience.
+Python was developed by Dutch programmer Guido van Rossum in 1991, driven by his frustrations with the programming language ABC (Munro 2024). Python’s key features included being object-oriented, high-level, and executable without a compiler. Object-oriented languages are built around objects, which represent real-world or abstract entities (Gillis 2021). High-level languages are portable, maintainable, and easier to understand and debug, though they offer less control over memory management (Beal 2022).
+
+Unlike ABC, Python emphasized simplicity and a better user experience. ABC was powerful but had a steep learning curve and lacked extensibility. Python addressed these issues with a clean syntax, extensive libraries, and an open-source model, making it accessible and versatile for programmers.
+
+Now, let's dive into how you can get started with Python, from installation to exploring its many use cases.
 
 ## Getting Started:
 In order to write Python code, a user first needs two things: an installation of Python, and a code editor.
@@ -15,7 +19,7 @@ To start writing Python, one needs to download a code editor from a variety of c
 ## Fundamentals:
 One fundamental concept of Python is variable instantiations. To instantiate a variable, one should follow such a syntax:
 
-```
+```python
 var1 = 10
 var2 = "Hello!"
 ```
@@ -45,14 +49,37 @@ Less than or equal to (<=) | `x <= y` | Returns true if left operand is less tha
 Equivalence (==) | `x == y` | Returns true if left and right operand are equal
 Un-equivalence (!=) | `x != y` | Returns true if left and right operand are unequal
 
+## Printing:
+Printing in Python is essential for displaying information to the console. The print() function serves as the primary tool for this task. It accepts various inputs, including strings, numbers, and variables, and outputs them to the console.
+
+```python
+print("Hello, World!")
+print(42)
+my_variable = "Python"
+print(my_variable)
+```
+
+You can also combine strings and variables within the print() function using formatted string methods:
+
+```python
+name = "Alice"
+age = 30
+print(f"My name is {name} and I am {age} years old.")
+```
+
+Note, the 'f' before the string allows the string to take in variables and seamlessly integrate them within the printed text.
+
 ## Syntax:
 One key feature of Python’s syntax that differentiates it from other languages is its use of indents as part of its syntax. Where other languages would use indents purely as a means of increasing user readability, indents are essential in Python, as they indicate where blocks of code begin and end. For example, after any if statement, loop, or function declaration, an indent must be made in order to show which code belongs to the respective statement (W3Schools 2024).
 
 Ex.
-```
+```python
 if 5 > 2:
   print("Five is greater than two!")
+print("Comparison done!")
 ```
+
+In this case, since the first print statement is one indent ahead of the if statement, the executable knows that the first print statement is part of the if block. Since the second print statement is on the same indent row as the if statement, the exceutable knows it is not a part of the if block. If statements and their syntax/use cases will be explored in the next section.
 
 ## Control Flow:
 Control flow in Python comes in the form of if/else statements and loops.
@@ -60,7 +87,7 @@ Control flow in Python comes in the form of if/else statements and loops.
 If/else statements determine what code will be executed depending on whether the conditional statements read as True or False (Python Software Foundation 2024). Additionally, the comparison operators from earlier are used extensively in these statements.
 
 Ex.
-```
+```python
 if b > a:
   print("b is greater than a")
 elif a == b:
@@ -71,32 +98,51 @@ else:
 
 As for loops, Python loops continue to execute code repeatedly while a conditional statement is True.
 
-Ex.
-```
+Here is an example of a while loop, that continues until the while statement is False.
+
+```python
 count = 0
 while (count < 3):
     count = count + 1
     print(count)
 ```
-This is just one type of loop. There are others such as for loops and do while loops that follow the same principle.
+
+For loops, on the other hand, iterate over a sequence of items. Here are a few examples:
+
+```python
+# Iterating over a list
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+
+# Iterating over a string
+for letter in "Python":
+    print(letter)
+
+# Iterating over a range of numbers
+for num in range(5):
+    print(num)
+```
+
+These loops demonstrate how for loops can iterate over various data types, including lists, strings, and ranges.
 
 ## Functions:
 Python functions are reusable pieces of code that can take in arguments, run operations on said arguments, and then return a value (W3Schools 2024). It’s important to note that there are different syntaxes for declaring and running a function, both of which are shown below:
 
-Declaring ex:
-```
+Declaring example:
+```python
 def my_function(name):
   print("Hello from " + name)
 ```
-Running ex:
-```
+Running example:
+```python
 my_function(“Nicholas”)
 ```
 Functions can be created both with and without arguments. Additionally, there is no limit on the number of arguments that are inserted into a function. Functions also do not necessarily need to have a return value, as shown by the example provided.
 
 ## Classes:
 Another key aspect of Python is its ability to instantiate classes. These classes are key to the object-oriented functionality of Python code (Ramos 2023). To instantiate a class, one should follow the syntax:
-```
+```python
 class Animal:
   def __init__(self, species, name):
     	self.species = species
@@ -107,16 +153,17 @@ Again, there are a couple of important key points to take note of. For one, the 
 A variety of functionality can occur within the __init__ statement, but the most common is to instantiate class variables that will be used later. It’s also important to note that Python does not have private variables like other languages do. However, if one were to unofficially declare that a variable is private, they would lead its name with an underscore “_”.
 
 Additionally, Python classes can have methods in addition to variables. To define a new method in Python, do the following:
-```
+```python
 class Animal:
   def __init__(self, species, name):
     	self.species = species
 	self.name = name
+
   def get_name(self):
     print("This animal’s name is: " + self.name)
 ```
 In order to access these methods and variables, one would follow a syntax like so:
-```
+```python
 cat = Animal(“cat”, 36)
 print(cat.species)
 cat.get_name()
@@ -137,12 +184,12 @@ Please note that there are ways to manipulate these data types beyond what was d
 ## Running Python code:
 
 To run Python code, one can either execute the Python commands listed above directly in the command line, or by creating a .py file and running that file in the command line. If one were to create a .py file, the syntax would look like:
-```
+```bash
 C:\path python myfile.py
 ```
 
 ## Conclusion:
-This brief tutorial covered Python syntax, data types, variable assignments, operations, control flow, functions, data structures, and running Python programs. While there are other features of Python that were not covered such as file handling, error handling, and lambda functions, the fundamentals provided in this article will allow for users to easily transition into  more advanced topics once they get some practice. If users would like to improve their Python skills, there is a large community of Python users on the internet. Additionally, nothing beats getting some practice by building some simple Python applications.
+This tutorial gives you a solid start with Python, covering its basics, like syntax and core ideas, and showing you how to use them practically. As you get to grips with Python's ins and outs, remember you're not alone. There's a huge online community of Python enthusiasts ready to help out and share their knowledge. Plus, the best way to learn is by doing, so dive into your own projects. The more you build, the more you'll learn. So, get coding, explore, and enjoy the journey with Python!
 
 ## Sources:
 https://www.webopedia.com/definitions/high-level-language/
