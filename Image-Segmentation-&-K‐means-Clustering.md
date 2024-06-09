@@ -22,6 +22,8 @@ K-means clustering is an unsupervised, basic, and commonly used machine learning
 
 Once the number K is specified, the algorithm knows that it is looking to divide the dataset into that many groups. It starts by randomly choosing a centroid – a position denoting the center of the cluster – for each group. It then analyzes each point in the dataset and assigns it to a group based on how close its value is to the centroid. As more data points are fed into the algorithm, the centroid is able to update itself to become an increasingly accurate average of all the data points in its group. Through this optimization, the within-cluster variance, or distance between data points and their assigned centroids, is minimized.
 
+![](https://miro.medium.com/v2/resize:fit:740/1*cV2IkAQhmie6lzT7by-Vsg.png)
+
 Larger values of K result in more accurate clusters, but there are some disadvantages. Increasing the value of K obviously incurs the cost of time due to more iterations and computations. Additionally, it can cause the algorithm to treat noise or minor variations in the data as separate clusters. These groups are not meaningful, and forming explanations for each of them can be challenging. Often, having a small group of well-defined clusters can be more informative than many clusters with unclear boundaries.
 
 ![](http://builtin.com/sites/www.builtin.com/files/styles/ckeditor_optimize/public/inline-images/35_image-segmentation%202.jpeg)
