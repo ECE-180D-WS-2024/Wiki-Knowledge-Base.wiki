@@ -41,3 +41,4 @@ https://towardsdatascience.com/understanding-k-means-clustering-in-machine-learn
 https://www.geeksforgeeks.org/image-segmentation-using-k-means-clustering/
 https://blogs.nvidia.com/blog/drive-labs-panoptic-segmentation/
 https://www.researchgate.net/figure/Brain-lesion-segmentation-using-K-means-A-representative-brain-lesion-segmented-using_fig1_336433841
+https://builtin.com/machine-learning/image-segmentation
