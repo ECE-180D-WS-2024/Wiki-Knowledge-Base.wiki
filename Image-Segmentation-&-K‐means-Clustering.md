@@ -2,6 +2,7 @@
 
 Digital image processing, where machines are able to analyze and obtain important information from pictures and videos, is an extremely beneficial computer technology that has revolutionized the way users interact with visual data. Using this functionality, engineers are able to manipulate data and construct meaningful machine learning algorithms allowing for object recognition, image classification, and environmental understanding.
 
+
 ### Image Segmentation
 
 Image segmentation is a computer vision process that breaks an image down into several sections to analyze it in partitions. By segmenting photos into digestible pieces, machines are able to prioritize the more meaningful parts of the image, and disregard the irrelevant ones.
