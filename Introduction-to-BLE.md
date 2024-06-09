@@ -285,23 +285,23 @@ node central.js
 
 16. Ensure the Arduino is also still powered on. We should now see a stream of accelerometer values from our Arduino Nano 33 IOT in our terminal!
 
-## Comparison with other Wireless Technologies
+## BLE vs. other Wireless Technologies
 
 In the realm of wireless technologies, Bluetooth Low Energy (BLE), Zigbee, Wi-Fi, and Near Field Communication (NFC) each serve distinct purposes and are suited to different application scenarios. Understanding the differences between these technologies can help developers and businesses choose the right solution for their specific needs.
 
-### Bluetooth Low Energy (BLE) vs. Zigbee
+### BLE vs. Zigbee
 
 Both BLE and Zigbee are excellent choices for low-power, low-data-rate applications, but they differ in complexity and network topology. BLE is widely supported on mobile devices, making it ideal for consumer applications such as fitness trackers and smartwatches. Its primary advantage lies in its widespread adoption in smartphones, tablets, and other personal devices, which facilitates easy interaction with a broad range of devices.
 
 Zigbee, on the other hand, is typically used for creating large-scale home automation networks due to its ability to support mesh networking. Mesh networking allows Zigbee devices to communicate through other devices to increase the range and reliability of the network, which is ideal for smart home applications where devices need to communicate over greater distances or through obstacles like walls. However, Zigbee's requirement for a more complex setup and the need for a dedicated hub can be seen as a disadvantage when simplicity is desired.
 
-### Bluetooth Low Energy (BLE) vs. Wi-Fi
+### BLE vs. Wi-Fi
 
 Wi-Fi is known for its high data throughput and range, making it well-suited for applications that require high-speed internet access, such as streaming video or downloading large files. However, Wi-Fi's high power consumption makes it less ideal for devices that need to operate on battery power for extended periods.
 
 BLE is significantly more power-efficient than Wi-Fi, which makes it better suited for applications where small amounts of data are exchanged sporadically, such as in wearable devices where extending battery life is crucial. However, BLE is limited by its lower data transfer rate, which makes it unsuitable for high data rate applications that Wi-Fi handles easily.
 
-### Bluetooth Low Energy (BLE) vs. NFC
+### BLE vs. NFC
 
 NFC is another popular choice for short-range communication, with a typical range of just a few centimeters. This short range makes NFC highly secure and ideal for applications like contactless payments and secure access controls, where the close proximity requirement is a benefit for security reasons.
 
