@@ -1,6 +1,6 @@
 ### Introduction to Image Processing
 
-Digital image processing, where machines are able to analyze and obtain important information from pictures and videos, is an extremely beneficial computer technology that has revolutionized the way users interact with visual data. Using this functionality, engineers are able to manipulate data and construct meaningful machine learning algorithms allowing for object recognition, image classification, and environmental understanding.
+Digital image processing is one of the most pivotal technologies developed since the 20th century. Through this, machines are able to analyze and extract important information from visual media such as pictures and videos. Techniques such as Image Segmentation and K-means Clustering paved the way for various practical applications. Using these functionalities, engineers unlocked the ability to develop machine learning algorithms that allow for object recognition, image classification, and environmental understanding.
 
 
 ### Image Segmentation
