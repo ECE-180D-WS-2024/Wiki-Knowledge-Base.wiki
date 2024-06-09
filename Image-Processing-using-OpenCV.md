@@ -164,11 +164,6 @@ By examining the detected contours, one can extract and analyze features such as
 ## Conclusion
 Image processing emerges as a powerful tool, allowing us to manipulate and analyze digital images effectively. Throughout this tutorial, we explored essential techniques using OpenCV and python, covering color space conversion, image gradients, and contour detection. Starting with color space conversion, we simplified image analysis, while image gradients informed us about intensity changes, crucial for edge detection and object boundary identification. Contour detection allowed us to segment and isolate important features. Continued application of these techniques will empower users to create engaging visualizations and glean insights, enhancing advancements in artificial intelligence, facial recognition, and complex image processing tasks.
 
-Changes Summary - Ian Wells Contribution
-
-Added a paragraph to briefly explain use cases of changing colorspace, image gradients, and contour detection.  Added additional use cases for object tracking.  Gave more background on 2D sobel and laplacian filters.  Added a direct comparison of Sobel and Scharr filtering so users would have a better idea of use cases. Also described the contour code in more detail in the final tutorial section.  These changes added up to roughly 550 additional words.
-
-
 ## References
 1. Nagalakshmi, Dr & Jyothi, Singaraju. (2015). Image Acquisition, Noise removal, Edge Detection Methods in Image Processing Using Matlab for Prawn Species Identification. G Nagalakshmi, S Jyothi.
 2. https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html
