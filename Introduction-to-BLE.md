@@ -293,19 +293,19 @@ In the realm of wireless technologies, Bluetooth Low Energy (BLE), Zigbee, Wi-Fi
 
 Both BLE and Zigbee are excellent choices for low-power, low-data-rate applications, but they differ in complexity and network topology. BLE is widely supported on mobile devices, making it ideal for consumer applications such as fitness trackers and smartwatches. Its primary advantage lies in its widespread adoption in smartphones, tablets, and other personal devices, which facilitates easy interaction with a broad range of devices.
 
-Zigbee, on the other hand, is typically used for creating large-scale home automation networks due to its ability to support mesh networking. Mesh networking allows Zigbee devices to communicate through other devices to increase the range and reliability of the network, which is ideal for smart home applications where devices need to communicate over greater distances or through obstacles like walls. However, Zigbee's requirement for a more complex setup and the need for a dedicated hub can be seen as a disadvantage when simplicity is desired.
+Zigbee, on the other hand, is typically used for creating large-scale home automation networks due to its ability to support mesh networking. Mesh networking allows Zigbee devices to communicate through other devices to increase the range and reliability of the network, which is ideal for smart home applications where devices need to communicate over greater distances or through obstacles like walls [[6](https://www.dusuniot.com/blog/zigbee-vs-bluetooth-le-and-mesh/#:~:text=BLE%20is%20a%20Bluetooth%2Dbased,relatively%20large%20amounts%20of%20data.&text=Zigbee%20is%20a%20protocol%20based%20on%20the%20IEEE%20802.15.)]. However, Zigbee's requirement for a more complex setup and the need for a dedicated hub can be seen as a disadvantage when simplicity is desired.
 
 ### BLE vs. Wi-Fi
 
-Wi-Fi is known for its high data throughput and range, making it well-suited for applications that require high-speed internet access, such as streaming video or downloading large files. However, Wi-Fi's high power consumption makes it less ideal for devices that need to operate on battery power for extended periods.
+Wi-Fi is known for its high data throughput and range, making it well-suited for applications that require high-speed internet access, such as streaming video or downloading large files. However, Wi-Fi's high power consumption makes it less ideal for devices that need to operate on battery power for extended periods [[7](https://elainnovation.com/en/ble-vs-wi-fi-what-you-need-to-know/)].
 
 BLE is significantly more power-efficient than Wi-Fi, which makes it better suited for applications where small amounts of data are exchanged sporadically, such as in wearable devices where extending battery life is crucial. However, BLE is limited by its lower data transfer rate, which makes it unsuitable for high data rate applications that Wi-Fi handles easily.
 
 ### BLE vs. Near Field Communication (NFC)
 
-NFC is another popular choice for short-range communication, with a typical range of just a few centimeters. This short range makes NFC highly secure and ideal for applications like contactless payments and secure access controls, where the close proximity requirement is a benefit for security reasons.
+NFC is another popular choice for short-range communication, with a typical range of just a few centimeters. This short range makes NFC highly secure and ideal for applications like contactless payments and secure access controls, where the close proximity requirement is a benefit for security reasons [[8](https://www.rfideas.com/about-us/blog/nfc-vs-ble-credentials-determine-which-right-you#:~:text=While%20BLE%20requires%20active%20radios,all%20%E2%80%94%20on%20the%20phone's%20battery.)].
 
-BLE offers a much greater range (up to 100 meters in optimal conditions), which is advantageous for applications that require remote control or data transmission over longer distances than NFC can provide. While NFC is inherently secure due to its limited range, BLE also includes robust security features such as encryption and authentication, although the wider range of BLE can introduce more security challenges that must be managed.
+BLE offers a much greater range (up to 100 meters in optimal conditions), which is advantageous for applications that require remote control or data transmission over longer distances than NFC can provide [[8](https://www.rfideas.com/about-us/blog/nfc-vs-ble-credentials-determine-which-right-you#:~:text=While%20BLE%20requires%20active%20radios,all%20%E2%80%94%20on%20the%20phone's%20battery.)]. While NFC is inherently secure due to its limited range, BLE also includes robust security features such as encryption and authentication, although the wider range of BLE can introduce more security challenges that must be managed.
 
 
 ## Conclusion
@@ -325,3 +325,9 @@ Choosing the right technology depends on the specific requirements of the applic
 [4] <https://www.bluetooth.com/learn-about-bluetooth/tech-overview/>
 
 [5] <https://www.rfwireless-world.com/Terminology/BLE-Protocol-Stack-Architecture.html>
+
+[6] <https://www.dusuniot.com/blog/zigbee-vs-bluetooth-le-and-mesh/#:~:text=BLE%20is%20a%20Bluetooth%2Dbased,relatively%20large%20amounts%20of%20data.&text=Zigbee%20is%20a%20protocol%20based%20on%20the%20IEEE%20802.15.>
+
+[7] <https://elainnovation.com/en/ble-vs-wi-fi-what-you-need-to-know/>
+
+[8] <https://www.rfideas.com/about-us/blog/nfc-vs-ble-credentials-determine-which-right-you#:~:text=While%20BLE%20requires%20active%20radios,all%20%E2%80%94%20on%20the%20phone's%20battery.>
