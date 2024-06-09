@@ -301,7 +301,7 @@ Wi-Fi is known for its high data throughput and range, making it well-suited for
 
 BLE is significantly more power-efficient than Wi-Fi, which makes it better suited for applications where small amounts of data are exchanged sporadically, such as in wearable devices where extending battery life is crucial. However, BLE is limited by its lower data transfer rate, which makes it unsuitable for high data rate applications that Wi-Fi handles easily.
 
-### BLE vs. NFC
+### BLE vs. Near Field Communication (NFC)
 
 NFC is another popular choice for short-range communication, with a typical range of just a few centimeters. This short range makes NFC highly secure and ideal for applications like contactless payments and secure access controls, where the close proximity requirement is a benefit for security reasons.
 
