@@ -27,6 +27,35 @@ UART is a widely used asynchronous serial communication protocol that facilitate
 
 ![image](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/69992477/fca48e82-1fa0-4530-ad34-f00a8febc1ec)
 
+# Applications
+This next section looks to outline the borad use of these communication protocols in industry. This section provides various examples for protocols uses and why that particluar protocol is used for that application as opposed to others.
+
+### SPI Applications
+
+- **Automotive Industry:** In automotive electronics, SPI is widely used for communication between various components such as engine control units (ECUs), dashboard displays, and sensors. SPI is preferred in this application due to its high-speed data transfer capability, precise synchronization, and straightforward implementation. These characteristics are essential for real-time control and monitoring of automotive systems, ensuring optimal engine performance and vehicle safety.
+
+- **Industrial Automation:** SPI is used in industrial automation systems where high-speed communication is essential for controlling machinery and monitoring processes. SPI is favored in industrial applications for its reliability, noise immunity, and ability to support multiple slave devices. These qualities make SPI suitable for harsh environments where robust communication is critical for maintaining operational efficiency and minimizing downtime.
+
+- **Medical Devices:** Used in various medical devices, SPI is implemented for data transmission between sensors, controllers, and display units. SPI is chosen for medical applications due to its low latency and compatibility with a wide range of sensors and actuators. These characteristics ensure accurate and timely data acquisition, contributing to the reliability and effectiveness of medical devices in patient monitoring and healthcare delivery.
+
+### I2C Applications
+
+- **Smart Home Devices:** I2C is prevalent in smart home devices such as thermostats, smart lighting systems, and security cameras. I2C is preferred in smart home applications for its simplicity, low power consumption, and support for multi-master communication. These features enable seamless integration of diverse devices within the smart home ecosystem, allowing for centralized control and automation of various functions while minimizing power consumption and system complexity.
+
+- **Avionics:** In aviation, I2C is employed in avionics systems for communication between flight control computers, navigation systems, and cockpit displays. I2C is selected for avionics applications due to its lightweight protocol overhead, deterministic communication, and compatibility with redundant communication channels. These characteristics are crucial for ensuring reliable and fault-tolerant communication in safety-critical aviation systems, contributing to the overall safety and efficiency of air transportation.
+
+- **Consumer Electronics:** I2C is extensively used in consumer electronics products like TVs, audio systems, and gaming consoles. I2C is preferred in consumer electronics applications for its ease of integration, low cost, and support for multi-device communication. These features enable manufacturers to design compact and cost-effective products with rich functionality, allowing for seamless interaction and interoperability among various consumer electronics devices.
+
+### UART Applications
+
+- **Telecommunications:** UART is commonly used in telecommunications equipment for serial communication between modems, routers, and network switches. UART is chosen for telecommunications applications due to its simplicity, universality, and compatibility with legacy communication standards. These characteristics make UART suitable for a wide range of communication interfaces, ensuring interoperability and backward compatibility in diverse telecommunication networks and equipment.
+
+- **Automated Teller Machines (ATMs):** UART plays a vital role in ATM systems for communication between the main control unit, card reader, cash dispenser, and receipt printer. UART is preferred in ATM applications for its reliability, real-time communication, and low hardware overhead. These characteristics ensure secure and efficient transaction processing in ATM systems, enabling seamless interaction between the ATM and the user while minimizing downtime and operational costs.
+
+- **Industrial Control Systems:** In industrial environments, UART is employed in control systems for communication between programmable logic controllers (PLCs), motor controllers, and human-machine interfaces (HMIs). UART is selected for industrial control applications due to its simplicity, robustness, and compatibility with legacy equipment. These characteristics make UART suitable for real-time monitoring and control of industrial processes, facilitating seamless integration and interoperability across diverse industrial automation systems.
+
+These real-world examples demonstrate the diverse applications of SPI, I2C, and UART across various industries, highlighting their importance in enabling efficient and reliable communication between electronic devices and systems.
+
 # Conclusion
 Serial communication serves as a fundamental method for transmitting data between devices, either wired or wireless mediums. It encompasses both synchronous and asynchronous communication modes, each offering distinct advantages and limitations. Understanding the transmission modes - simplex, half-duplex, and full-duplex - provides insight into the directionality of data flow between communicating devices. SPI communication, operating under full-duplex transmission and synchronized with a clock signal, enables simultaneous bidirectional data transfer between the master and slave devices, making it suitable for high-speed applications. While SPI offers advantages such as high-speed data transfer and simple implementation, it may face challenges like limited distance and increased wiring complexity in systems with multiple slave devices. On the other hand, I2C communication, with its simplicity and support for multi-master operation, caters to low-speed, short-distance communication needs, despite potential drawbacks like slower data transfer rates and susceptibility to clock stretching issues. Lastly, UART communication stands out for its simplicity and versatility, but it may not be optimal for high-speed applications due to limited data transfer rates. Overall, each serial communication protocol has its own pros and cons, but understanding them is necessary for selecting the best protocol for a given task.
 
