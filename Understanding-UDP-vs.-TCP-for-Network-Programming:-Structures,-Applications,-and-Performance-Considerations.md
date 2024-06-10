@@ -80,13 +80,13 @@ DNS is a particularly interesting use case of UDP because it still requires reli
 
 QUIC is an encrypted by default internet transport protocol built on UDP with the intention of accelerating HTTP traffic as well as making it more secure [8]. QUIC was initially developed at Google in 2012 and stood for Quick UDP Internet Connections before it was adopted by the IETF and the acronym was dropped [9]. Although still connection oriented, QUIC offers major improvements over TCP in terms of speed. Instead of requiring a combination of TCP and TLS to guarantee secure transmission, QUIC provides security features entirely on its own. This is beneficial for speed and security, as the handshaking stage of QUIC connection establishment takes only one round trip rather than the two needed by TCP and TLS.
 
-(Figure 9: QUIC in the Network Stack [9])
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img9.png">
+(Figure 9: QUIC in the Network Stack [9])
 
 QUIC achieves additional HTTP performance improvements over base TCP through design choices targeted at improving HTTP latency. Although the decoupled nature of the IP/TCP stack is ideal for allowing independent improvements of protocols at each layer, cross-stack design offers more potential for optimization. QUIC specifically accelerates HTTP by mitigating the head of line blocking problem. Prior to QUIC, HTTP required packets from different streams of data to all enter the same queue on a connection. This resulted in slowdowns when a packet loss from one stream blocked all data transmission due to TCP's packet recovery mechanism. QUIC alleviates this problem by allowing for multiple transport streams. Each HTTP data stream is mapped to a QUIC transport stream, thereby preventing a lost packet on one HTTP stream from stalling data transfer on the entire connection [8]. By incorporating design elements specifically geared towards boosting HTTP performance, QUIC shows the utility of cross-stack TCP/IP stack in improving the efficiency of the network applications. TCP and UDP provide base functionality but their extensibility is inherently limiting if the goal is to maximize efficiency for a specific application.
 
-(Figure 10: QUIC’s Solution to Head of Line Blocking[10])
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/christophe/img10.png">
+(Figure 10: QUIC’s Solution to Head of Line Blocking[10])
 
 ## Conclusion
 
