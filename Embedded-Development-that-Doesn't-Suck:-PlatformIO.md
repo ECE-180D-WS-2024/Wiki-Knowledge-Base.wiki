@@ -19,7 +19,8 @@ Some of the downsides of the Arduino IDE include:
 - No integration with code repositories such as GitHub.
 
 PlatformIO includes all of these features that the Arduino IDE lacks.For a full overview of the feature differences between Arduino IDE and PlatformIO, one can reference this diagram here:
-PLACEHOLDER!!!
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/platformio-ve-arduino-ide.png">
 
 PlatformIO provides two interfaces: VSCode extension and CLI. The VSCode extension includes the CLI.
 
