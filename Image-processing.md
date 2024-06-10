@@ -178,13 +178,14 @@ K-Means clustering works by iteratively partitioning the dataset into K clusters
 To process an image with K-Means clustering, it must first be loaded and converted into a format suitable for clustering. Typically, the image is reshaped into a two-dimensional array where each pixel is represented by its color values (RGB). The criteria for the K-Means algorithm, including the maximum number of iterations and the desired accuracy, are then defined. The K-Means algorithm is applied to segment the image. After clustering, the image is reshaped back to its original dimensions and visualized as the segmented image. This visualization helps in assessing the effectiveness of the clustering and making any necessary adjustments.
 K-Means clustering is also effective for extracting specific segments by focusing on a particular region, such as isolating an object from the background. This involves creating a mask for the desired cluster and applying it to the original image. This step enhances the focus on specific regions of interest, allowing further processing or analysis. For instance, in medical imaging, K-Means clustering can help isolate tumors or other anomalies from surrounding tissues, aiding in diagnosis and treatment planning.
 
-**Refining K-Means Clustered Images with Bilateral Filtering**
-
-Once the image has been segmented using K-Means clustering, bilateral filtering can be applied to refine the isolated segments. Bilateral filtering is a powerful noise reduction technique that preserves edges while smoothing images. It achieves this by combining gray levels or colors based on both their geometric closeness and their photometric similarity. This approach helps maintain sharp edges, which are typically blurred by other smoothing techniques like Gaussian Blur. By applying bilateral filtering to the segmented images, you can enhance the visual quality of the isolated regions, making them clearer and more defined.
-
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/HanaKim/imageprocessing_kmeans.jpg)
 [Figure 7]
+
+
+**Refining K-Means Clustered Images with Bilateral Filtering**
+
+Once the image has been segmented using K-Means clustering, bilateral filtering can be applied to refine the isolated segments. Bilateral filtering is a powerful noise reduction technique that preserves edges while smoothing images. It achieves this by combining gray levels or colors based on both their geometric closeness and their photometric similarity. This approach helps maintain sharp edges, which are typically blurred by other smoothing techniques like Gaussian Blur. By applying bilateral filtering to the segmented images, you can enhance the visual quality of the isolated regions, making them clearer and more defined.
 
 
 Overall, K-Means clustering is a versatile and effective method for image segmentation. By grouping similar pixels together, this technique simplifies the image, making it easier to analyze and process further. Whether used for color quantization or isolating objects of interest, K-Means clustering enhances the ability to interpret and manipulate images. This deeper dive into K-Means clustering builds on the foundation provided in the original article and offers practical examples that readers can implement in their image processing projects. By understanding and utilizing advanced techniques like K-Means clustering and bilateral filtering, you can significantly improve the quality and efficiency of image segmentation tasks, leading to better outcomes in computer vision applications. Furthermore, its simplicity and efficiency make K-Means clustering an accessible yet powerful tool for anyone working with image data.
