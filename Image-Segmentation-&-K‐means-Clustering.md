@@ -18,13 +18,13 @@ Image segmentation generally provides computers with the ability to better under
 
 ### K-means Clustering & How It Works
 
-K-means clustering is an unsupervised, basic, and commonly used machine learning algorithm. Unsupervised algorithms are procedures that draw conclusions from datasets using only the inputted information. They look for patterns or structures without being explicitly told what to look for. K-means clustering strives to bundle similar data points together into a set number of groups (K) and interpret patterns among these clusters.
+K-means clustering is a widely used unsupervised machine learning algorithm. Unsupervised algorithms mainly draw conclusions from unlabeled datasets. They look for patterns or structures without being explicitly told what to look for. K-means clustering strives to bundle similar data points together into a set number of groups (K) and interpret patterns among these clusters.
 
-Once the number K is specified, the algorithm knows that it is looking to divide the dataset into that many groups. It starts by randomly choosing a centroid – a position denoting the center of the cluster – for each group. It then analyzes each point in the dataset and assigns it to a group based on how close its value is to the centroid. As more data points are fed into the algorithm, the centroid is able to update itself to become an increasingly accurate average of all the data points in its group. Through this optimization, the within-cluster variance, or distance between data points and their assigned centroids, is minimized.
+Once the number K is specified, the algorithm knows that it is looking to classify the dataset into that many groups. It starts by randomly choosing a centroid – a position denoting the center of the cluster – for each group. It then analyzes each point in the dataset and assigns it to a group based on how close its value is to the centroid. To optimize the centroid positions, our goal is to minimize the objective function below. As more data points are fed into the algorithm, the centroid is able to update itself to become an increasingly accurate average of all the data points in its group. Through this optimization, the within-cluster variance or distance between data points and their assigned centroids, is minimized.
 
 ![](https://miro.medium.com/v2/resize:fit:740/1*cV2IkAQhmie6lzT7by-Vsg.png)
 
-Larger values of K result in more accurate clusters, but there are some disadvantages. Increasing the value of K obviously incurs the cost of time due to more iterations and computations. Additionally, it can cause the algorithm to treat noise or minor variations in the data as separate clusters. These groups are not meaningful, and forming explanations for each of them can be challenging. Often, having a small group of well-defined clusters can be more informative than many clusters with unclear boundaries.
+Larger values of K result in more accurate clusters, but there are some disadvantages. Increasing the value of K obviously incurs larger computing time and costs. Additionally, it can cause the algorithm to treat noise or minor variations in the data as separate clusters. These groups are not meaningful, and forming explanations for each of them can be challenging. Often, having a small group of well-defined clusters can be more informative than many clusters with unclear boundaries.
 
 ![](http://builtin.com/sites/www.builtin.com/files/styles/ckeditor_optimize/public/inline-images/35_image-segmentation%202.jpeg)
 
@@ -44,3 +44,4 @@ https://www.geeksforgeeks.org/image-segmentation-using-k-means-clustering/
 https://blogs.nvidia.com/blog/drive-labs-panoptic-segmentation/
 https://www.researchgate.net/figure/Brain-lesion-segmentation-using-K-means-A-representative-brain-lesion-segmented-using_fig1_336433841
 https://builtin.com/machine-learning/image-segmentation
+https://linguisticmaz.medium.com/k-means-clustering-clearly-explained-4b61d013ed46
