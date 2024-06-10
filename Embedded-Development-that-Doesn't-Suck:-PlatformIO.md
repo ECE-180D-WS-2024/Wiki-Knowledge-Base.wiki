@@ -1,12 +1,27 @@
 **Nicholas Nhien** - *1303 words. Excludes code snippets, HTML tags, additional resources, and sources*
 
 # Introduction
+## Embedded Firmware
 
 Embedded firmware development lies in a unique space between software and hardware engineering. Embedded engineers are closer to their hardware than software engineers yet are still comfortably removed from the chaotic world of Verilog. This poses an outstanding challenge for toolchains that aim to cater to the needs of embedded engineering. On the one hand, toolchains that attempt to hide too much from the user risk frustrating those who demand flexibility. On the other, toolchains that expose too much risk overwhelming users who are used to creature comforts provided by high-level abstractions. Designing a toolchain that satisfies the needs of all users requires a fine balancing act.
 
 PlatformIO [[1](https://platformio.org/)] is a toolchain for embedded C/C++ development that succeeds in this balancing act. The development team supports a VSCode extension that is the primary and most straightforward way of using the toolchain. A CLI that provides more flexibility than the VSCode extension is also available. The development environment feels familiar to an intermediate to advanced-level software engineer. PlatformIO supports many common embedded platforms like Arduino and ESP32.  A list of supported embedded platforms and the corresponding libraries can be found in the PlatformIO registry [[2](https://registry.platformio.org/)], which acts as a package dependency management solution similar to tools like `pip` and `cargo`.
 
 We guide the reader through writing, compiling, and flashing firmware utilizing the Arduino framework; the process will feel familiar to programmers coming from Arduino IDE. However, note that PlatformIO can take advantage of other frameworks like Espressif's IoT Development Framework [[3](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/index.html)]. For an industry example of PlatformIO being used with ESP-IDF, refer to Tidbyt's hardware development kit [[4](https://github.com/tidbyt/hdk)].
+
+## Why PlatformIO?
+
+Before getting into the technicalities of PlatformIO, it’s important to discuss why PlatformIO is our toolchain of choice over others such as Arduino IDE. While Arduino IDE is easy to use and popular with lots of user support, it lacks many key features that more experienced developers would want.
+Some of the downsides of the Arduino IDE include:
+- A lack of a debugger that can insert break statements and track variable values over the course of the program.
+- An inability to automatically determine what USB port a microcontroller is connected to.
+- No coding assistance features such as autocomplete or built-in reference to write code faster or catch errors.
+- No integration with code repositories such as GitHub.
+[[6](https://dronebotworkshop.com/platformio/ )]
+
+PlatformIO includes all of these features that the Arduino IDE lacks.For a full overview of the feature differences between Arduino IDE and PlatformIO, one can reference this diagram here:
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/platformio-ve-arduino-ide.png">
 
 # Installation
 
@@ -179,6 +194,69 @@ A major difference is the addition of `#include <ArduinoJson.h>`. Note that `lib
 
 > **Note:** If the `libdeps/` directory does not exist, try building the project first.
 
+# Tips and Tricks
+
+Now that we have gone over an example PlatformIO project, here are some tricks that can help you improve your own PlatformIO application.
+## PlatformIO Home:
+
+If you would like to manage your projects, libraries, platforms, or profile information, PlatformIO’s Home interface provides a comprehensive and user-friendly dashboard.
+
+How to use:
+
+There is no installation for PlatformIO Home, as it is already installed on the PlatformIO IDE and CLI.
+To launch PlatformIO Home, users have two options. The first option is to press the PlatformIO IDE Home button in the VSCode toolbar, as shown below:
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/platformio-ide-vscode-welcome.png">
+
+The second option is to enter the command `$pio home` in the terminal and then open any browser to the page http://127.0.0.1:8008/.
+
+This will bring you to PlatformIO home page:
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/pio-home-welcome.png">
+
+## Use of linting to implement code standards:
+
+PlatformIO is compatible with popular linters such as ‘cpplint’ and ‘clang-tidy’. These linters can help automatically check a project’s code for both programmatic and stylistic errors. To add the linter that you want to you PlatformIO project, simply add the linter to the `platformio.ini` file like so:
+
+```
+[env:myenv]
+platform = espressif32
+board = esp32dev
+framework = arduino
+extra_scripts = pre:lint.py
+```
+## Different environments:
+
+Multiple environments can be defined in PlatformIO to manage different configurations. This would account for different boards or build flags. To define multiple environments, add the following code per environment to the `platformio.ini` file:
+
+```
+[env:esp32dev]
+platform = espressif32
+board = esp32dev
+framework = arduino
+
+[env:uno]
+platform = atmelavr
+board = uno
+framework = arduino
+```
+
+# Frequently Asked Questions
+
+Q: Can I use PlatformIO with other IDEs besides VSCode?
+
+A: Yes, PlatformIO can be integrated with other IDEs such as Atom and CLion. Additionally, it can also be used purely from the command line.
+
+Q: How do I update PlatformIO and its packages?
+
+A: You can update PlatformIO by running `$pio update` in the terminal. This command updates the core and all installed platforms and libraries.
+
+Q: How can I add custom libraries that are not available in the PlatformIO registry?
+
+A: You can add custom libraries by placing them in the `lib/` directory of your project. Alternatively, you can specify a Git URL or local path in the `lib_deps` section of the `platformio.ini` file.
+
+For other questions, it would be best to refer to common support forums such as the [PlatformIO community page](https://community.platformio.org/) and [Stack Overflow QnA website.](https://stackoverflow.com/)
+
 # Conclusion
 
 PlatformIO arms software engineers with a valuable tool if they wish to explore the world of embedded systems by providing a familiar interface to work with hardware. It introduces hardware engineers to the amenities that software engineers have enjoyed for the past 20 years. Although we have only scratched the surface of PlatformIO's capabilities, we already have a glimpse of the power offered. Below are additional resources if the reader wants to survey additional use cases.
@@ -204,3 +282,5 @@ PlatformIO arms software engineers with a valuable tool if they wish to explore 
 [4] https://github.com/tidbyt/hdk 
 
 [5] https://docs.platformio.org/en/latest/core/installation/udev-rules.html
+
+[6] https://dronebotworkshop.com/platformio/ 

@@ -114,6 +114,10 @@ Then you need to manually edit the files to resolve conflicts. Basically you nee
 git add <resolved-file>    
 git commit
 ```
+## Commit History and Comparing Commits 
+The `git log` command is used to view the commit history of a Git repository. It provides a complete list of commits, including the commit hash, author, date, and commit message. This command is essential for tracking changes and understanding the history of a project. It allows developers to understand the evolution of the project, and debug issues.
+
+The `git diff` command is an essential tool in Git that allows developers to compare changes between various states in Git repository. It helps developers see what changes have been made, whether they are staged for commit, and how different branches or commits differ from each other. It can be used to show the differences between commits, branches, or files. It highlights changes in the content, allowing developers to see what has been added, modified, or deleted.
 
 ## Conclusion 
 In this article, we covered the concepts of local and distributed version control, basics of Git and GitHub, and some simple commands to use them. We learned that Git is a distributed version control system that allows developers to track the history of a project made by multiple collaborators. In addition to existing in individual computers, Git repositories can be hosted on platforms like GitHub to allow remote storage and collaboration. We also introduced some basic commands that allow you and your collaborators to start using Git.  

@@ -18,6 +18,8 @@ The flowchart illustrates a sequence of steps in digital image processing: begin
 
 In our tutorial, we will explore three working principles of digital image processing using OpenCV tutorials: Changing colorspaces, Image Gradient, and Contours.
 
+Changing colorspaces allows us to convert images between different color representations, facilitating tasks such as object tracking and image segmentation. Image Gradient techniques like Sobel, Scharr, and Laplacian filters are essential for edge detection, enabling us to identify boundaries and transitions within images. Contour detection involves identifying and analyzing the shapes and boundaries of objects within an image, crucial for shape analysis and object recognition. Together, these principles provide a robust foundation for various advanced image processing applications.
+
 ## Tutorials
 ### Tutorial 1: Changing color-spaces
 
@@ -81,6 +83,7 @@ Below image shows tracking the blue object:
 
 This is a simple and basic method in object tracking using color-space conversion in OpenCV. Likewise, we can apply this method for extracting more than one colored object and use image editing.
 
+Colored object tracking using color-space conversion in OpenCV has several practical applications. For instance, in robotics, it enables robots to recognize and interact with objects of specific colors, such as sorting colored items on a conveyor belt. In sports analytics, it helps track players or balls based on their uniform colors for performance analysis. Additionally, in augmented reality (AR), color tracking facilitates overlaying digital content on real-world objects. This method is also useful in surveillance for detecting and following objects of interest in a scene, such as vehicles or individuals wearing specific colors, enhancing security measures.
 
 ### Tutorial 2: Image Gradient
 In this tutorial, we focus on image gradients, fundamental for edge detection in image processing. Image gradients reveal sharp changes in pixel intensity, marking the contours and boundaries that define objects and shapes. This principle supports edge detection algorithms, essential for various image analysis applications.
@@ -88,10 +91,12 @@ In this tutorial, we focus on image gradients, fundamental for edge detection in
 We will discuss how to calculate image gradients using OpenCV functions: cv.Sobel(), cv.Scharr(), and cv.Laplacian(). OpenCV provides these three gradient filters—Sobel, Scharr, and Laplacian—each designed for different aspects of edge detection. The Sobel and Scharr filters are optimal for detecting horizontal and vertical edges, while the Laplacian filter is effective for highlighting edges regardless of orientation.  
 
 #### 1. Sobel and Scharr Derivatives
-The working principle of image gradient is the calculus of the derivatives in an image. The Sobel operator combines Gaussian smoothing with differentiation, making it robust against noise. It is based on the fact that in the edge area, the pixel intensity shows a “jump” or a high variation of intensity. Getting the first derivative of the intensity, we observe that an edge is characterized by a maximum and the second derivative is zero. From this, we deduce that the second derivative can be used to detect edges. Since images are “2D”, we would need to take the derivative in both dimensions. 
+The working principle of image gradient is the calculus of the derivatives in an image. The Sobel operator combines Gaussian smoothing with differentiation, making it robust against noise. It is based on the fact that in the edge area, the pixel intensity shows a “jump” or a high variation of intensity. Getting the first derivative of the intensity, we observe that an edge is characterized by a maximum and the second derivative is zero. From this, we deduce that the second derivative can be used to detect edges. Since images are "2D," we need to compute the gradient in both horizontal and vertical dimensions. The Sobel operator achieves this by convolving the image with a pair of convolution kernels, one for each dimension (Gx and Gy). These kernels approximate the derivative of the image intensity in the respective directions. The gradient magnitude can then be computed as:
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/Sobel%20Operator.png" width="500">
 
+The Sobel operator is a discrete differentiation operator, computing an approximation of the gradient of the image intensity function. The operator uses two 3x3 convolution kernels, which are essentially discrete differences. These kernels are convolved with the original image to calculate the approximations of the derivatives—one for horizontal changes and one for vertical.
+The Laplacian filter, on the other hand, calculates the second derivative of the image. This operator is isotropic, meaning it treats all orientations equally, making it effective for detecting edges regardless of their direction. The Laplacian of an image highlights regions of rapid intensity change and is typically applied to an image that has already been smoothed with a Gaussian filter to reduce its sensitivity to noise.
 
 #### 2. Laplacian Derivatives
 cv.Laplacian() function calculates the Laplacian of the source image by adding up the second x and y derivatives calculate using Sobel operator:
@@ -128,6 +133,11 @@ plt.show()
 
 This image shows that their outputs are different, specifying the direction of derivatives (vertical or horizontal) using the 'yorder' and 'xorder' arguments, respectively. Additionally, the 'ksize' argument lets you define the kernel size. If 'ksize' equals -1, a 3x3 Scharr filter is applied, which typically yields better results than a 3x3 Sobel filter. 
 
+Sobel filtering is considered more computationally efficient and easier to implement than Scharr filtering, providing accurate results for general purpose edge detection tasks.  Scharr filtering is typically used in cases where high precision edge detection is necessary.  High frequency image detailing is common in medical imaging or situations where extreme precision is necessary.
+
+A direct comparison of Sobel and Scharr filtering is listed in the table below.
+
+<img width="617" alt="Screen Shot 2024-06-09 at 3 40 41 PM" src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/97809757/7ae5ef3a-cdf7-4757-8b6f-07f7fb5132c9">
 
 ### Tutorial 3: Contours
 Contours are curves linking continuous points along edges of regions with the same color or intensity, crucial for shape analysis, object detection, and recognition. In OpenCV, detecting contours is akin to identifying a white object against a black background. The image processes in binary: non-zero pixels represent the object, and zero pixels form the background. For accurate detection, the object must appear white and the background black. Contours feature attributes like area, perimeter, centroid, and bounding box, providing valuable information. Functions such as ‘convexHull()’ use algorithms like Sklansky's to find the convex hull of 2D point sets, suitable for polygons. Our example code focuses on the basic principle of contour detection.
@@ -147,11 +157,12 @@ contours, hierarchy = cv.findContours(thresh, cv.RETR_TREE, cv.CHAIN_APPROX_SIMP
  ```
 In the cv.findContours() function, the parameters are the source image, contour retrieval mode, and contour approximation method, respectively. This function outputs the contours and their hierarchy, retrieving contours from the binary image through the specified algorithm.
 
+The cv.RETR_TREE mode retrieves all of the contours and reconstructs a full hierarchy of nested contours, while cv.CHAIN_APPROX_SIMPLE compresses horizontal, vertical, and diagonal segments, leaving only their end points. This function outputs the contours and their hierarchy, retrieving contours from the binary image through the specified algorithm. The hierarchy information is particularly useful for understanding the relationship between the contours, such as nested objects or holes within objects.
 
+By examining the detected contours, one can extract and analyze features such as area, perimeter, and the bounding box of objects. These features are valuable for tasks like object recognition, where understanding the shape and size of detected objects can lead to more accurate identification. Contour detection is a fundamental technique in computer vision, providing a foundation for more complex image analysis and processing tasks.
 
 ## Conclusion
 Image processing emerges as a powerful tool, allowing us to manipulate and analyze digital images effectively. Throughout this tutorial, we explored essential techniques using OpenCV and python, covering color space conversion, image gradients, and contour detection. Starting with color space conversion, we simplified image analysis, while image gradients informed us about intensity changes, crucial for edge detection and object boundary identification. Contour detection allowed us to segment and isolate important features. Continued application of these techniques will empower users to create engaging visualizations and glean insights, enhancing advancements in artificial intelligence, facial recognition, and complex image processing tasks.
-
 
 ## References
 1. Nagalakshmi, Dr & Jyothi, Singaraju. (2015). Image Acquisition, Noise removal, Edge Detection Methods in Image Processing Using Matlab for Prawn Species Identification. G Nagalakshmi, S Jyothi.
@@ -162,3 +173,4 @@ https://theailearner.com/tag/scharr-operator/
 5. Rosebrock, A. (2021, April 17). Finding extreme points in contours with opencv. PyImageSearch. https://pyimagesearch.com/2016/04/11/finding-extreme-points-in-contours-with-opencv/ 
 6. automaticaddison, A. (2021, February 28). How to detect and draw contours in images using opencv. Automatic Addison. https://automaticaddison.com/how-to-detect-and-draw-contours-in-images-using-opencv/ 
 7. Simplilearn. (2023, October 11). What is image processing? everything you need to know!. Simplilearn.com. https://www.simplilearn.com/image-processing-article#benefits_of_image_processing 
+8. "Project Library: What are Sobel and Scharr Derivatives in OpenCV." ProjectPro, 20 Feb. 2023, [www.projectpro.io/recipes/what-are-sobel-and-scharr-derivatives-opencv](http://www.projectpro.io/recipes/what-are-sobel-and-scharr-derivatives-opencv). Accessed 9 June 2024.

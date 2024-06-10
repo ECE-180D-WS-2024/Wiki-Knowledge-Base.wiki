@@ -3,7 +3,7 @@
 ![pandas logo](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/95327144/ffeabafb-c59a-412c-a7fb-67282a343607)
 
 ## 1) Intro
-At the heart of the booming industry of data-science applications is one powerful library... Pandas. As the name of this article suggests, Pandas is an essential Python library designed for efficient data manipulation and analysis. Its versatility extends across various domains, especially sensor data. It triumphs in handling sensor data because it allows for data cleaning, exploration, and statistical analysis. Because it excels in handling structured data, IMU sensor data can be easily analyzed and processed for gesture classification. This tutorial will help you get familiar with Pandas and do basic gesture classification.
+At the heart of the booming industry of data-science applications is one powerful library... Pandas. As the name of this article suggests, Pandas is an essential Python library designed for efficient data manipulation and analysis. Its versatility extends across various domains, especially sensor data. It triumphs in handling sensor data because it allows for data cleaning, exploration, and statistical analysis. Because it excels in handling structured data, IMU sensor data can be easily analyzed and processed for both data visualization and gesture classification. This tutorial will help you get familiar with Pandas and do basic gesture classification.
 
 
 ## 2) Background and Importance
@@ -262,9 +262,134 @@ print(sorted_df)
 
 _`Full code for IMU Data Processing found in Appendix B.`_
 
+## 6) Data Visualization
+Because Pandas specializes in organizing and handling large data sets, it works seamlessly  with other libraries such as Matplotlib. Matplotlib is a widely used Python library that specializes in the creation of static and dynamic plotting visualizations. In conjunction with Pandas, users are able to easily generate plots directly from manipulated data frames. Since Pandas and Matplotlib often are present together in data analysis projects, we will now start a tutorial on some of the basic integration techniques for using Pandas with Matplotlib.
 
-## 6) Gesture Detection from Advanced IMU Data
-Now that we have a good example of how to preprocess, clean, and find statistical data on IMU sensor data, let's proceed with gesture detection:
+
+For context, because the Matplotlib was originally written as an open source alternative to MATLAB there are many similarities between them in terms of structure of the plotting objects. In this, Matplotlib uses the ‘pyplot’ module as the tool for creating and managing plots. 
+
+Here are the key objects in the pyplot implementation object:
+
+***matplotlib.pyplot.figure:*** Figure is the top-level container window. It includes everything visualized in a plot (including one or more Axes). [6]
+
+***matplotlib.pyplot.axes:*** Axes contain most of the elements in a plot: Axis (X,Y, or Z), Tick Marks/Labels, accompanying Titles/Legends, etc. This is the area where data is plotted. [6]
+
+Similar to Pandas, installation is through pip:  
+```pip install matplotlib```
+
+And at the beginning of the desired codeblock be sure to import matplotlib and pyplot object:
+
+
+```from matplotlib import pyplot as plt```
+
+
+
+Using this ‘plt’ object there are a few common functions [7]:
+
+***Plotting:***
+
+plt.plot(): Plot y versus x as lines and/or markers.
+
+plt.scatter(): A scatter plot of y vs x with varying marker size and/or color.
+
+plt.bar(): Makes a bar chart.
+
+plt.hist(): Plots a histogram.
+
+plt.pie(): Plots a pie chart.
+
+
+***Customization:***
+
+plt.title(): Set a title for the axes.
+
+plt.xlabel(): Sets the label for the x-axis.
+
+plt.ylabel(): Sets the label for the y-axis.
+
+plt.xlim(): Get or set the x limits of the current axes.
+
+plt.ylim(): Get or set the y limits of the current axes.
+
+
+
+***Figure and Axes:***
+
+plt.figure(): Create a new figure.
+
+plt.subplot(): Add a subplot to the current figure.
+
+plt.subplots(): Create a figure and a set of subplots.
+
+
+***Displaying and Saving:***
+
+plt.show(): Display a figure.
+
+plt.savefig(): Save the current figure.
+
+
+In this example, we will show a simple method on how we can plot sample IMU data by using the Pandas data frames to extract axis data on differing subplots. We will also customize the plots to include different line colors, legends and labels that make the data easier to visualize.
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample IMU Data
+data = {
+    "time": list(range(10)),
+    "ax": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "ay": [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4],
+    "az": [1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9],
+    "gx": [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+    "gy": [50, 60, 70, 80, 90, 100, 110, 120, 130, 140],
+    "gz": [100, 110, 120, 130, 140, 150, 160, 170, 180, 190]
+}
+
+
+# Pandas Data Frame
+imu_df = pd.DataFrame(data)
+
+
+# Setting up figures
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 10))
+
+
+# Plotting Acceleration Data
+ax1.plot(imu_df['time'], imu_df['ax'], label='ax', color='red')
+ax1.plot(imu_df['time'], imu_df['ay'], label='ay', color='green')
+ax1.plot(imu_df['time'], imu_df['az'], label='az', color='blue')
+ax1.set_title('Acceleration Data')
+ax1.set_xlabel('Time (s)')
+ax1.set_ylabel('Acceleration (m/s²)')
+ax1.legend()
+ax1.grid(True)
+
+
+# Plotting Gyroscope Data
+ax2.plot(imu_df['time'], imu_df['gx'], label='gx', color='red')
+ax2.plot(imu_df['time'], imu_df['gy'], label='gy', color='green')
+ax2.plot(imu_df['time'], imu_df['gz'], label='gz', color='blue')
+ax2.set_title('Gyroscope Data')
+ax2.set_xlabel('Time (s)')
+ax2.set_ylabel('Angular Velocity (deg/s)')
+ax2.legend()
+ax2.grid(True)
+
+
+plt.show()
+```
+<br>
+<br>
+
+![image](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/156375855/f91d6e52-f167-4588-af40-bda798dd48d6)
+
+
+This implementation uses customization functions with the prefix “set_” to reference the specific axes, since the version without it references the current window which can be overwritten. This example uses customized subplots to effectively visualize IMU data. Because IMU information can be difficult to analyze, using Matplotlib with the Pandas data frames can make it easier to track certain trends and data patterns that allow for intuitive insights of behavior over time. This can be especially helpful when it comes to gesture recognition and verification, as it enables the visualization of sensor data in a graphical format, facilitating the identification of distinctive patterns associated with specific gestures.
+
+
+## 7) Gesture Detection from Advanced IMU Data
+Now that we have a good example of how to preprocess, clean, find and visualize statistical data on IMU sensor data, let's proceed with gesture detection:
 
 
 In this example, we will detect a simple gesture of orienting the IMU from flat to upside down on the Z axis within a window frame of 10 IMU readings. We will also detect whether, in the last 10 IMU readings, the IMU controller has, on average, experienced a greater gyroscopic rotational change on the x-axis > +10 degrees. This will indicate a high rotational movement, and if so, tabulate when the highest rotational movement occurred to mark a gesture.
@@ -366,8 +491,8 @@ for time in rotation_gestures:
 _`Full code for IMU Gesture Recognition found in Appendix C.`_
 
 
-## 7) Conclusion:
-In this tutorial, we showcase Pandas' prowess in managing IMU sensor datasets with ease. Through examples, we illustrate Pandas' efficiency in cleaning noisy sensor data and providing continuous, analysis-ready metrics. Additionally, we highlight its robust support for time-series analysis, including time-based indexing and trend analysis, making it indispensable for handling sensor data over time. Even on its own, Pandas boasts an arsenal of tools to preprocess data and implement some complex gesture recognition--perfect for multi-disciplinary projects. With in-built methods to calculate averages, maximums, and thresholds of values, Pandas is the number one choice for many applications, especially IMU sensor data.  
+## 8) Conclusion:
+In this tutorial, we showcase Pandas' prowess in managing and visualizing IMU sensor datasets with ease. Through examples, we illustrate Pandas' efficiency in cleaning noisy sensor data and providing continuous, analysis-ready metrics. We also highlight its robust support for time-series analysis, including time-based indexing and trend analysis, making it indispensable for handling sensor data over time. Additionally, we explored Pandas’ dynamic structure and its integration in Matplotlib, allowing for the creation of appealing and clear representations of acquired data. Even on its own, Pandas boasts an arsenal of tools to preprocess data and implement some complex gesture recognition--perfect for multi-disciplinary projects. With in-built methods to calculate averages, maximums, and thresholds of values, Pandas is the number one choice for many applications, especially IMU sensor data.  
 
 
 ## 8) References:
@@ -380,6 +505,10 @@ In this tutorial, we showcase Pandas' prowess in managing IMU sensor datasets wi
 [4] https://www.nvidia.com/en-us/glossary/pandas-python/
 
 [5] https://fabsta.github.io/blog/python/cheat%20sheet/2020/03/23/data-science-snippets.html
+
+[6]https://www.activestate.com/resources/quick-reads/what-is-matplotlib-in-python-how-to-use-it-for-plotting/
+
+[7]https://matplotlib.org/3.1.1/api/pyplot_summary.html
 
 
 ## 9) Appendices:
