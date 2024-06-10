@@ -36,9 +36,11 @@ In another instance, K-means clustering can be used for efficient image compress
 
 ![](https://miro.medium.com/v2/resize:fit:1400/1*-SmeP9S_bQhC_tlM3u8sDw.png)
 
+As seen above, K-means clustering is an effective method to partition of target sections within an image. Through a bit of alteration in the algorithm, we can extract target portions using the areas mapped by the clusters. As such, this allows us to perform image segmentation using this K-means clustering.
+
 ### Conclusion
 
-Digital image processing is an essential technology that significantly impacts everyday life.  In medical visualization, doctors are able to visualize internal structures and distinguish abnormalities, strengthening their abilities to diagnose and treat patients. In security systems, facial recognition and biometric identification enhance safety measures in financial institutions, government facilities, and more. In autonomous driving, the ability to recognize lanes, traffic lights, objects, and pedestrians in real-time and make informed decisions is integral to vehicle safety for both the drivers in the autonomous cars, as well as others on the road. By using methodologies like image segmentation and K-means clustering, devices are able to analyze visual data, extract important insights, and make informed decisions. As technology continues to advance, image processing and machine learning will play an increasingly significant role in the world.
+Digital image processing is an essential technology that significantly impacts everyday life.  In medical visualization, doctors are able to visualize internal structures and distinguish abnormalities, strengthening their abilities to diagnose and treat patients. In security systems, facial recognition and biometric identification enhance safety measures in financial institutions, government facilities, and more. In autonomous driving, the ability to recognize lanes, traffic lights, objects, and pedestrians in real-time and make informed decisions is integral to vehicle safety for both the drivers in the autonomous cars, as well as others on the road. By combining methodologies like image segmentation and K-means clustering, devices are able to analyze visual data, extract important insights, and make informed decisions. As technology continues to advance, image processing and machine learning will play an increasingly significant role in the world.
 
 ### References:
 
