@@ -178,7 +178,7 @@ The Shor code encodes one logical qubit into nine physical qubits and can correc
 
 $$ |\psi\rangle_L = \alpha|0\rangle_L + \beta|1\rangle_L $$
 
-where $ |\psi\rangle_L $ is the logical qubit state encoded in nine physical qubits.
+where $$ |\psi\rangle_L $$ is the logical qubit state encoded in nine physical qubits.
 
 #### Steane Code
 
