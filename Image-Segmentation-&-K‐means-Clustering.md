@@ -32,6 +32,10 @@ K-means clustering allows for more meaningful image analysis. For example, in me
 
 ![Brain-lesion-segmentation-using-K-means-A-representative-brain-lesion-segmented-using](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/105739817/dbe91922-10d3-49e1-9e51-6bee5df420ad)
 
+In another instance, K-means clustering can be used for efficient image compression. With enough K-clusters we are able to group together similar color pixels and produce a mean color value. These mean colors are use to apply a mask representing each cluster in the image. As such, this reduction in color variety requires less data to be transmitted.
+
+![](https://miro.medium.com/v2/resize:fit:1400/1*-SmeP9S_bQhC_tlM3u8sDw.png)
+
 ### Conclusion
 
 Digital image processing is an essential technology that significantly impacts everyday life.  In medical visualization, doctors are able to visualize internal structures and distinguish abnormalities, strengthening their abilities to diagnose and treat patients. In security systems, facial recognition and biometric identification enhance safety measures in financial institutions, government facilities, and more. In autonomous driving, the ability to recognize lanes, traffic lights, objects, and pedestrians in real-time and make informed decisions is integral to vehicle safety for both the drivers in the autonomous cars, as well as others on the road. By using methodologies like image segmentation and K-means clustering, devices are able to analyze visual data, extract important insights, and make informed decisions. As technology continues to advance, image processing and machine learning will play an increasingly significant role in the world.
@@ -45,3 +49,4 @@ https://blogs.nvidia.com/blog/drive-labs-panoptic-segmentation/
 https://www.researchgate.net/figure/Brain-lesion-segmentation-using-K-means-A-representative-brain-lesion-segmented-using_fig1_336433841
 https://builtin.com/machine-learning/image-segmentation
 https://linguisticmaz.medium.com/k-means-clustering-clearly-explained-4b61d013ed46
+https://towardsdatascience.com/clear-and-visual-explanation-of-the-k-means-algorithm-applied-to-image-compression-b7fdc547e410
