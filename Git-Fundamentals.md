@@ -14,31 +14,31 @@ To grasp Git's functionality, understanding version control is essential. Versio
 Local Version Control Systems keep a local database of file versions. While this allows for version tracking, it limits collaboration as changes are stored locally.
 
 ![Local Version Control](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/0.png)
-*Figure 1. Local Version Control, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)*
+<br> *Figure 1. Local Version Control, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)*
 
 ### Centralized Version Control Systems (CVCS)
 
 Centralized Version Control Systems address collaboration limitations by using a central server to store version databases. This allows multiple users to access and update files from a central repository.
 
 ![Centralized Version Control](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/1.png)
-*Figure 2. Centralized Version Control, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)*
+<br> *Figure 2. Centralized Version Control, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)*
 
 ### Distributed Version Control Systems (DVCS)
 
 Distributed Version Control Systems enhance collaboration by allowing each client to keep a clone of the entire version database. This way, even if the central server is down, work can continue, and updates can be synced once the server is available.
 
 ![Distributed Version Control](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/2.png)
-*Figure 3. Distributed Version Control, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)*
+<br> *Figure 3. Distributed Version Control, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)*
 
 ## What is Git?
 
 Git is a free, open-source DVCS developed by the Linux community in 2005 [[2]](#2). Unlike other VCS, Git manages changes by storing snapshots of the file system. Only files that have been modified are updated in these snapshots, making the process efficient.
 
 ![File Changes](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/3.png)
-*Figure 4. Saving only changes in the project, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)*
+<br> *Figure 4. Saving only changes in the project, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)*
 
 ![Snapshots](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/4.png)
-*Figure 5. Saving snapshots of the project, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)*
+<br> *Figure 5. Saving snapshots of the project, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)*
 
 Most Git operations are local, reducing network latency. Developers can work independently and sync with the central server when needed. The term "repository" refers to a storage location for code, files, and their revision histories [[3]](#3). Git repositories can be private or public and shared among multiple developers.
 
@@ -51,7 +51,7 @@ Git has three main states for files:
 3. **Committed:** The file's changes are saved in the local repository.
 
 ![Git Workflow Cycle](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/5.png)
-*Figure 6. Git Workflow Cycle, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)*
+<br> *Figure 6. Git Workflow Cycle, Source: [Git-SCM](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)*
 
 In Git, data is rarely lost because commits are snapshots of the project at different stages. Developers can revert to any previous version if needed, making Git a valuable debugging tool.
 
@@ -66,7 +66,7 @@ git --version
 ``` 
 
 ![Git Version](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/6.png)
-*Figure 7. Git Version*
+<br> *Figure 7. Git Version*
 
 Next, configure Git with your user information:
 
@@ -102,7 +102,7 @@ ls -a
 ``` 
 
 ![New Repository](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/7.png)
-*Figure 8. New Repository*
+<br> *Figure 8. New Repository*
 
 To clone an existing repository, use:
 
@@ -111,7 +111,7 @@ git clone https://github.com/huaqiangy16/Git-Test.git
 ``` 
 
 ![Git Clone](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/8.png)
-*Figure 9. Git Clone*
+<br> *Figure 9. Git Clone*
 
 ### Git Workflow in Practice
 
@@ -122,7 +122,7 @@ git status
 ``` 
 
 ![Untracked File](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/12.png)
-*Figure 10. Untracked File*
+<br> *Figure 10. Untracked File*
 
 To stage the file, use:
 
@@ -131,7 +131,7 @@ git add Hello.txt
 ``` 
 
 ![Marked File](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/13.png)
-*Figure 11. Marked File*
+<br> *Figure 11. Marked File*
 
 Commit the changes with:
 
@@ -140,7 +140,7 @@ git commit -m "Add Hello.txt"
 ``` 
 
 ![Commit](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/14.png)
-*Figure 12. Commit with -m*
+<br> *Figure 12. Commit with -m*
 
 View the commit history with:
 
@@ -149,7 +149,7 @@ git log
 ``` 
 
 ![Commit Log](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/15.png)
-*Figure 13. Commit Log*
+<br> *Figure 13. Commit Log*
 
 To compare changes between commits, use:
 
@@ -158,7 +158,7 @@ git diff
 ``` 
 
 ![Git Diff](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/16.png)
-*Figure 14. Git Diff*
+<br> *Figure 14. Git Diff*
 
 ### Collaborating with Git
 
@@ -169,7 +169,7 @@ git push
 ``` 
 
 ![Git Push](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/17.png)
-*Figure 15. Git Push*
+<br> *Figure 15. Git Push*
 
 Update your local repository with changes from the remote server using:
 
@@ -178,7 +178,7 @@ git pull
 ``` 
 
 ![Git Pull](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/SteveI/19.png)
-*Figure 16. Git Pull*
+<br> *Figure 16. Git Pull*
 
 ## Conclusion
 
