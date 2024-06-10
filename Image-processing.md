@@ -524,9 +524,72 @@ image_path = r"C:\Users\\OneDrive\\cat.png" # Replace with your image path
 canny_edge_detection(image_path)
 
 ```
+**Figure 7 code:**
+
 ```ruby
 
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load the image
+image = cv2.imread('path/to/image.jpg')
+image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+# Reshape the image to a 2D array of pixels
+pixel_values = image_rgb.reshape((-1, 3))
+pixel_values = np.float32(pixel_values)
+
+# Define criteria and apply KMeans
+criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 0.2)
+k = 4  # Number of clusters
+_, labels, centers = cv2.kmeans(pixel_values, k, None, criteria, 10, cv2.KMEANS_RANDOM_CENTERS)
+
+# Convert centers to uint8
+centers = np.uint8(centers)
+labels = labels.flatten()
+
+# Assume cluster 0 represents the object of interest
+mask = labels == 0
+
+# Reshape the mask to the original image dimensions
+mask = mask.reshape(image_rgb.shape[:2])
+
+# Create an all-black background with the same dimensions as the original image
+segmented_image = np.zeros_like(image_rgb)
+
+# Place the object on the black background
+segmented_image[mask] = image_rgb[mask]
+
+# Plot the segmented image with the isolated object
+plt.imshow(segmented_image)
+plt.title('Isolated Object')
+plt.axis('off')
+plt.show()
+
+# Load the new background image
+background = cv2.imread('path/to/background.jpg')
+background_rgb = cv2.cvtColor(background, cv2.COLOR_BGR2RGB)
+
+# Ensure the background image is the same size as the original image
+background_resized = cv2.resize(background_rgb, (image_rgb.shape[1], image_rgb.shape[0]))
+
+# Create a mask for placing the object onto the new background
+object_mask = mask.astype(bool)
+
+# Place the isolated object onto the new background
+combined_image = background_resized.copy()
+combined_image[object_mask] = segmented_image[object_mask]
+
+# Plot the final image with the isolated object on the new background
+plt.imshow(combined_image)
+plt.title('Object on New Background')
+plt.axis('off')
+plt.show()
+
 ```
+
+
 ```ruby
 
 ```
