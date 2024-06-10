@@ -80,6 +80,21 @@ Our final result should look like this:
 
 This shows that the Caffe framework can process the image and identify it as a tiger, with around 91% confidence. 
 
+# Deep Dive into OpenCV DNN Module
+The DNN module in OpenCV, while not capable of training models, offers a significant breadth of functionality for applying pre-trained models to real-world tasks. One of the major advantages of using the OpenCV DNN module is its optimization for various hardware platforms, including CPUs, GPUs, and even specialized hardware like Intel's Movidius Neural Compute Stick. This hardware flexibility ensures that models can be deployed efficiently across different devices, from powerful servers to edge devices with limited computational resources.
+
+## Image Classification with Different Architectures
+
+While our tutorial used a DenseNet-121 model based on the Caffe framework, OpenCV's DNN module supports a wide variety of other architectures and frameworks. For instance, models such as ResNet, VGG, and MobileNet, which are available in TensorFlow and PyTorch formats, can also be loaded and utilized in OpenCV. This flexibility allows users to choose the most suitable model architecture based on the specific needs of their application. For example, MobileNet models are optimized for mobile and embedded applications, providing a good balance between accuracy and computational efficiency.
+
+## Object Detection Using OpenCV DNN
+
+Beyond image classification, the OpenCV DNN module excels in object detection tasks. Pre-trained models like YOLO (You Only Look Once), SSD (Single Shot MultiBox Detector), and Faster R-CNN (Region-based Convolutional Neural Networks) can be integrated into OpenCV for real-time object detection. These models can detect multiple objects within an image, providing bounding boxes and class labels for each detected object. The following example demonstrates how to use a YOLO model for object detection: 
+```
+model = cv2.dnn.readNetFromDarknet('yolov3
+```
+
+
 # Conclusion
 As shown in the tutorial, OpenCV is extremely simple to integrate with pre-trained neural networks to achieve simple image classification tasks. Although OpenCV is limited by untrainable models, a framework that doesn't support training can still be utilized for inferences and more efficient real-time processing. 
 
