@@ -153,8 +153,57 @@ We can reduce this error by increasing the number of repetitions, N. The code be
 Figure 10: Performance of repetition codes based on N and p =.3
 
 As we go higher in N, we need higher test cases, which requires too much computational complexity. Therefore, in Figure 10, there are fewer green dots, which are the experimental points, compared to points for the blue curve, which is theoretical. The dots match up well with the blue curve confirming our theoretical results. The oscillating behavior can be explained by the fact that for even number N, we have to consider ties, which increases the number of codewords that can be an error, so we see spikes for even N compared to odd N. Ultimately, for repetition codes as we increase N our error is shown to approach zero in Figure 10, which is desirable, however, we are moving away from capacity, so this code is not sufficient for practical applications, but a good way to understand how forward error correction improves error by adding redundancy.
+
+### Hamming Codes
+Another simple example of a forward error correction code is the Hamming code. Hamming codes, developed by R.W. Hamming introduces the use of redundant parity bits that are used to determine whether a bit error occured during transmission. In odd parity checks, the parity bit is set to 1 if there are an odd number of 1's. Likewise, in even parity checks, the parity bit is set to 1 if there are an even number of 1's. Upon receiving the transmitted bit sequence, if the parity bits do not corresponnd with the data, we are confident an error has occured, either in the data bits, or the parity bits.
+
+For example, suppose we wish to transmit a 4 bit long sequence using Hamming Code (7,4). Hamming Code (7,4) is the algorithm used to trasmit 4 bits of data with 3 redundant bits. Aside from Hamming Code (7,4), there exists many algorithms for various sizes of data, such as (16,11), (32,26), etc. These redundant bits are strategically placed at positions corresponding to powers of 2, counted left to right. Suppose the data to be transmitted is 1011. Then our data is as follows, where R1, R2, R3, and R4 represent our redundant bits.
+<center>
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| ---------| - | - | - | - | - | - | - |
+|Bits      | R1| R2| 1 | R3| 0 | 1 | 1 |
+
+</center>
+The R1 bit is calculated by checking for odd parity in every bit position whose binary representation has 1 in the least significant bit, i.e., 1, 3, 5, 7, etc. Since position 3 and 7 are set to 1, we have an even number of 1's, so R1 is 0.
+
+<center>
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| ---------| - | - | - | - | - | - | - |
+|Bits      | 0 | R2| 1 | R3| 0 | 1 | 1 |
+
+</center>
+The R2 bit is calculated by checking for odd parity in every bit position whose binary representation has 1 in the second least significantbit, i.e, 2, 3, 6, 7, 10, etc. Since positions 3, 6, and 7 are set to 1, we have an odd number of 1's, so R2 is 1.
+<center>
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| ---------| - | - | - | - | - | - | - |
+|Bits      | 0 | 1 | 1 | R3| 0 | 1 | 1 |
+
+</center>
+The R3 bit is calculated by checking for odd parity in every bit position whose binary representation has 1 in the third least significantbit, i.e, 4, 5, 6, 7, 12, etc. Since positions 6, and 7 are set to 1, we have an even number of 1's, so R3 is 0. Thus, our final encoded bit string is 0110011.
+<center>
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| ---------| - | - | - | - | - | - | - |
+|Bits      | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+
+</center>
+Now suppose we send the encoded bit string 0110011 and receieve 0111011, which has a bit flip in the 4th position. To decode our Hamming code, we need to calculate the check bits, which are found by checking for odd parity in the correspondinig positions of each redundant bit. Let C1, C2, and C3 be our check bits. Checking positions 1, 3, 5, 7, we have 2 1's, which is even, so C1 is 0. Likewise, Checking positions 2, 3, 6, 7, we see that there are 4 1's, which is even, so C2 is 0. However, upon checking positions 4, 5, 6, 7, there are an odd number of 1's, which signals that an error has occured, and C3 is 1.
+<center>
+
+| Check bits | C3 | C2 | C1 |
+| ---------| - | - | - |
+|Bits      | 1 | 0 | 0 |
+
+</center>
+In binary representation, the check bits C3 C2 C1 is equivalent to 4. Hence, we know that the 4th position has a bit flip. Flipping the 4th bit, we obtain our original transmitted bit string of 0110011, and removing the redundant bits yields the original encoded message, 1011.
+
+Compared to repetition codes, Hamming codes can save significant bandwidth, since only 3 redundant bits are used to transmit 4 data bits. However, unlike repetition codes, a maximum of 1 bit flip can occur before Hamming codes are unable to recover the original message. Thus, it is imperative to choose an encoding scheme that is best fit for the noise levels of the operating channel. To this day, Hamming Code (4,7) still has numerous practical applications such as satelite transmission.
+
 ### The vast ecosystem of codes
-Repetition codes are the most basic example and very clearly poor performing. This example is just the tip of the iceberg of a vast ecosystem of codes that have been discovered and are waiting to be discovered. A list of codes to explore along with their application space include 
+Although the simplistic repetition codes perform poorly, and are impractical, simple codes such as Hamming Code (4,7) has yet to be rendered obsolete. Each encoding scheme aims to reach the theoretical performance bound for a given noise level, and many are waiting to be discovered. A list of codes to explore along with their application space include 
 
 - Reed Solomon Codes (used in CDs, DVDs)
 - Polar Codes (used in the 5G standard)
