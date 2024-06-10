@@ -159,14 +159,69 @@ This applies a Hadamard gate to the first qubit, then a CNOT gate where the firs
 ```
 
 So, this circuit **entangles** the two qubits! If we were to measure Alice, and find she is in |0>, then we know the \textit{whole system} is in state |00> $\rightarrow$ Bob is also in |0>. Similarly, if Alice is measured to be in |1>, then Bob must also be in |1>. More generally, this state is the first **Bell state**. The Bell states are outside the scope of this article, but are quite useful in various quantum circuits.
-  
+
+
+
+### Quantum Error Correction
+
+#### Introduction to Quantum Error Correction
+
+Quantum computers promise to solve complex problems beyond classical capabilities but face significant challenges. Qubits, the fundamental units of quantum information, are highly susceptible to errors from decoherence and other noise. Quantum error correction (QEC) is crucial for reliable and scalable quantum computing. This section explores QEC principles and methods, highlighting their importance in quantum computing development.
+
+#### The Basics of Quantum Error Correction
+
+Quantum error correction involves encoding quantum information to detect and correct errors without measuring qubits directly, which would collapse their quantum states. Unlike classical error correction, which handles bit flips (0 to 1 or vice versa), QEC addresses more complex errors, including phase flips and combinations of both.
+
+##### Shor Code
+
+The Shor code encodes one logical qubit into nine physical qubits and can correct both bit flip and phase flip errors. The encoding process can be represented as:
+
+\[ |\psi\rangle_L = \alpha|0\rangle_L + \beta|1\rangle_L \]
+
+where \( |\psi\rangle_L \) is the logical qubit state encoded in nine physical qubits.
+
+##### Steane Code
+
+The Steane code uses seven qubits to encode one logical qubit and correct arbitrary single-qubit errors. It is based on the classical Hamming code and provides an efficient error correction scheme.
+
+\[ |\psi\rangle_L = \alpha|0\rangle_L + \beta|1\rangle_L \]
+
+where the logical qubit is encoded in a way that any single qubit error can be detected and corrected.
+
+##### Surface Codes
+
+Surface codes are topological codes that arrange qubits on a 2D lattice. They are particularly promising for scalability because they require fewer physical qubits and are robust against local errors.
+
+![Surface Code Lattice](https://example.com/surface_code_lattice.png)
+
+#### Implementing Quantum Error Correction
+
+To implement QEC, one must follow these general steps:
+
+1. **Encoding**: The logical qubit is encoded into a larger system of physical qubits. This process spreads the quantum information across multiple qubits, creating redundancy that can be used to detect and correct errors.
+
+![Encoding and Decoding Process](https://example.com/encoding_decoding_process.png)
+
+2. **Syndrome Measurement**: Special quantum gates, known as syndrome measurements, detect the presence of errors without collapsing the quantum state. These measurements extract information about the error without revealing the encoded information.
+
+![Quantum Circuit for Syndrome Measurement](https://example.com/syndrome_measurement_circuit.png)
+
+3. **Error Correction**: Based on the syndrome measurement results, specific quantum operations are applied to correct the errors. These operations restore the logical qubit to its intended state.
+
+4. **Decoding**: Finally, the logical qubit can be decoded back into a single qubit if needed.
+
+#### Challenges and Future Directions
+
+While QEC provides a theoretical foundation for building fault-tolerant quantum computers, practical implementation faces several challenges. The physical qubits must have sufficiently low error rates for QEC to be effective, necessitating advances in qubit technology. Additionally, QEC requires significant overhead in terms of the number of physical qubits needed to encode a single logical qubit, making it essential to reduce this overhead through ongoing research. Implementing QEC algorithms also demands precise control and manipulation of multiple qubits, which is technologically demanding. Despite these challenges, ongoing research and development in QEC are crucial for the future of quantum computing. Improved error correction methods, better qubit designs, and advanced quantum algorithms will contribute to the realization of practical and powerful quantum computers.
+
+
 
 ## Grover’s algorithm:
 
 Now, useful algorithms involve more than two qubits. So, analyzing \textit{how} this algorithms work exactly is outside the scope of this article. We can still gain much insight from a higher level analysis. Grover's alogorithm can search an unsorted array of elements in O($\sqrt{N}$) time. There is a great geometrical view of this problem available at [1]. The algorithm initializes the system in a superposition of all basis states, where each basis state represents a single element in the array. After 2 reflections, the system points closer to the desired state. After about $\sqrt{N}$ reflections, the state maximally points towards the desired state (element).
 
-While the above information is not technically incorrect, it is important to see the whole picture. In practice, there are many factors working against it. Namely, the overhead required for a substantially large quantum computer would likely far outweight the quadratic speedup it accomplishes over traditional computing. Additionally, maintaining the coherence of the system would be an insurmountable hurdle for modenr quantum computers for any sizeable input. Still, Grover's alogorithm represents a wider concept: quantum alogrithms open the possibility of improvements to time complexity otherwise impossible with standard computing.
-  
+While the above information is not technically incorrect, it is important to see the whole picture. In practice, there are many factors working against it. Namely, the overhead required for a substantially large quantum computer would likely far outweight the quadratic speedup it accomplishes over traditional computing. Additionally, maintaining the coherence of the system would be an insurmountable hurdle for modern quantum computers for any sizeable input. Still, Grover's algorithms represents a wider concept: quantum algorithms open the possibility of improvements to time complexity otherwise impossible with standard computing.
+
 
 ## Shor’s algorithm:
 
