@@ -67,6 +67,10 @@ Modern machine learning research is heavily focused on neural networks. Neural n
 
 Layers of a NN consist of a matrix multiplication, where the values of nodes are modified by the weights to the next layer, followed by the nonlinear function. Neural networks are a general classification of models, and there exists many subsets. Deep neural networks (DNNs) are neural networks with many layers. Any neural network applied is almost certainly a DNN, since larger networks are usually more capable of learning datasets. Recurrent neural networks (RNNs) allow passing values to previous nodes, implementing a kind of feedback loop. Finally, LSTMs (Long-Short Term Memory) are a type of RNN that addresses some issues generally present in RNNs. Transformers (the T in ChatGPT) are a relatively nascent DNN. A metric called “attention” is implemented, allowing the network to simulate human attention, making transformers particularly good at generative tasks from a text input prompt.
 
+<p align="center">
+  <img width="1200" height="500" src="https://raw.githubusercontent.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/main/Images/DNN_image.png">
+</p>
+
 Although NNs are a small subset of all machine learning models, they are at the forefront of machine learning research. Multiple subsets of NNs exist, each with their own benefits and troubles, and choosing the type of network to implement may dramatically affect the success of a given task. Generally, models developed to predict financial movements find the greatest success in RNNs and LSTMs.
 
 ## Financial Applications:
@@ -110,7 +114,7 @@ institutions analyze data, make decisions, and manage risks. By harnessing the p
 algorithms, organizations gain valuable insights, streamline operations, and unlock new
 opportunities for growth and innovation. As the finance industry continues to embrace digital
 transformation, understanding the fundamentals of machine learning and its diverse applications
-is essential for staying competitive in a rapidly evolving landscape.
+is essential for staying competitive in a rapidly evolving landscape. In the coming decades, algorithmic trading is likely to be replaced in some capacity by neural networks. As new models are developed, the advantage of machine learning may tower over traditional algorithms. We will see a machine learning arms race waged between major financial institutions, fueled by large-scale data harvesting operations.
 ## References:
 1. Casey, Kevin. “How to Explain Machine Learning in Plain English.” The Enterprisers Project,
 enterprisersproject.com/article/2019/7/machine-learning-explained-plain-english. Accessed 13
@@ -127,3 +131,4 @@ learning#:~:text=the%20next%20step-
 ,What%20is%20machine%20learning%3F,rich%20history%20with%20machine%20learning.
 Accessed 13 Feb. 2024.
 6. Nelson, Pereira, and Oliveira. "Stock Market's Price Movement Prediction With LSTM Neural Networks." IEEE, 2017, https://ieeexplore.ieee.org/document/7966019.
+7. Esmailian, Parichehr. "What are 3 examples of Neural Networks?" LinkedIn, 2023, https://www.linkedin.com/pulse/what-3-examples-neural-networks-parichehr-esmailian/.
