@@ -22,6 +22,8 @@ PlatformIO includes all of these features that the Arduino IDE lacks.For a full 
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/platformio-ve-arduino-ide.png">
 
+# Installation
+
 PlatformIO provides two interfaces: VSCode extension and CLI. The VSCode extension includes the CLI.
 
 The following steps are pulled straight from PlatformIDE's official guide for convenience.
@@ -194,7 +196,7 @@ A major difference is the addition of `#include <ArduinoJson.h>`. Note that `lib
 # Tips and Tricks
 
 Now that we have gone over an example PlatformIO project, here are some tricks that can help you improve your own PlatformIO application.
-### PlatformIO Home:
+## PlatformIO Home:
 
 If you would like to manage your projects, libraries, platforms, or profile information, PlatformIO’s Home interface provides a comprehensive and user-friendly dashboard.
 
@@ -211,7 +213,7 @@ This will bring you to PlatformIO home page:
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/pio-home-welcome.png">
 
-### Use of linting to implement code standards:
+## Use of linting to implement code standards:
 
 PlatformIO is compatible with popular linters such as ‘cpplint’ and ‘clang-tidy’. These linters can help automatically check a project’s code for both programmatic and stylistic errors. To add the linter that you want to you PlatformIO project, simply add the linter to the `platformio.ini` file like so:
 
@@ -222,7 +224,7 @@ board = esp32dev
 framework = arduino
 extra_scripts = pre:lint.py
 ```
-### Different environments:
+## Different environments:
 
 Multiple environments can be defined in PlatformIO to manage different configurations. This would account for different boards or build flags. To define multiple environments, add the following code per environment to the `platformio.ini` file:
 
