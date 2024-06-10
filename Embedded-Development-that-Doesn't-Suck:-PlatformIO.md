@@ -193,7 +193,7 @@ A major difference is the addition of `#include <ArduinoJson.h>`. Note that `lib
 # Tips and Tricks
 
 Now that we have gone over an example PlatformIO project, here are some tricks that can help you improve your own PlatformIO application.
-PlatformIO Home:
+### PlatformIO Home:
 
 If you would like to manage your projects, libraries, platforms, or profile information, PlatformIO’s Home interface provides a comprehensive and user-friendly dashboard.
 
@@ -209,6 +209,49 @@ The second option is to enter the command `$pio home` in the terminal and then o
 This will bring you to PlatformIO home page:
 
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/pio-home-welcome.png">
+
+### Use of linting to implement code standards:
+
+PlatformIO is compatible with popular linters such as ‘cpplint’ and ‘clang-tidy’. These linters can help automatically check a project’s code for both programmatic and stylistic errors. To add the linter that you want to you PlatformIO project, simply add the linter to the `platformio.ini` file like so:
+
+```
+[env:myenv]
+platform = espressif32
+board = esp32dev
+framework = arduino
+extra_scripts = pre:lint.py
+```
+### Different environments:
+
+Multiple environments can be defined in PlatformIO to manage different configurations. This would account for different boards or build flags. To define multiple environments, add the following code per environment to the `platformio.ini` file:
+
+```
+[env:esp32dev]
+platform = espressif32
+board = esp32dev
+framework = arduino
+
+[env:uno]
+platform = atmelavr
+board = uno
+framework = arduino
+```
+
+# Frequently Asked Questions
+
+Q: Can I use PlatformIO with other IDEs besides VSCode?
+
+A: Yes, PlatformIO can be integrated with other IDEs such as Atom and CLion. Additionally, it can also be used purely from the command line.
+
+Q: How do I update PlatformIO and its packages?
+
+A: You can update PlatformIO by running `$pio update` in the terminal. This command updates the core and all installed platforms and libraries.
+
+Q: How can I add custom libraries that are not available in the PlatformIO registry?
+
+A: You can add custom libraries by placing them in the `lib/` directory of your project. Alternatively, you can specify a Git URL or local path in the `lib_deps` section of the `platformio.ini` file.
+
+For other questions, it would be best to refer to common support forums such as the [PlatformIO community page](https://community.platformio.org/) and [Stack Overflow QnA website.](https://stackoverflow.com/)
 
 # Conclusion
 
