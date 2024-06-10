@@ -200,10 +200,10 @@ Now suppose we send the encoded bit string 0110011 and receieve 0111011, which h
 </center>
 In binary representation, the check bits C3 C2 C1 is equivalent to 4. Hence, we know that the 4th position has a bit flip. Flipping the 4th bit, we obtain our original transmitted bit string of 0110011, and removing the redundant bits yields the original encoded message, 1011.
 
-Compared to repetition codes, Hamming codes can save significant bandwidth, since only 3 redundant bits are used to transmit 4 data bits. However, unlike repetition codes, a maximum of 1 bit flip can occur before Hamming codes are unable to recover the original message. Thus, it is imperative to choose an encoding scheme that is best fit for the noise levels of the operating channel. To this day, Hamming Code (4,7) still has numerous practical applications such as satelite transmission.
+Compared to repetition codes, Hamming codes can save significant bandwidth, since only 3 redundant bits are used to transmit 4 data bits. However, unlike repetition codes, a maximum of 1 bit flip can occur before Hamming codes are unable to recover the original message. Thus, it is imperative to choose an encoding scheme that is best fit for the noise levels of the operating channel. To this day, Hamming Code (7,4) still has numerous practical applications such as satelite transmission.
 
 ### The vast ecosystem of codes
-Although the simplistic repetition codes perform poorly, and are impractical, simple codes such as Hamming Code (4,7) has yet to be rendered obsolete. Each encoding scheme aims to reach the theoretical performance bound for a given noise level, and many are waiting to be discovered. A list of codes to explore along with their application space include 
+Although the simplistic repetition codes perform poorly, and are impractical, simple codes such as Hamming Code (7,4) has yet to be rendered obsolete. Each encoding scheme aims to reach the theoretical performance bound for a given noise level, and many are waiting to be discovered. A list of codes to explore along with their application space include 
 
 - Reed Solomon Codes (used in CDs, DVDs)
 - Polar Codes (used in the 5G standard)
