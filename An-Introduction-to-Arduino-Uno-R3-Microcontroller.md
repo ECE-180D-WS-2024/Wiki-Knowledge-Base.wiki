@@ -6,6 +6,8 @@ Every aspect of our lives is permeated with the presence of the Internet of Thin
 ## Background of Arduino
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoLogo.png" width="500">
 
+Arduino originated in 2005 at the Interaction Design Institute Ivrea (IDII) in Ivrea, Italy. The project was initiated by a group of students and teachers seeking to create affordable and easy-to-use hardware for creative projects. The main goal was to develop a platform that artists, designers, hobbyists, and anyone interested in creating interactive objects could easily use.
+
 Arduino typically contains two parts: a programmable integrated circuit board and a software used for programming it, which is the Arduino IDE. The hardware part of Arduino is open-source, allowing anyone to view its circuit diagrams and BOM(Bill of Materials). Users can even modify or create their own board based on the public information. The software part of Arduino is also open-source, with many existing libraries and finished projects available for use. The open-source nature of the software means that users do not necessarily need to use Arduino's own microcontroller to utilize their IDE. The dual open-source nature of both hardware and software makes Arduino a system with diversity and flexibility, and it is also the reason why this community has millions of users.
 
 ## Why choose Arduino Uno
@@ -18,14 +20,15 @@ People frequently choose Uno R3 because of its simplicity, affordability, and ve
 Here's why people choose the Arduino Uno R3:
 
 
-1. Flexible power supply: Users can power the board by connecting it to a computer with a USB cable or using a 12V AC-to-DC adapter or simply just use battery and connect to Vin pin to power it.
-2. Easy connection: The Arduino Uno is easily connected to the computer system via a USB port. This can be used both to power the board and to connect as a serial device.
+1. Flexible power supply: Users can power the board by connecting it to a computer with a USB Type-B cable, using a 12V AC-to-DC barrel adapter, or simply using battery and connecting to the Vin and Gnd pins to power it.
+2. Easy connection: The Arduino Uno is easily connected to the computer system via a USB Type-B port. This can be used both to power the board and to connect as a serial device, which can be useful when debugging and reading output on a PC serial monitor.
 3. Microcontroller Flexibility: The ATmega328 chip can be replaced or removed in case of damage or malfunction, and it costs only a few dollars to do sp. This is a flexibility that is not offered by all Arduino boards.
 4. Stable power output: Pins on the board provide a stable 5V power supply, and digital and analog pins are used to regulate the voltage supply on the board.
-5. Community Support: Because of its simple design, the Arduino Uno has extensive user and community support.
+5. Community Support: Because of its simple design, the Arduino Uno has extensive user and community support. The documentation and code examples provided online allow newcomers to easily debug and diagnose thier issues; it is likely that someone else has had the issue first!
 6. Hardware compatibility: The Arduino Uno is capable of interacting with many hardware components, including extension bluetooth, sensors, displays and more.
 7. Price factor:  Compared with other boards, Arduino uno R3 is cheap, and even if it is broken, it can be repaired by replacing the chip, so it has become the first development board for many new users.
 
+While the Arduino Uno is a rather basic development board with few additional features, it is a great tool for learning how to use and program embedded microcontrollers. 
 ## How to start using Arduino Uno R3
 <img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/NZArduinoIDEPort.png" width="500">
 
@@ -77,6 +80,9 @@ As you can see from the *Blink* example, in Arduino programming, the setup() and
   
 - **`pinMode(pin, mode)`**: 
   - Defines the operation mode of a pin (`INPUT`, `OUTPUT`, `INPUT_PULLUP`).
+
+- **`Serial.begin(baudrate)`**: 
+  - Begins the serial connection, enabling messages to be sent along the USB connection to a connected PC.
 
 In Arduino programming, setting the mode of a digital pin is crucial for its intended operation in your projects. Here are the modes you can set using the `pinMode()` function:
 - INPUT
