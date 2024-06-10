@@ -2,7 +2,7 @@
 Speech recognition technology has emerged as a cornerstone of modern smart home automation systems, exemplified by platforms like Amazon's Alexa. By enabling users to interact with their homes through voice commands, these systems are not only enhancing convenience but also redefining the user experience, energy efficiency, and security of smart homes. This article delves into the engineering principles and the impact of speech recognition technology in smart home automation, focusing on noise filtering, language processing, and real-time response capabilities. Join us as we unravel how these technologies converge to redefine the essence of smart living, offering a glimpse into a future where homes are more intuitive, responsive, and in tune with their occupants' needs.
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/introduction.png)
->Figure: Engineering behind Amazon's Alexa
+>Figure 1: Engineering behind Amazon's Alexa
 
 ##  Noise Filtering
 In smart homes, noise filtering is vital to separate voice commands from background sounds using technologies like beamforming and echo cancellation. These advanced techniques ensure accurate voice command recognition amidst multiple sound sources. Amazon Alexa ensures that our voice commands are heard clearly, even in the bustling chaos of everyday life, proving essential for the seamless operation of smart home systems. 
@@ -13,12 +13,12 @@ Beamforming is a signal processing technique used in microphone arrays to direct
 For instance, Figure 1 presents the complete pressure field observed by two microphones positioned on a spherical surface, comparing analytical and simulated solutions [4]. The correspondence between the amplitude and phase responses with the analytical solution is remarkably precise [4]. 
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/beamformingfigure1.png)
->Figure 1: Microphone Pressure Fields on Spherical Surfaces
+>Figure 2: Microphone Pressure Fields on Spherical Surfaces
 
 Additionally, Figure 2 illustrates a case study involving the comparison of simulated and actual measured acoustic pressure for a rectangular microphone array affixed to an angled cube [4]. 
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/beamformingfigure2.png)
->Figure 2: Microphone Pressure Fields on rectangular Surfaces
+>Figure 3: Microphone Pressure Fields on rectangular Surfaces
 
 
 ### _Echo Cancellation_
@@ -29,7 +29,7 @@ The system serves two primary roles: firstly, to compress, maintaining the signa
 Below are three distinct audio waveforms are presented: at the top, the initial audio signal; in the middle, the audio signal post-treatment with a standard MBDP system, marked by erratic spikes; and at the bottom, the audio signal after undergoing processing by our innovative system, which not only reduces distortion but also more accurately retains the original shape.
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/ech0cancellation.png)
->Figure 3: Waveforms on Amazon Alexa
+>Figure 4: Waveforms on Amazon Alexa
 
 
 ## Speech Recognition
@@ -62,7 +62,7 @@ Natural learning processing (NLP), a subfield of AI, utilizes machine learning t
 Similar to other machine learning methods, computer programs that use NLP must undergo preprocessing in which they are trained to understand natural human language. Initially, NLP algorithms are fed training data and expected outcomes (tags) to train machines to make connections between a particular input and the corresponding outcomes [10]. This involves several key processes, including tokenization, syntactic analysis, and semantic analysis to create associations with new speech inputs. 
 
 ![](https://github.com/MichaelAgasyan/180DA-WarmUp/blob/main/NLP.png)
->Figure 4: NLP training and prediction models 
+>Figure 5: NLP training and prediction models 
 
 Tokenization is an essential task in natural language processing used to break up a string of words into semantically useful units called tokens. This process helps in organizing the text into manageable pieces, allowing for further analysis such as identifying parts of speech and recognizing specific names [10]. Syntactic analysis, also known as parsing, identifies the syntactic structure of a text and the dependency relationships between words. Semantic analysis focuses on identifying the meaning of language. By understanding the context and nuances of words and sentences, semantic analysis helps NLP systems accurately interpret and respond to user inputs. However, since human language can be ambiguous, semantics is considered one of the most challenging areas in NLP. These preprocessing steps are crucial for machines to effectively interpret and generate human language, ultimately enhancing the capabilities and applications of NLP.
 
