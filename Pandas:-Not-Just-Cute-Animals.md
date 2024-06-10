@@ -263,7 +263,7 @@ print(sorted_df)
 _`Full code for IMU Data Processing found in Appendix B.`_
 
 ## 6) Data Visualization
-Because Pandas specializes in organizing and handling large data sets, it works seamlessly  with other libraries such as Matplotlib. Matplotlib is a widely used Python library that specializes in the creation of static and dynamic plotting visualizations. In conjunction with Pandas, users are able to easily generate plots directly from the manipulated data frames. As Pandas and Matplotlib often are present together in data analysis projects, we will now start a tutorial on some of the basic integration techniques for using Pandas with Matplotlib.
+Because Pandas specializes in organizing and handling large data sets, it works seamlessly  with other libraries such as Matplotlib. Matplotlib is a widely used Python library that specializes in the creation of static and dynamic plotting visualizations. In conjunction with Pandas, users are able to easily generate plots directly from manipulated data frames. Since Pandas and Matplotlib often are present together in data analysis projects, we will now start a tutorial on some of the basic integration techniques for using Pandas with Matplotlib.
 
 
 For context, because the Matplotlib was originally written as an open source alternative to MATLAB there are many similarities between them in terms of structure of the plotting objects. In this, Matplotlib uses the ‘pyplot’ module as the tool for creating and managing plots. 
