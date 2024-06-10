@@ -62,6 +62,11 @@ Additionally, understanding these models allows for critical evaluation, interpr
 and identification of potential biases or limitations, ensuring responsible and effective
 deployment of machine learning solutions.
 
+## Neural Networks:
+Modern machine learning research is heavily focused on neural networks. Neural networks (NNs) are a specific type of machine learning model which was structured similarly to a brain in its initial development (it has since deviated). They are composed of many nodes, or neurons, with weights between the nodes. Inputs are fed into the network, and computations are propagated through the complex network until the end is reached and a task-specific output is determined. Possible outputs include classification and text generation. Nonlinearity is a critical aspect of NNs. Many popular functions exist, such as ReLU (Rectified Linear Unit) and GELU (Gaussian Error Linear Unit). The simplest (and extremely effective) nonlinearity, ReLU, passes forwards the input value if it is positive, and passes 0 otherwise.
+Layers of a NN consist of a matrix multiplication, where the values of nodes are modified by the weights to the next layer, followed by the nonlinear function. Neural networks are a general classification of models, and there exists many subsets. Deep neural networks (DNNs) are neural networks with many layers. Any neural network applied is almost certainly a DNN, since larger networks are usually more capable of learning datasets. Recurrent neural networks (RNNs) allow passing values to previous nodes, implementing a kind of feedback loop. Finally, LSTMs (Long-Short Term Memory) are a type of RNN that addresses some issues generally present in RNNs. Transformers (the T in ChatGPT) are a relatively nascent DNN. A metric called “attention” is implemented, allowing the network to simulate human attention, making transformers particularly good at generative tasks from a text input prompt.
+Although NNs are a small subset of all machine learning models, they are at the forefront of machine learning research. Multiple subsets of NNs exist, each with their own benefits and troubles, and choosing the type of network to implement may dramatically affect the success of a given task. Generally, models developed to predict financial movements find the greatest success in RNNs and LSTMs.
+
 ## Financial Applications:
 Machine learning has proven itself to be a useful tool in the world of finance, because of
 its ability to analyze millions of data sets within a relatively short time frame to improve
@@ -90,6 +95,13 @@ facilitate data-driven lending decisions Furthermore, in the realm of risk manag
 prevention, machine learning leverages existing historical data and probability theory to identify
 potential risks. This capability aids in supporting investment decisions and developing robust
 risk management strategies of small or large firms.
+
+## Current Capabilities:
+
+For decades, algorithmic trading has dominated the stock market scene. It is estimated that 85% of all trades in U.S. stock markets were performed by algorithms. Machine learning research is shifting the scene from mathematical models to neural networks. In place of financial mathematicians designing complex mathematical models, neural networks implicitly learn patterns in the market through extensive training.
+	Currently, neural networks show promising results. A 2018 paper implemented an LSTM, citing an accuracy of 55.9% when predicting whether a stock would increase or decrease in valuation. Training and testing was performed on a select few stocks on the B3 stock exchange, a Brazilian market. While a positive result, it is far from groundbreaking. A random guess would have an accuracy of 50%. Further, stocks generally trend upwards in the long term. Always predicting stocks would increase may easily reach an accuracy above 50%.
+	Stock market prediction is an active area of research for neural networks, and while current models do not outperform algorithm trading, models developed in the next 5-10 years may easily surpass current predictive measures.
+
 
 ## Conclusion
 In conclusion, machine learning represents a paradigm shift in the way financial
