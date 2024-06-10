@@ -169,6 +169,20 @@ Edge detection focuses on identifying the boundaries of objects within an image.
 
 Here are three key steps to discuss. Firstly, it reduces noise in the image, which is a common preliminary step in image processing. Secondly, it identifies edges by finding points where the first derivative of the image intensity sharply increases, indicating a potential edge. Finally, it applies thresholding to determine the actual edges. This technique uses two thresholds - a high and a low one. Points above the high threshold are immediately marked as edges. Points between the two thresholds are only considered edges if they are adjacent to points already identified as edges. This method helps to retain true edges while reducing false positives and negatives, making edge detection more reliable.
 
+**K-Means Clustering**
+
+K-Means clustering is a powerful and widely used unsupervised machine learning algorithm that partitions data into K distinct clusters based on feature similarity. In image processing, K-Means clustering can be applied for color quantization, which reduces the number of colors in an image, and for image segmentation, which involves partitioning an image into meaningful segments. This technique is valuable for various applications, including object detection, image compression, and enhancing image aesthetics. By reducing the number of colors or segmenting images into distinct regions, K-Means clustering helps in simplifying complex images, which is particularly useful in reducing file sizes and enhancing visual quality.
+
+K-Means clustering works by iteratively partitioning the dataset into K clusters. The algorithm begins by randomly selecting K initial cluster centroids. Each data point is then assigned to the nearest centroid. Next, the centroids are recalculated by averaging the data points within each cluster. This process is repeated until the data points converge, and the centroids stabilize. Once complete, the clusters segment the image into regions with similar colors or textures. This iterative process ensures that the clustering is optimized and that the segmented regions are as accurate as possible.
+
+To process an image with K-Means clustering, it must first be loaded and converted into a format suitable for clustering. Typically, the image is reshaped into a two-dimensional array where each pixel is represented by its color values (RGB). The criteria for the K-Means algorithm, including the maximum number of iterations and the desired accuracy, are then defined. The K-Means algorithm is applied to segment the image. After clustering, the image is reshaped back to its original dimensions and visualized as the segmented image. This visualization helps in assessing the effectiveness of the clustering and making any necessary adjustments.
+
+K-Means clustering is also effective for extracting specific segments by focusing on a particular region, such as isolating an object from the background. This involves creating a mask for the desired cluster and applying it to the original image. This step enhances the focus on specific regions of interest, allowing further processing or analysis. For instance, in medical imaging, K-Means clustering can help isolate tumors or other anomalies from surrounding tissues, aiding in diagnosis and treatment planning.
+
+![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/HanaKim/imageprocessing_kmeans.jpg)
+
+Overall, K-Means clustering is a versatile and effective method for image segmentation. By grouping similar pixels together, this technique simplifies the image, making it easier to analyze and process further. Whether used for color quantization or isolating objects of interest, K-Means clustering enhances the ability to interpret and manipulate images. This deeper dive into K-Means clustering builds on the foundation provided in the original article and offers practical examples that readers can implement in their image processing projects. By understanding and utilizing advanced techniques like K-Means clustering, you can significantly improve the quality and efficiency of image segmentation tasks, leading to better outcomes in computer vision applications. Furthermore, its simplicity and efficiency make K-Means clustering an accessible yet powerful tool for anyone working with image data.
+
 **Conclusion**
 
 In this guide, we've explored how to set up OpenCV, the leading library for image processing with Python, across various operating systems including Windows, MacOS, and Linux. We delved into the basics of images and image processing, highlighting its significance in computer vision We examined common types of image noise and outlined methods to eliminate such noise using a range of filters, preparing images for further use in applications.
@@ -183,6 +197,8 @@ Moreover, we introduced several key image processing techniques crucial for anal
 ‌[3] “Image Processing in Python: Algorithms, Tools, and Methods You Should Know.” Neptune.ai, 9 Nov. 2020, neptune.ai/blog/image-processing-python. Accessed 18 Jan. 2022.
 
 ‌[4] Mwiti, Derrick. “Essential Pil (Pillow) Image Tutorial (for Machine Learning People).” Neptune.ai, 21 July 2022, neptune.ai/blog/pil-image-tutorial-for-machine-learning. Accessed 13 Mar. 2024.
+
+[5] Chauhan, Nagesh Singh. "Introduction to Image Segmentation with K-Means Clustering." KG Nuggets, 9 August 2019, kdnuggets.com/2019/08/introduction-image-segmentation-k-means-clustering.html#:~:text=K%2DMeans%20clustering%20algorithm%20is,without%20defined%20categories%20or%20groups).
 
 
 **word count: 2231**
