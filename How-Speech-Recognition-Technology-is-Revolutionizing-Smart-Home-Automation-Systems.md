@@ -29,7 +29,7 @@ The system serves two primary roles: firstly, to compress, maintaining the signa
 Below are three distinct audio waveforms are presented: at the top, the initial audio signal; in the middle, the audio signal post-treatment with a standard MBDP system, marked by erratic spikes; and at the bottom, the audio signal after undergoing processing by our innovative system, which not only reduces distortion but also more accurately retains the original shape.
 
 ![](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/deena_sadegh/ech0cancellation.png)
->Figure: Waveforms on Amazon Alexa
+>Figure 3: Waveforms on Amazon Alexa
 
 
 ## Speech Recognition
@@ -62,7 +62,7 @@ Natural learning processing (NLP), a subfield of AI, utilizes machine learning t
 Similar to other machine learning methods, computer programs that use NLP must undergo preprocessing in which they are trained to understand natural human language. Initially, NLP algorithms are fed training data and expected outcomes (tags) to train machines to make connections between a particular input and the corresponding outcomes [10]. This involves several key processes, including tokenization, syntactic analysis, and semantic analysis to create associations with new speech inputs. 
 
 ![](https://github.com/MichaelAgasyan/180DA-WarmUp/blob/main/NLP.png)
->Figure: NLP training and prediction models 
+>Figure 4: NLP training and prediction models 
 
 Tokenization is an essential task in natural language processing used to break up a string of words into semantically useful units called tokens. This process helps in organizing the text into manageable pieces, allowing for further analysis such as identifying parts of speech and recognizing specific names [10]. Syntactic analysis, also known as parsing, identifies the syntactic structure of a text and the dependency relationships between words. Semantic analysis focuses on identifying the meaning of language. By understanding the context and nuances of words and sentences, semantic analysis helps NLP systems accurately interpret and respond to user inputs. However, since human language can be ambiguous, semantics is considered one of the most challenging areas in NLP. These preprocessing steps are crucial for machines to effectively interpret and generate human language, ultimately enhancing the capabilities and applications of NLP.
 
