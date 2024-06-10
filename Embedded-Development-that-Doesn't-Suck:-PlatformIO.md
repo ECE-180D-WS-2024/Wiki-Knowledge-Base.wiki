@@ -17,6 +17,7 @@ Some of the downsides of the Arduino IDE include:
 - An inability to automatically determine what USB port a microcontroller is connected to.
 - No coding assistance features such as autocomplete or built-in reference to write code faster or catch errors.
 - No integration with code repositories such as GitHub.
+[[6](https://dronebotworkshop.com/platformio/ )]
 
 PlatformIO includes all of these features that the Arduino IDE lacks.For a full overview of the feature differences between Arduino IDE and PlatformIO, one can reference this diagram here:
 
@@ -281,3 +282,5 @@ PlatformIO arms software engineers with a valuable tool if they wish to explore 
 [4] https://github.com/tidbyt/hdk 
 
 [5] https://docs.platformio.org/en/latest/core/installation/udev-rules.html
+
+[6] https://dronebotworkshop.com/platformio/ 
