@@ -19,7 +19,7 @@ Some of the downsides of the Arduino IDE include:
 - No integration with code repositories such as GitHub.
 
 PlatformIO includes all of these features that the Arduino IDE lacks.For a full overview of the feature differences between Arduino IDE and PlatformIO, one can reference this diagram here:
-<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/image-1.png">
+PLACEHOLDER!!!
 
 PlatformIO provides two interfaces: VSCode extension and CLI. The VSCode extension includes the CLI.
 
@@ -189,6 +189,26 @@ void loop() {
 A major difference is the addition of `#include <ArduinoJson.h>`. Note that `lib/` is still empty; when PlatformIO builds the firmware binary, it checks `platformio.ini` for library dependencies and automatically links them. The library source is located in `${projectRoot}/.pio/libdeps/`.
 
 > **Note:** If the `libdeps/` directory does not exist, try building the project first.
+
+# Tips and Tricks
+
+Now that we have gone over an example PlatformIO project, here are some tricks that can help you improve your own PlatformIO application.
+PlatformIO Home:
+
+If you would like to manage your projects, libraries, platforms, or profile information, PlatformIO’s Home interface provides a comprehensive and user-friendly dashboard.
+
+How to use:
+
+There is no installation for PlatformIO Home, as it is already installed on the PlatformIO IDE and CLI.
+To launch PlatformIO Home, users have two options. The first option is to press the PlatformIO IDE Home button in the VSCode toolbar, as shown below:
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/platformio-ide-vscode-welcome.png">
+
+The second option is to enter the command `$pio home` in the terminal and then open any browser to the page http://127.0.0.1:8008/.
+
+This will bring you to PlatformIO home page:
+
+<img src="https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/blob/main/Images/nnhien/pio-home-welcome.png">
 
 # Conclusion
 
