@@ -11,6 +11,8 @@ Frequency represents the rate at which a sound pressure wave repeats itself per 
 
 ![unnamed](https://github.com/ECE-180D-WS-2024/Wiki-Knowledge-Base/assets/156375700/7fea64c8-9a7f-4493-8673-eb4880fb8914)
 
+_The phase of a waveform refers to the timing of a point within a wave cycle of a periodic waveform. It is a crucial aspect of audio signals, determining how waves interfere with each other. For instance, when two waves (with the same frequency) combine, they result in a larger wave with greater amplitude; however, if the same waves are 180 degrees out of phase, their amplitudes destructively interfere, canceling each other out. _
+
 ## Audio Signal Processing
 Audio Signal Processing involves the application of techniques to manipulate audio signals; these signals exist in both digital and analog forms with frequencies ranging from 20 to 20,000 Hz. Analog signals manifest in electrical forms whereas digital signals are represented in binary code. The analog-to-digital conversion process is known as quantization. In digital audio, an analog-to-digital converter captures several audio samples per second at a specific sample rate and bit depth in order to reconstruct the original signal. A higher sample rate and bit depth contributes to enhanced audio resolution and smoother playback is achieved. 
 
