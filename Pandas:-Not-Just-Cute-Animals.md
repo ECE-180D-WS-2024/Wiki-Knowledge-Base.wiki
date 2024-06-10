@@ -278,7 +278,11 @@ Similar to Pandas, installation is through pip:
 ```pip install matplotlib```
 
 And at the beginning of the desired codeblock be sure to import matplotlib and pyplot object:
+
+
 ```from matplotlib import pyplot as plt```
+
+
 
 Using this ‘plt’ object there are a few common functions [7]:
 
