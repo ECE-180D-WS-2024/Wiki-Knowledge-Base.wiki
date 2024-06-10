@@ -178,7 +178,7 @@ The Shor code encodes one logical qubit into nine physical qubits and can correc
 
 $$ |\psi\rangle_L = \alpha|0\rangle_L + \beta|1\rangle_L $$
 
-where $$ |\psi\rangle_L $$ is the logical qubit state encoded in nine physical qubits.
+where $|\psi\rangle_L$ is the logical qubit state encoded in nine physical qubits.
 
 #### Steane Code
 
@@ -233,3 +233,7 @@ https://quantum.country/qcvc#part-I
 https://akyrillidis.github.io/notes/quant_post_7
 
 https://quantumcomputing.stackexchange.com/questions/1440/what-would-a-very-simple-quantum-program-look-like
+
+https://iopscience.iop.org/article/10.1088/0034-4885/76/7/076001
+
+https://www2.physics.ox.ac.uk/sites/default/files/ErrorCorrectionSteane06.pdf
