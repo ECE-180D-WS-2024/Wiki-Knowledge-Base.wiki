@@ -1,12 +1,24 @@
 **Nicholas Nhien** - *1303 words. Excludes code snippets, HTML tags, additional resources, and sources*
 
 # Introduction
+## Embedded Firmware
 
 Embedded firmware development lies in a unique space between software and hardware engineering. Embedded engineers are closer to their hardware than software engineers yet are still comfortably removed from the chaotic world of Verilog. This poses an outstanding challenge for toolchains that aim to cater to the needs of embedded engineering. On the one hand, toolchains that attempt to hide too much from the user risk frustrating those who demand flexibility. On the other, toolchains that expose too much risk overwhelming users who are used to creature comforts provided by high-level abstractions. Designing a toolchain that satisfies the needs of all users requires a fine balancing act.
 
 PlatformIO [[1](https://platformio.org/)] is a toolchain for embedded C/C++ development that succeeds in this balancing act. The development team supports a VSCode extension that is the primary and most straightforward way of using the toolchain. A CLI that provides more flexibility than the VSCode extension is also available. The development environment feels familiar to an intermediate to advanced-level software engineer. PlatformIO supports many common embedded platforms like Arduino and ESP32.  A list of supported embedded platforms and the corresponding libraries can be found in the PlatformIO registry [[2](https://registry.platformio.org/)], which acts as a package dependency management solution similar to tools like `pip` and `cargo`.
 
 We guide the reader through writing, compiling, and flashing firmware utilizing the Arduino framework; the process will feel familiar to programmers coming from Arduino IDE. However, note that PlatformIO can take advantage of other frameworks like Espressif's IoT Development Framework [[3](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/index.html)]. For an industry example of PlatformIO being used with ESP-IDF, refer to Tidbyt's hardware development kit [[4](https://github.com/tidbyt/hdk)].
+
+## Why PlatformIO?
+
+Before getting into the technicalities of PlatformIO, it’s important to discuss why PlatformIO is our toolchain of choice over others such as Arduino IDE. While Arduino IDE is easy to use and popular with lots of user support, it lacks many key features that more experienced developers would want.
+Some of the downsides of the Arduino IDE include:
+- A lack of a debugger that can insert break statements and track variable values over the course of the program.
+- An inability to automatically determine what USB port a microcontroller is connected to.
+- No coding assistance features such as autocomplete or built-in reference to write code faster or catch errors.
+- No integration with code repositories such as GitHub.
+
+PlatformIO includes all of these features that the Arduino IDE lacks.For a full overview of the feature differences between Arduino IDE and PlatformIO, one can reference this diagram here:
 
 # Installation
 
