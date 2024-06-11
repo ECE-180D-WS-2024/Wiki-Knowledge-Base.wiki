@@ -134,6 +134,15 @@ $$X(6) = X_e(2) - W_8^2 * X_o(2)$$
 $$X(7) = X_e(3) - W_8^3 * X_o(3)$$
 
 The total cost of radix-2 FFT is $O(N\cdot logN)$ vs. $O(N^2)$ for DFT.
+
+### 7. Implications
+A calculation that would have taken over three years could now be carried out in 35 minutes. Now, instead of a calculation that scales N^2 (with N being the number of samples). A calculation scales as Nlog_2(N) meaning larger data sets would see greater savings in computations. For example, a signal with a million samples would require 50,000 times fewer calculations. 
+By identifying which of these calculations are redundant and eliminating them, we need to split our samples into even and odd index points. By exploiting symmetries of sinusoidal functions, you can calculate the odd and even sums for the lower half of the frequencies you can reuse these values to find the upper half. By repeating this process until you reach single data points, cutting the number of calculations in half at each step. 
+
+### 7. Applications
+
+The FFT technique that Tukey and others rediscovered has been integral to many modern technologies and advancements we take for granted. Without the FFT, achieving these milestones would have been considered impractical or impossible let alone ubiquitous. One important one is the Orthogonal Frequency Division Multiplexing or OFDM modulation technique used in modern communication systems. This technique is implemented in 4G, 5G, and Wi-Fi relying on the FFT for efficient modulation and demodulation of signals. In its absence, it would be unfeasible or at the very least not economically possible to garner widespread adoption of these wireless forms of communication. Another area of life where the FFT would be sorely missed is audio compression, specifically MP3 players like the iPod. These devices would exploit the FFT algorithm to transform audio signals into frequency domain, enabling efficient compression with the removal of less audible components. Without it, the audio files on your iPod would have been significantly larger, reducing your storage capacity as well as your battery life due to the increased computational power. Streaming services like Spotify, Apple Music, and Netflix would be unimaginable let alone profitable. 
+
 ## Conclusion
 
 This exploration of the Fourier Transform has unveiled a powerful lens for dissecting signals. We've seen how the seemingly complex can be understood through its fundamental building blocks. From analyzing medical scans to unlocking the secrets of sound and image compression, the applications of the Fourier Transform are far-reaching and ever-expanding.
